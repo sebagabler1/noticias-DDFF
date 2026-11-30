@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30 de noviembre de 2026 · Resumen DF</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --naranja:#E65000;--naranja-h:#ff6a1a;--naranja-soft:#fde6d6;
+  --crema:#fff8f3;
+  --bg:#fff;--card:#fff;--borde:#e5e7eb;
+  --texto:#1f2937;--texto-fuerte:#111827;--muted:#6b7280;--link:#0056b3;
+}
+body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+     background:var(--bg);color:var(--texto);line-height:1.7;margin:0;
+     -webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;background:rgba(255,255,255,.92);
+        backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+        border-bottom:1px solid var(--borde);padding:.75rem 1rem;z-index:10}
+.topbar-inner{max-width:720px;margin:0 auto;display:flex;
+              justify-content:space-between;align-items:center;gap:1rem}
+.topbar a{text-decoration:none;font-weight:600;font-size:.9rem}
+.topbar .volver{color:var(--naranja)}
+.topbar .volver:hover{color:var(--naranja-h)}
+.topbar .descargar{background:var(--naranja);color:#fff;padding:.45rem 1rem;
+                   border-radius:8px;font-size:.85rem;transition:background .15s}
+.topbar .descargar:hover{background:var(--naranja-h)}
+.container{max-width:720px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+header{margin-bottom:2.5rem}
+header .etiqueta{display:inline-block;color:var(--naranja);font-size:.78rem;
+                font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+                margin-bottom:.6rem}
+header h1{font-size:1.7rem;color:var(--texto-fuerte);margin-bottom:.4rem;
+          font-weight:800;letter-spacing:-.01em;line-height:1.25}
+header .fecha{color:var(--muted);font-size:1rem}
+.toc{background:var(--crema);border:1px solid var(--naranja-soft);
+     border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:2.5rem}
+.toc-titulo{font-size:.78rem;font-weight:700;color:var(--naranja);
+           text-transform:uppercase;letter-spacing:.1em;margin-bottom:.7rem}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin:.05rem 0;font-size:.93rem;line-height:1.45}
+.toc-l1>a{font-weight:600}
+.toc-l2{padding-left:.9rem}
+.toc-l3{padding-left:1.8rem;font-size:.86rem}
+.toc-l3>a{color:var(--muted)}
+.toc a{color:var(--texto);text-decoration:none;display:inline-block;
+      padding:.18rem 0;transition:color .12s,transform .12s}
+.toc a:hover{color:var(--naranja);transform:translateX(2px)}
+.contenido{font-size:1.02rem}
+.contenido h1,.contenido h2,.contenido h3{color:var(--naranja);
+                                          margin:2rem 0 .8rem;font-weight:700;
+                                          letter-spacing:-.005em;
+                                          scroll-margin-top:80px}
+.contenido h1{font-size:1.4rem}
+.contenido h2{font-size:1.2rem;border-bottom:2px solid var(--naranja-soft);
+              padding-bottom:.35rem}
+.contenido h3{font-size:1.05rem}
+.contenido p{margin-bottom:1rem}
+.contenido ul,.contenido ol{margin:.5rem 0 1.2rem 1.5rem}
+.contenido li{margin-bottom:.5rem}
+.contenido li::marker{color:var(--naranja)}
+.contenido strong{color:var(--texto-fuerte);font-weight:600}
+.contenido a{color:var(--link)}
+.contenido table{border-collapse:collapse;margin:1.2rem 0;width:100%;
+                font-size:.95rem}
+.contenido th,.contenido td{border:1px solid var(--borde);padding:.6rem .9rem;
+                            text-align:left}
+.contenido th{background:#fef3eb;color:var(--naranja);font-weight:600}
+.contenido blockquote{border-left:3px solid var(--naranja);padding-left:1rem;
+                     color:var(--muted);margin:1rem 0;font-style:italic}
+footer{text-align:center;color:#9ca3af;font-size:.85rem;
+       margin-top:4rem;padding-top:2rem;border-top:1px solid var(--borde)}
+footer a{color:var(--naranja);text-decoration:none}
+@media(max-width:640px){
+  .container{padding:2rem 1rem 3rem}
+  header h1{font-size:1.4rem}
+  .topbar .descargar{padding:.4rem .8rem;font-size:.8rem}
+}
+
+.sidebar{position:fixed;left:1.5rem;top:1.5rem;width:185px;
+        background:var(--card);border:1px solid var(--borde);
+        border-radius:12px;padding:1rem 1.1rem;z-index:5;
+        box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.sidebar-titulo{font-size:.72rem;font-weight:700;color:var(--naranja);
+                text-transform:uppercase;letter-spacing:.1em;
+                margin-bottom:.6rem;padding:0 .3rem}
+.sidebar ul{list-style:none;padding:0;margin:0}
+.sidebar li{margin:0}
+.sidebar a{color:var(--texto);text-decoration:none;display:block;
+          padding:.45rem .7rem;border-radius:7px;transition:all .15s;
+          font-size:.92rem}
+.sidebar a:hover{background:var(--naranja-soft);color:var(--naranja)}
+.sidebar a.active{background:var(--naranja);color:#fff;font-weight:600}
+@media(max-width:1140px){.sidebar{display:none}}
+
+.theme-toggle{position:fixed;top:1rem;right:1rem;z-index:100;
+              width:44px;height:44px;border-radius:50%;cursor:pointer;
+              background:rgba(255,255,255,.88);
+              backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+              border:1px solid rgba(0,0,0,.08);
+              box-shadow:0 2px 10px rgba(0,0,0,.12);
+              display:flex;align-items:center;justify-content:center;
+              transition:all .2s ease;padding:0;color:#1f2937}
+.theme-toggle svg{width:22px;height:22px;display:block}
+.theme-toggle:hover{transform:scale(1.1);
+                    box-shadow:0 4px 18px rgba(230,80,0,.3);
+                    color:var(--naranja)}
+.theme-toggle:active{transform:scale(.95)}
+[data-theme="dark"] .theme-toggle{background:rgba(26,29,39,.85);
+                                  border-color:rgba(255,255,255,.12);
+                                  box-shadow:0 2px 10px rgba(0,0,0,.5);
+                                  color:#ffd97a}
+[data-theme="dark"] .theme-toggle:hover{box-shadow:0 4px 18px rgba(255,217,122,.35);
+                                        color:#ffe69c}
+@media(max-width:840px){
+  .topbar-inner .descargar{margin-right:3.5rem}
+}
+
+[data-theme="dark"]{
+  --bg:#0f1117;
+  --card:#1a1d27;
+  --borde:#2e3248;
+  --texto:#e2e6f0;
+  --texto-fuerte:#f5f7fa;
+  --muted:#7a82a0;
+  --naranja-soft:#3a2010;
+  --crema:#1a1410;
+}
+[data-theme="dark"] body{background:var(--bg);color:var(--texto)}
+[data-theme="dark"] .topbar{background:rgba(15,17,23,.92);
+                            border-bottom-color:var(--borde)}
+[data-theme="dark"] header h1{color:var(--texto-fuerte)}
+[data-theme="dark"] .featured h2{color:var(--texto-fuerte)}
+[data-theme="dark"] .featured .snippet,
+[data-theme="dark"] .card .snippet{color:#a8b0c0}
+[data-theme="dark"] .featured{box-shadow:0 8px 30px rgba(0,0,0,.4)}
+[data-theme="dark"] .featured:hover{box-shadow:0 12px 40px rgba(255,122,42,.18)}
+[data-theme="dark"] .card:hover{box-shadow:0 6px 20px rgba(255,122,42,.15)}
+[data-theme="dark"] .toc{background:#22263a;border-color:var(--borde)}
+[data-theme="dark"] .toc a{color:var(--texto)}
+[data-theme="dark"] .sidebar{background:var(--card);border-color:var(--borde);
+                             box-shadow:0 4px 12px rgba(0,0,0,.4)}
+[data-theme="dark"] .contenido strong{color:var(--texto-fuerte)}
+[data-theme="dark"] .contenido h2{border-bottom-color:#3a2818}
+[data-theme="dark"] .contenido th{background:#2a1810;color:#ff9555}
+[data-theme="dark"] .contenido a{color:#79b8ff}
+[data-theme="dark"] footer{border-top-color:var(--borde);color:#6b7280}
+[data-theme="dark"] .historico-titulo{color:#9ca3af}
+[data-theme="dark"] .empty{background:var(--card);border-color:var(--borde)}
+[data-theme="dark"] .card .meta,
+[data-theme="dark"] .card{border-top-color:#2a2e44}
+</style>
+
+<script>
+(function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+function toggleTheme(){var h=document.documentElement;var n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}}
+</script>
+
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar modo" title="Cambiar a modo noche / día">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9 18h6"/>
+    <path d="M10 22h4"/>
+    <path d="M12 2a7 7 0 0 0-4 12.7c1 .8 1.5 1.7 1.5 2.7v.6h5v-.6c0-1 .5-1.9 1.5-2.7A7 7 0 0 0 12 2z"/>
+  </svg>
+</button>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="volver">← Todas las ediciones</a>
+    <a href="2026-11-30.docx" download class="descargar">⬇ Word</a>
+  </div>
+</nav>
+
+<aside class="sidebar">
+  <div class="sidebar-titulo">📚 Por sección</div>
+  <ul><li><a href="#mercados">Mercados</a></li><li><a href="#empresas">Empresas</a></li><li><a href="#economia">Economía</a></li><li><a href="#internacional">Internacional</a></li><li><a href="#innovacion">Innovación</a></li><li><a href="#opinion">Opinión</a></li></ul>
+</aside>
+<div class="container">
+<header>
+  <span class="etiqueta">Edición Lunes</span>
+  <h1>Resumen Diario Financiero</h1>
+  <div class="fecha">30 de noviembre de 2026</div>
+</header>
+<nav class="toc"><div class="toc-titulo">📍 En esta edición</div><ul><li class="toc-l1"><a href="#mercados">MERCADOS</a></li><li class="toc-l2"><a href="#1-tdlc-dicta-resolucion-sobre-consulta-de-metropago-por-prestacion-reciproca-de-servicios-de-recaudacion-y-carga-de-fondos">1.  TDLC dicta resolución sobre consulta de MetroPago por prestación recíproca de servicios de recaudación y carga de fondos</a></li><li class="toc-l2"><a href="#2-dolar-abre-al-alza-mientras-en-el-plano-internacional-la-divisa-ronda-nuevos-maximos-desde-marzo-de-2025">2.  Dólar abre al alza mientras en el plano internacional la divisa ronda nuevos máximos desde marzo de 2025</a></li><li class="toc-l2"><a href="#3-aluvion-en-san-carlos-de-apoquindo-como-estan-operando-los-seguros-tras-la-catastrofe">3.  Aluvión en San Carlos de Apoquindo: cómo están operando los seguros tras la catástrofe</a></li><li class="toc-l2"><a href="#4-juan-carlos-spencer-en-semana-clave-para-la-mk4-es-la-ultima-oportunidad-que-tenemos-para-ser-un-centro-financiero-regional">4.  Juan Carlos Spencer, en semana clave para la MK4: “Es la última oportunidad que tenemos para ser un centro financiero regional”</a></li><li class="toc-l2"><a href="#5-inmobiliarias-en-bolsa-buscan-retomar-sus-inversiones-ante-perspectivas-de-una-menor-oferta-de-viviendas">5.  Inmobiliarias en bolsa buscan retomar sus inversiones ante perspectivas de una menor oferta de viviendas</a></li><li class="toc-l1"><a href="#empresas">EMPRESAS</a></li><li class="toc-l2"><a href="#1-fundacion-defendamos-la-ciudad-solicita-hacerse-parte-en-juicio-contra-cambios-urbanisticos-del-gobierno-y-pide-dejar-sin-efecto-decreto">1.  Fundación Defendamos la Ciudad solicita hacerse parte en juicio contra cambios urbanísticos del gobierno y pide dejar sin efecto decreto</a></li><li class="toc-l2"><a href="#2-presidente-de-acera-advierte-por-cantidad-de-gremios-de-generacion-no-le-hace-bien-a-la-industria">2.  Presidente de Acera advierte por cantidad de gremios de generación: “No le hace bien a la industria”</a></li><li class="toc-l2"><a href="#3-a-tres-meses-del-deal-sky-aun-espera-su-turno-para-integrarse-al-grupo-abra">3.  A tres meses del deal, SKY aún espera su turno para integrarse al Grupo Abra</a></li><li class="toc-l2"><a href="#4-fisco-pide-casi-duplicar-pago-por-servidumbre-electrica-para-un-tramo-de-la-linea-kimal-lo-aguirre">4.  Fisco pide casi duplicar pago por servidumbre eléctrica para un tramo de la Línea Kimal-Lo Aguirre</a></li><li class="toc-l2"><a href="#5-grupo-argentino-presenta-proyecto-para-levantar-un-data-center-en-la-zona-de-puchuncavi-en-la-region-de-valparaiso">5.  Grupo argentino presenta proyecto para levantar un data center en la zona de Puchuncaví en la Región de Valparaíso</a></li><li class="toc-l2"><a href="#6-con-inversion-de-us-500-mil-debuta-en-chile-gimnasio-con-foco-en-mayores-de-50-anos">6.  Con inversión de US$ 500 mil, debuta en Chile gimnasio con foco en mayores de 50 años</a></li><li class="toc-l2"><a href="#7-patagonia-impulsa-nueva-campana-contra-salmonicultura-chilena-mientras-vende-su-propio-salmon-en-eeuu">7.  Patagonia impulsa nueva campaña contra salmonicultura chilena mientras vende su propio salmón en EEUU</a></li><li class="toc-l1"><a href="#economia">ECONOMÍA</a></li><li class="toc-l2"><a href="#1-la-produccion-industrial-volvio-a-caer-en-octubre-y-el-consumo-no-logro-mantener-su-repunte">1.  La producción industrial volvió a caer en octubre y el consumo no logró mantener su repunte</a></li><li class="toc-l2"><a href="#2-claves-del-congreso-este-lunes-termina-la-incertidumbre-porque-se-vota-la-ac-contra-rabat">2.  Claves del Congreso: este lunes termina la incertidumbre porque se vota la AC contra Rabat</a></li><li class="toc-l2"><a href="#3-banco-central-se-encamina-a-cumplir-un-ano-sin-mover-la-tasa-y-el-mercado-se-divide-sobre-su-proximo-paso">3.  Banco Central se encamina a cumplir un año sin mover la tasa y el mercado se divide sobre su próximo paso</a></li><li class="toc-l2"><a href="#4-analisis-de-economistas-de-oposicion-cuestiona-el-accionar-del-ministro-de-hacienda">4.  Análisis de economistas de oposición cuestiona el accionar del ministro de Hacienda</a></li><li class="toc-l2"><a href="#5-gobierno-define-contenidos-de-reforma-tributaria-pyme-y-convocara-a-actores-antes-de-ingresarla-al-congreso">5.  Gobierno define contenidos de reforma tributaria PYME y convocará a actores antes de ingresarla al Congreso</a></li><li class="toc-l1"><a href="#internacional">INTERNACIONAL</a></li><li class="toc-l2"><a href="#1-la-derecha-alcanza-el-poder-en-espana-nunez-feijoo-podria-gobernar-con-mayoria-absoluta-junto-a-vox-y-sanchez-reconoce-la-derrota">1.  La derecha alcanza el poder en España: Núñez Feijóo podría gobernar con mayoría absoluta junto a Vox y Sánchez reconoce la derrota</a></li><li class="toc-l2"><a href="#2-el-sector-industrial-chino-sigue-de-capa-caida-y-se-contrae-por-cuarta-vez-en-cinco-meses">2.  El sector industrial chino sigue de capa caída y se contrae por cuarta vez en cinco meses</a></li><li class="toc-l2"><a href="#3-los-paises-rezagados-en-medio-de-un-crecimiento-global-resiliente">3.  Los países rezagados en medio de un crecimiento global resiliente</a></li><li class="toc-l1"><a href="#innovacion">INNOVACIÓN</a></li><li class="toc-l2"><a href="#1-mas-de-un-tercio-de-las-empresas-en-chile-esta-poco-preparado-para-cumplir-la-ley-de-datos-personales">1.  Más de un tercio de las empresas en Chile está poco preparado para cumplir la Ley de Datos Personales</a></li><li class="toc-l1"><a href="#opinion">OPINIÓN</a></li><li class="toc-l2"><a href="#1-el-dinamismo-peruano-frente-al-rezago-regional">1.  El dinamismo peruano frente al rezago regional</a></li></ul></nav>
+<div class="contenido">
+<p><strong>DIARIO FINANCIERO</strong></p><p>Resumen Ejecutivo del Día</p><p>30 De Noviembre De 2026</p><p>6 secciones  ·  22 artículos</p><p><strong>ÍNDICE</strong></p><h1 id="mercados"><strong>MERCADOS</strong></h1><h2 id="1-tdlc-dicta-resolucion-sobre-consulta-de-metropago-por-prestacion-reciproca-de-servicios-de-recaudacion-y-carga-de-fondos"><strong>1.  TDLC dicta resolución sobre consulta de MetroPago por prestación recíproca de servicios de recaudación y carga de fondos</strong></h2><p>El Tribunal de Defensa de la Libre Competencia aprobó con condiciones la propuesta general de contratación de MetroPago, filial de Metro, para pactar con otros emisores no bancarios de tarjetas de prepago servicios recíprocos de recaudación y carga de fondos. La filial ya había ajustado su propuesta eliminando la exigencia de infraestructura física propia y la tarifa recíproca única, e incorporando un procedimiento reglado de solicitud. Entre las condiciones, deberá incluir a cooperativas de ahorro fiscalizadas por la CMF con patrimonio sobre UF 400.000, extender a otros emisores la carga con medios distintos al efectivo, adecuarse a la NCG 569 y reforzar el resguardo de información confidencial. Además, si los ingresos por otros servicios del giro llegan al 40% de los de recaudación y carga en un año, MetroPago tendrá que presentar una nueva propuesta.</p><h2 id="2-dolar-abre-al-alza-mientras-en-el-plano-internacional-la-divisa-ronda-nuevos-maximos-desde-marzo-de-2025"><strong>2.  Dólar abre al alza mientras en el plano internacional la divisa ronda nuevos máximos desde marzo de 2025</strong></h2><p>El tipo de cambio inició la última sesión de noviembre subiendo $3,1 hasta $1.037,3, impulsado por la fortaleza global del dólar, cuyo índice avanzaba 0,3% a 104,3 puntos, cerca de máximos desde marzo de 2025. El apoyo proviene del optimismo con acciones ligadas a la inteligencia artificial, de expectativas de una Fed más restrictiva y de flujos de reequilibrio de fin de mes, mientras el conflicto en Medio Oriente y las disrupciones en Ormuz mantienen riesgos inflacionarios. El cobre retrocedía levemente ante un PMI manufacturero chino aún bajo 50 puntos. La semana culmina con el informe de empleo de EEUU, donde se espera que la creación de nóminas baje a 90 mil desde 165 mil y el desempleo se mantenga en 4,1%.</p><h2 id="3-aluvion-en-san-carlos-de-apoquindo-como-estan-operando-los-seguros-tras-la-catastrofe"><strong>3.  Aluvión en San Carlos de Apoquindo: cómo están operando los seguros tras la catástrofe</strong></h2><p>A casi dos meses del aluvión del 8 de octubre en Las Condes, que afectó 253 hectáreas, destruyó 56 inmuebles y dañó cerca de 2.000 más, los procesos de liquidación de seguros avanzan dentro de los plazos legales según expertos y el gremio asegurador. La normativa fija un máximo general de 45 días corridos para el informe de liquidación, ampliable a 90 en ciertos casos, y seis días para pagar una vez aprobada la indemnización. Los mayores siniestros serían la Clínica San Carlos de Apoquindo de UC Christus, cubierta por un coaseguro con daños cercanos a UF 50 mil, y la sede de Duoc UC, con pérdidas sobre UF 50 mil aseguradas en Sura, ambos con liquidador designado. Para autos y viviendas ya deberían emitirse los primeros informes, y en empresas podría activarse la cobertura por paralización, que compensa el margen bruto perdido y no las ventas totales.</p><h2 id="4-juan-carlos-spencer-en-semana-clave-para-la-mk4-es-la-ultima-oportunidad-que-tenemos-para-ser-un-centro-financiero-regional"><strong>4.  Juan Carlos Spencer, en semana clave para la MK4: “Es la última oportunidad que tenemos para ser un centro financiero regional”</strong></h2><p>El gerente general de la Bolsa Electrónica de Chile sostiene que la reforma al mercado de capitales MK4, que esta semana recibe indicaciones en el Senado, es clave para atraer inversionistas extranjeros y convertir a Chile en exportador de servicios financieros, en un momento en que vecinos como Perú, Argentina y Uruguay avanzan más rápido. Según cita un estudio de Clapes UC, el peso del mercado de capitales podría pasar de 3% a 5% del PIB, generando empleo calificado y mayor recaudación de IVA vía comisiones y honorarios. Spencer valora que se amplíe el universo de acciones locales y extranjeras, que se facilite tanto el listado como el deslistamiento y que la baja del quórum de 2/3 mejore la liquidez. En el corto plazo espera mayores montos transados y retorno del retail a la bolsa, y propuso eliminar la exigencia de un número mínimo de corredores, que considera ajena a estándares internacionales y fuente de arbitraje frente a fintech no reguladas.</p><h2 id="5-inmobiliarias-en-bolsa-buscan-retomar-sus-inversiones-ante-perspectivas-de-una-menor-oferta-de-viviendas"><strong>5.  Inmobiliarias en bolsa buscan retomar sus inversiones ante perspectivas de una menor oferta de viviendas</strong></h2><p>Tras años de baja actividad, las inmobiliarias listadas vuelven a invertir, apoyadas en mejores resultados y en la exención de IVA a viviendas nuevas que rige desde el 1 de diciembre: Ingevec prepara 14 proyectos por unas UF 11,5 millones para 2027 y Moller &amp; Pérez-Cotapos alista 15 proyectos y retomó la compra de terrenos. A septiembre, Moller cuadruplicó utilidades e Ingevec las subió 27,1%, mientras Paz Corp ganó 5,5% menos y SalfaCorp sufrió un impacto de casi $30 mil millones por sobrecostos en Nueva Centinela. LarrainVial Asset Management prevé menos obras en los próximos 24 meses, lo que abriría espacio a nuevos desarrollos, pero advierte mayores costos desde 2028 por la Ley de 40 horas, presión en materiales y el fin del crédito especial a constructoras. Expertos dudan del efecto real de los incentivos y apuntan a que la rentabilidad dependerá de reducir costos y de la modificación de la OGUC.</p><h1 id="empresas"><strong>EMPRESAS</strong></h1><h2 id="1-fundacion-defendamos-la-ciudad-solicita-hacerse-parte-en-juicio-contra-cambios-urbanisticos-del-gobierno-y-pide-dejar-sin-efecto-decreto"><strong>1.  Fundación Defendamos la Ciudad solicita hacerse parte en juicio contra cambios urbanísticos del gobierno y pide dejar sin efecto decreto</strong></h2><p>La fundación liderada por Patricio Herman pidió sumarse al recurso de protección de vecinos de Ñuñoa contra el DS 68 del Minvu, que modificó la OGUC para permitir menos estacionamientos, mayor constructibilidad y más departamentos en el mismo volumen, y solicitó una orden de no innovar que suspenda su aplicación mientras se tramita la causa. Argumenta que los permisos otorgados en el intertanto se consolidarían como derechos adquiridos, como ocurrió en Estación Central, y alerta que el artículo transitorio permite a proyectos con permiso previo al 2 de octubre de 2026 aumentar hasta 20% su superficie hasta 2028. La Corte de Apelaciones admitió el recurso solo respecto del Minvu, que en su informe negó que la norma privilegie a la CChC o a las AFP por tratarse de una regla general. En paralelo, el gobierno defiende el decreto ante el Tribunal Constitucional tras un requerimiento de parlamentarios opositores.</p><h2 id="2-presidente-de-acera-advierte-por-cantidad-de-gremios-de-generacion-no-le-hace-bien-a-la-industria"><strong>2.  Presidente de Acera advierte por cantidad de gremios de generación: “No le hace bien a la industria”</strong></h2><p>Alfredo Solar, gerente regional de Atlas Renewable Energy y nuevo presidente de Acera desde el 12 de noviembre, plantea que la proliferación de gremios en generación confunde a la autoridad y propone buscar agendas comunes, invitando a las grandes eléctricas a reintegrarse tras la salida de Engie, Enel y Colbún. Sus prioridades son la electrificación de la demanda, la correcta operación del almacenamiento ya instalado, la adaptación de la red y condiciones para atraer centros de datos, bajo principios de certeza jurídica y estabilidad regulatoria. Valora el diagnóstico de la ministra de Energía y sugiere abrir el debate sobre migrar desde el modelo marginalista de costos declarados hacia un mercado de ofertas. También pide mayor velocidad normativa al Coordinador y la CNE, y considera superada la controversia por los PMGD tras la promulgación del DS 125.</p><h2 id="3-a-tres-meses-del-deal-sky-aun-espera-su-turno-para-integrarse-al-grupo-abra"><strong>3.  A tres meses del deal, SKY aún espera su turno para integrarse al Grupo Abra</strong></h2><p>Tres meses después del canje de acciones que llevó a la familia Paulmann a Abra Group, SKY Airline sigue alojada en una sociedad relacionada y no consolida en los estados financieros del conglomerado, estructura diseñada para proteger el balance del grupo en medio del alza del combustible. En octubre la aerolínea colocó bonos securitizados por $60.010 millones respaldados en venta de pasajes, pagaderos en 16 cuotas trimestrales, lo que le dio liquidez para capital de trabajo por los próximos meses. Además, el préstamo de US$70 millones de 2021 con Abra perdió su opción de conversión y ahora devenga 15% anual con vencimiento en noviembre de 2027. SKY, que vende cerca de US$1.000 millones al año con 36 aviones en leasing, ajusta rutas y contratos, reduce vuelos internacionales, potencia Perú y arrienda cinco aviones en México antes de su integración plena.</p><h2 id="4-fisco-pide-casi-duplicar-pago-por-servidumbre-electrica-para-un-tramo-de-la-linea-kimal-lo-aguirre"><strong>4.  Fisco pide casi duplicar pago por servidumbre eléctrica para un tramo de la Línea Kimal-Lo Aguirre</strong></h2><p>El Consejo de Defensa del Estado demandó ante un juzgado de Antofagasta a Conexión Kimal Lo Aguirre, sociedad de Transelec, ISA y China Southern Power Grid, para elevar las indemnizaciones por la servidumbre que cruza tres terrenos fiscales en Sierra Gorda y María Elena. La comisión tasadora designada por la SEC fijó pagos por $1.821 millones, $1.972 millones y $334 millones, que el Fisco considera basados en valores de suelo muy inferiores a los reales según tasadores de Bienes Nacionales. Pide subirlos a $3.855 millones, $3.415 millones y $707 millones, con lo que el total pasaría de $4.127 millones a $7.977 millones, y critica que los informes no son trazables ni cumplen la Norma Chilena de Tasación. La línea, de 1.346 km y hasta 3.000 MW, es el principal proyecto de transmisión en corriente continua del país.</p><h2 id="5-grupo-argentino-presenta-proyecto-para-levantar-un-data-center-en-la-zona-de-puchuncavi-en-la-region-de-valparaiso"><strong>5.  Grupo argentino presenta proyecto para levantar un data center en la zona de Puchuncaví en la Región de Valparaíso</strong></h2><p>El grupo argentino Flexen Global ingresó una consulta de pertinencia para que la autoridad ambiental defina si su proyecto de centro de datos en Puchuncaví debe someterse al SEIA. La iniciativa busca entregar infraestructura para alojamiento, procesamiento y almacenamiento de información, en línea con el Plan Nacional de Data Centers 2024-2030 y el auge global de este tipo de instalaciones. Contempla una subestación propia para conectarse al Sistema Eléctrico Nacional y 48 generadores diésel de respaldo de unos 2.250 kW cada uno, equivalentes a 108 MW de potencia total.</p><h2 id="6-con-inversion-de-us-500-mil-debuta-en-chile-gimnasio-con-foco-en-mayores-de-50-anos"><strong>6.  Con inversión de US$ 500 mil, debuta en Chile gimnasio con foco en mayores de 50 años</strong></h2><p>Con una inversión cercana a US$500 mil, Enrique Feliú abrió en Vitacura Gevity, un centro de entrenamiento exclusivo para mayores de 50 años, apostando al envejecimiento de la población: los mayores de 60 representan hoy 19,8% de los habitantes y llegarían a 36,5% en 2050 según el INE. El modelo ofrece entrenamiento personalizado centrado en fuerza, capacidad cardiovascular, equilibrio y velocidad de reacción, junto con un componente de interacción social entre socios. La empresa proyecta abrir dos sedes más en la Región Metropolitana y luego expandirse a regiones, aunque sin plazos ni ubicaciones definidos.</p><h2 id="7-patagonia-impulsa-nueva-campana-contra-salmonicultura-chilena-mientras-vende-su-propio-salmon-en-eeuu"><strong>7.  Patagonia impulsa nueva campaña contra salmonicultura chilena mientras vende su propio salmón en EEUU</strong></h2><p>Yvon Chouinard, fundador de la marca de ropa outdoor Patagonia, publicó una columna llamando a frenar la salmonicultura chilena por su impacto ambiental y el uso de antibióticos, sumándose a campañas previas como el documental Estado Salmonero de 2019. La paradoja es que, desde 2012, la compañía comercializa salmón silvestre en Estados Unidos, principal mercado de exportación de la industria chilena, a través de Patagonia Provisions, con precios de US$60 a US$72 por packs de seis conservas. La empresa además financia a WildFish, impulsora de una campaña que logró que más de 120 chefs de 26 países retiraran salmón de cultivo de sus cartas, y a una comunidad kawésqar opositora a la actividad.</p><h1 id="economia"><strong>ECONOMÍA</strong></h1><h2 id="1-la-produccion-industrial-volvio-a-caer-en-octubre-y-el-consumo-no-logro-mantener-su-repunte"><strong>1.  La producción industrial volvió a caer en octubre y el consumo no logró mantener su repunte</strong></h2><p>Según el INE, el Índice de Producción Industrial cayó 3,3% interanual en octubre, arrastrado por la minería, que retrocedió 5,9% con una baja de 8,4% en minería metálica por menor extracción de cobre, y por la manufactura, que se contrajo 2,1% debido a una caída de 22,5% en refinación de petróleo; solo electricidad, gas y agua creció 0,8%. En el comercio, el índice de actividad bajó 1,7% anual tras el repunte de septiembre, con una caída de 6,3% del mayorista, aunque acumula un alza de 2,4% en el año. Las ventas de supermercados apenas subieron 0,1% anual y cayeron 2,2% mensual en la serie desestacionalizada, mientras el comercio electrónico minorista creció 12,8% en doce meses y 15,4% en lo que va del año.</p><h2 id="2-claves-del-congreso-este-lunes-termina-la-incertidumbre-porque-se-vota-la-ac-contra-rabat"><strong>2.  Claves del Congreso: este lunes termina la incertidumbre porque se vota la AC contra Rabat</strong></h2><p>Despachado el Presupuesto 2027, el Congreso retoma su agenda con la votación en la Cámara de la acusación constitucional contra el ministro de Justicia Fernando Rabat, mientras el Ejecutivo busca asegurar votos y el Partido de la Gente decretó libertad de acción. En el Senado, la Comisión de Hacienda sesiona en doble jornada por la reforma al mercado de capitales MK4, y en la semana se revisarán la regulación de apuestas en línea, la sanción a la administración temeraria de fondos de pensiones y el contrato por horas. Además, se espera el ingreso del reajuste del sector público tras un acuerdo de 4,6% con 13 de las 16 organizaciones de la mesa.</p><h2 id="3-banco-central-se-encamina-a-cumplir-un-ano-sin-mover-la-tasa-y-el-mercado-se-divide-sobre-su-proximo-paso"><strong>3.  Banco Central se encamina a cumplir un año sin mover la tasa y el mercado se divide sobre su próximo paso</strong></h2><p>Los analistas anticipan que en la reunión del 15 de diciembre el Banco Central mantendrá la tasa en 4,5%, completando un año sin cambios, pero las visiones divergen hacia adelante. La actividad se ha debilitado con caída de la inversión y deterioro del empleo, mientras la inflación sigue sobre la meta aunque concentrada en componentes volátiles, que subieron 6,5% anual frente a 3,3% de los no volátiles. Gemines espera alzas en enero y marzo, mientras BICE y Coopeuch prevén un corredor sesgado al alza pero sin cambios en 2027, y Bci ve espacio para expectativas de recortes hacia mediados del próximo año. Otro foco del IPoM será una posible revisión de la tasa neutral, que podría subir a 4,5% o 4,75% desde el rango de 3,75%-4,75%, lo que convertiría la TPM actual en neutral o levemente expansiva.</p><h2 id="4-analisis-de-economistas-de-oposicion-cuestiona-el-accionar-del-ministro-de-hacienda"><strong>4.  Análisis de economistas de oposición cuestiona el accionar del ministro de Hacienda</strong></h2><p>Los economistas Osvaldo Rosales y Mauricio Jélvez, en un análisis para el Foro para el Desarrollo Justo y Sostenible y la Fundación Friedrich Ebert, atribuyen buena parte del deterioro económico a la gestión del ministro Jorge Quiroz, al que denominan “recesión Q”. Sostienen que el traspaso inmediato del alza del petróleo sin usar el Mepco y el recorte de inversión pública en plena desaceleración destruyeron confianza, ingreso real e inversión, restando cerca de 1,5 puntos de crecimiento pese a la rebaja tributaria a empresas. A su juicio, la caída desde un crecimiento esperado de 3% a uno nulo se explica por partes iguales entre el shock minero y las decisiones internas, con desempleo de 10% e inflación que rondaría 5% a fin de año. Reconocen que la economía podría crecer cerca de 3% en 2027 por menor base y proyectos de inversión por concretarse, pero el desafío será reducir el desempleo hacia 6%.</p><h2 id="5-gobierno-define-contenidos-de-reforma-tributaria-pyme-y-convocara-a-actores-antes-de-ingresarla-al-congreso"><strong>5.  Gobierno define contenidos de reforma tributaria PYME y convocará a actores antes de ingresarla al Congreso</strong></h2><p>Hacienda y Economía afinan un proyecto que mantendrá de forma permanente en 12,5% el impuesto de Primera Categoría para las pymes, evitando que suba al 23% previsto para 2029, y postergaron su ingreso para hacer una ronda prelegislativa con parlamentarios y gremios antes de presentarlo en diciembre. La reforma crea un sistema gradual por tramos según ventas anuales, similar al Global Complementario, con un primer tramo exento hasta UF 2.400; lo más probable es que el 12,5% aplique hasta UF 100 mil de ingresos y el 23% sobre UF 200 mil. El universo potencial ronda 1,5 millones de empresas, y el costo fiscal depende del número de tramos aún en discusión. También incluye simplificación tributaria para microempresas, una ordenanza tipo para patentes provisorias, dado que solo cuatro de cada diez municipios la tienen, y la posibilidad de emitir mini bonos vinculada a la MK4.</p><h1 id="internacional"><strong>INTERNACIONAL</strong></h1><h2 id="1-la-derecha-alcanza-el-poder-en-espana-nunez-feijoo-podria-gobernar-con-mayoria-absoluta-junto-a-vox-y-sanchez-reconoce-la-derrota"><strong>1.  La derecha alcanza el poder en España: Núñez Feijóo podría gobernar con mayoría absoluta junto a Vox y Sánchez reconoce la derrota</strong></h2><p>El Partido Popular ganó las elecciones generales españolas con 32,5% de los votos y 133 escaños, y junto a Vox, que sumó 19 diputados, y Unión del Pueblo Navarro alcanzaría 187 escaños, una mayoría absoluta. El PSOE quedó segundo con 28,9% y 115 escaños, y Pedro Sánchez reconoció la derrota y renunció a la secretaría general del partido y a su escaño. Alberto Núñez Feijóo prometió gestión y seriedad sin aclarar una alianza con Vox, cuyo líder Santiago Abascal planteó gobernar bajo la consigna de prioridad nacional.</p><h2 id="2-el-sector-industrial-chino-sigue-de-capa-caida-y-se-contrae-por-cuarta-vez-en-cinco-meses"><strong>2.  El sector industrial chino sigue de capa caída y se contrae por cuarta vez en cinco meses</strong></h2><p>El PMI manufacturero oficial de China se ubicó en 49,4 en noviembre, apenas sobre el 49,3 de octubre y aún en zona de contracción, con caídas en nuevos pedidos y pedidos de exportación por segundo mes, mientras el PMI no manufacturero se mantuvo en 49,7 y el compuesto subió a 50. La débil demanda interna y los altos costos de producción lastran a las fábricas, y la brecha entre sectores tecnológicos y tradicionales persiste, aunque las exportaciones de electrónica y autos mantienen al país en camino de cumplir su meta de crecimiento de 4,5%-5% en 2026. ING anticipa que la meta para 2027 se rebaje a alrededor de 4,5%, y la economía sigue expuesta a tensiones comerciales como los límites de la UE a híbridos y nuevos aranceles propuestos por EEUU.</p><h2 id="3-los-paises-rezagados-en-medio-de-un-crecimiento-global-resiliente"><strong>3.  Los países rezagados en medio de un crecimiento global resiliente</strong></h2><p>Pese a que el FMI proyecta una expansión global de 3,1% en 2026, sostenida en parte por la inversión en inteligencia artificial, Chile, Argentina, Francia y Japón cerrarían el año con crecimientos inferiores a 1%. Chile cayó 1,8% en el tercer trimestre con desplomes de 6,7% en inversión y 14,7% en PIB minero, el desempleo llegó a 10% y Bci prevé una contracción de 0,2% este año y un repunte de 2,7% en 2027, atribuyendo el rezago sobre todo a factores domésticos. Argentina habría entrado en recesión técnica con una expansión anual esperada de solo 0,7% y pérdida de empleos industriales, mientras Francia enfrenta estancamiento, un déficit fiscal de 5,5% del PIB y tasas a 10 años en 5%. Japón se contrajo levemente en el tercer trimestre por menor consumo e inversión, aunque algunos analistas esperan crecimiento de 0,9% en 2026 impulsado por la demanda ligada a la IA.</p><h1 id="innovacion"><strong>INNOVACIÓN</strong></h1><h2 id="1-mas-de-un-tercio-de-las-empresas-en-chile-esta-poco-preparado-para-cumplir-la-ley-de-datos-personales"><strong>1.  Más de un tercio de las empresas en Chile está poco preparado para cumplir la Ley de Datos Personales</strong></h2><p>Un estudio de Fontaine &amp; Cía y Akloe con la UAI sobre 75 organizaciones concluyó que 35% de las empresas está en una zona crítica, con alta exposición al riesgo en el tratamiento de datos personales y baja madurez para gestionarlo, justo cuando la entrada en vigencia de la ley se postergó al 15 de octubre de 2027. La madurez promedio fue de 56,1 puntos y la exposición al riesgo de 51,7, con una brecha marcada entre grandes empresas (67,6 puntos de madurez) y mipymes (38,9), pese a riesgos similares. Casi todas tratan datos sensibles y un 42% de las grandes usa IA o decisiones automatizadas, pero las mayores brechas están en retención de datos, seguridad técnica, gestión de incidentes y control de terceros; por ejemplo, 44% de quienes manejan datos sensibles no tiene medidas técnicas operativas. Solo 27% de las mipymes cuenta con un plan formal frente a 67% de las grandes, y los autores advierten que la postergación no reduce los riesgos legales y reputacionales.</p><h1 id="opinion"><strong>OPINIÓN</strong></h1><h2 id="1-el-dinamismo-peruano-frente-al-rezago-regional"><strong>1.  El dinamismo peruano frente al rezago regional</strong></h2><p>El editorial contrasta el crecimiento de Perú, que se expandió 3,1% en el tercer trimestre y acumula 3,2% a septiembre, con el escenario recesivo de Chile, que se contrajo 1,1% anual en ese periodo con una caída de 6,7% en inversión. Destaca que el dinamismo peruano, anterior al gobierno de Keiko Fujimori, se apoya en un alza de la inversión privada de 14,8% en el año y en un crecimiento de 4,7% de los sectores no primarios, más allá de los buenos términos de intercambio. Mientras Perú mantiene su producción de cobre en máximos y Argentina compite con incentivos a la minería, Chile ha visto caer su producción cerca de 2%. Concluye que los problemas mineros no explican por sí solos el rezago y que la consolidación fiscal debe acompañarse de mejores condiciones para invertir y elevar la productividad.</p>
+</div>
+<footer>
+  Análisis generado por Claude Cowork · Fuente: <a href="https://www.df.cl">df.cl</a>
+</footer>
+</div>
+
+<script>
+(function(){
+  var slugs = ['mercados','empresas','economia','internacional','innovacion','opinion'];
+  var enlaces = document.querySelectorAll('.sidebar a');
+  if(!enlaces.length) return;
+  var secciones = [];
+  slugs.forEach(function(s){
+    var el = document.getElementById(s);
+    if(el) secciones.push(el);
+  });
+  if(!secciones.length) return;
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var id = e.target.id;
+        enlaces.forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href').endsWith('#'+id));
+        });
+      }
+    });
+  }, {rootMargin:'-25% 0px -60% 0px'});
+  secciones.forEach(function(s){ obs.observe(s); });
+})();
+</script>
+
+</body>
+</html>

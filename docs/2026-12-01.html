@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1 de diciembre de 2026 · Resumen DF</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --naranja:#E65000;--naranja-h:#ff6a1a;--naranja-soft:#fde6d6;
+  --crema:#fff8f3;
+  --bg:#fff;--card:#fff;--borde:#e5e7eb;
+  --texto:#1f2937;--texto-fuerte:#111827;--muted:#6b7280;--link:#0056b3;
+}
+body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+     background:var(--bg);color:var(--texto);line-height:1.7;margin:0;
+     -webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;background:rgba(255,255,255,.92);
+        backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+        border-bottom:1px solid var(--borde);padding:.75rem 1rem;z-index:10}
+.topbar-inner{max-width:720px;margin:0 auto;display:flex;
+              justify-content:space-between;align-items:center;gap:1rem}
+.topbar a{text-decoration:none;font-weight:600;font-size:.9rem}
+.topbar .volver{color:var(--naranja)}
+.topbar .volver:hover{color:var(--naranja-h)}
+.topbar .descargar{background:var(--naranja);color:#fff;padding:.45rem 1rem;
+                   border-radius:8px;font-size:.85rem;transition:background .15s}
+.topbar .descargar:hover{background:var(--naranja-h)}
+.container{max-width:720px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+header{margin-bottom:2.5rem}
+header .etiqueta{display:inline-block;color:var(--naranja);font-size:.78rem;
+                font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+                margin-bottom:.6rem}
+header h1{font-size:1.7rem;color:var(--texto-fuerte);margin-bottom:.4rem;
+          font-weight:800;letter-spacing:-.01em;line-height:1.25}
+header .fecha{color:var(--muted);font-size:1rem}
+.toc{background:var(--crema);border:1px solid var(--naranja-soft);
+     border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:2.5rem}
+.toc-titulo{font-size:.78rem;font-weight:700;color:var(--naranja);
+           text-transform:uppercase;letter-spacing:.1em;margin-bottom:.7rem}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin:.05rem 0;font-size:.93rem;line-height:1.45}
+.toc-l1>a{font-weight:600}
+.toc-l2{padding-left:.9rem}
+.toc-l3{padding-left:1.8rem;font-size:.86rem}
+.toc-l3>a{color:var(--muted)}
+.toc a{color:var(--texto);text-decoration:none;display:inline-block;
+      padding:.18rem 0;transition:color .12s,transform .12s}
+.toc a:hover{color:var(--naranja);transform:translateX(2px)}
+.contenido{font-size:1.02rem}
+.contenido h1,.contenido h2,.contenido h3{color:var(--naranja);
+                                          margin:2rem 0 .8rem;font-weight:700;
+                                          letter-spacing:-.005em;
+                                          scroll-margin-top:80px}
+.contenido h1{font-size:1.4rem}
+.contenido h2{font-size:1.2rem;border-bottom:2px solid var(--naranja-soft);
+              padding-bottom:.35rem}
+.contenido h3{font-size:1.05rem}
+.contenido p{margin-bottom:1rem}
+.contenido ul,.contenido ol{margin:.5rem 0 1.2rem 1.5rem}
+.contenido li{margin-bottom:.5rem}
+.contenido li::marker{color:var(--naranja)}
+.contenido strong{color:var(--texto-fuerte);font-weight:600}
+.contenido a{color:var(--link)}
+.contenido table{border-collapse:collapse;margin:1.2rem 0;width:100%;
+                font-size:.95rem}
+.contenido th,.contenido td{border:1px solid var(--borde);padding:.6rem .9rem;
+                            text-align:left}
+.contenido th{background:#fef3eb;color:var(--naranja);font-weight:600}
+.contenido blockquote{border-left:3px solid var(--naranja);padding-left:1rem;
+                     color:var(--muted);margin:1rem 0;font-style:italic}
+footer{text-align:center;color:#9ca3af;font-size:.85rem;
+       margin-top:4rem;padding-top:2rem;border-top:1px solid var(--borde)}
+footer a{color:var(--naranja);text-decoration:none}
+@media(max-width:640px){
+  .container{padding:2rem 1rem 3rem}
+  header h1{font-size:1.4rem}
+  .topbar .descargar{padding:.4rem .8rem;font-size:.8rem}
+}
+
+.sidebar{position:fixed;left:1.5rem;top:1.5rem;width:185px;
+        background:var(--card);border:1px solid var(--borde);
+        border-radius:12px;padding:1rem 1.1rem;z-index:5;
+        box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.sidebar-titulo{font-size:.72rem;font-weight:700;color:var(--naranja);
+                text-transform:uppercase;letter-spacing:.1em;
+                margin-bottom:.6rem;padding:0 .3rem}
+.sidebar ul{list-style:none;padding:0;margin:0}
+.sidebar li{margin:0}
+.sidebar a{color:var(--texto);text-decoration:none;display:block;
+          padding:.45rem .7rem;border-radius:7px;transition:all .15s;
+          font-size:.92rem}
+.sidebar a:hover{background:var(--naranja-soft);color:var(--naranja)}
+.sidebar a.active{background:var(--naranja);color:#fff;font-weight:600}
+@media(max-width:1140px){.sidebar{display:none}}
+
+.theme-toggle{position:fixed;top:1rem;right:1rem;z-index:100;
+              width:44px;height:44px;border-radius:50%;cursor:pointer;
+              background:rgba(255,255,255,.88);
+              backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+              border:1px solid rgba(0,0,0,.08);
+              box-shadow:0 2px 10px rgba(0,0,0,.12);
+              display:flex;align-items:center;justify-content:center;
+              transition:all .2s ease;padding:0;color:#1f2937}
+.theme-toggle svg{width:22px;height:22px;display:block}
+.theme-toggle:hover{transform:scale(1.1);
+                    box-shadow:0 4px 18px rgba(230,80,0,.3);
+                    color:var(--naranja)}
+.theme-toggle:active{transform:scale(.95)}
+[data-theme="dark"] .theme-toggle{background:rgba(26,29,39,.85);
+                                  border-color:rgba(255,255,255,.12);
+                                  box-shadow:0 2px 10px rgba(0,0,0,.5);
+                                  color:#ffd97a}
+[data-theme="dark"] .theme-toggle:hover{box-shadow:0 4px 18px rgba(255,217,122,.35);
+                                        color:#ffe69c}
+@media(max-width:840px){
+  .topbar-inner .descargar{margin-right:3.5rem}
+}
+
+[data-theme="dark"]{
+  --bg:#0f1117;
+  --card:#1a1d27;
+  --borde:#2e3248;
+  --texto:#e2e6f0;
+  --texto-fuerte:#f5f7fa;
+  --muted:#7a82a0;
+  --naranja-soft:#3a2010;
+  --crema:#1a1410;
+}
+[data-theme="dark"] body{background:var(--bg);color:var(--texto)}
+[data-theme="dark"] .topbar{background:rgba(15,17,23,.92);
+                            border-bottom-color:var(--borde)}
+[data-theme="dark"] header h1{color:var(--texto-fuerte)}
+[data-theme="dark"] .featured h2{color:var(--texto-fuerte)}
+[data-theme="dark"] .featured .snippet,
+[data-theme="dark"] .card .snippet{color:#a8b0c0}
+[data-theme="dark"] .featured{box-shadow:0 8px 30px rgba(0,0,0,.4)}
+[data-theme="dark"] .featured:hover{box-shadow:0 12px 40px rgba(255,122,42,.18)}
+[data-theme="dark"] .card:hover{box-shadow:0 6px 20px rgba(255,122,42,.15)}
+[data-theme="dark"] .toc{background:#22263a;border-color:var(--borde)}
+[data-theme="dark"] .toc a{color:var(--texto)}
+[data-theme="dark"] .sidebar{background:var(--card);border-color:var(--borde);
+                             box-shadow:0 4px 12px rgba(0,0,0,.4)}
+[data-theme="dark"] .contenido strong{color:var(--texto-fuerte)}
+[data-theme="dark"] .contenido h2{border-bottom-color:#3a2818}
+[data-theme="dark"] .contenido th{background:#2a1810;color:#ff9555}
+[data-theme="dark"] .contenido a{color:#79b8ff}
+[data-theme="dark"] footer{border-top-color:var(--borde);color:#6b7280}
+[data-theme="dark"] .historico-titulo{color:#9ca3af}
+[data-theme="dark"] .empty{background:var(--card);border-color:var(--borde)}
+[data-theme="dark"] .card .meta,
+[data-theme="dark"] .card{border-top-color:#2a2e44}
+</style>
+
+<script>
+(function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+function toggleTheme(){var h=document.documentElement;var n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}}
+</script>
+
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar modo" title="Cambiar a modo noche / día">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9 18h6"/>
+    <path d="M10 22h4"/>
+    <path d="M12 2a7 7 0 0 0-4 12.7c1 .8 1.5 1.7 1.5 2.7v.6h5v-.6c0-1 .5-1.9 1.5-2.7A7 7 0 0 0 12 2z"/>
+  </svg>
+</button>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="volver">← Todas las ediciones</a>
+    <a href="2026-12-01.docx" download class="descargar">⬇ Word</a>
+  </div>
+</nav>
+
+<aside class="sidebar">
+  <div class="sidebar-titulo">📚 Por sección</div>
+  <ul><li><a href="#mercados">Mercados</a></li><li><a href="#empresas">Empresas</a></li><li><a href="#economia">Economía</a></li><li><a href="#internacional">Internacional</a></li><li><a href="#innovacion">Innovación</a></li><li><a href="#opinion">Opinión</a></li></ul>
+</aside>
+<div class="container">
+<header>
+  <span class="etiqueta">Edición Martes</span>
+  <h1>Resumen Diario Financiero</h1>
+  <div class="fecha">1 de diciembre de 2026</div>
+</header>
+<nav class="toc"><div class="toc-titulo">📍 En esta edición</div><ul><li class="toc-l1"><a href="#mercados">MERCADOS</a></li><li class="toc-l2"><a href="#1-ipsa-supera-los-10900-puntos-en-positivo-entorno-bursatil-global-y-se-sobrepone-a-la-contraccion-del-imacec-en-octubre">1.  IPSA supera los 10.900 puntos en positivo entorno bursátil global y se sobrepone a la contracción del Imacec en octubre</a></li><li class="toc-l2"><a href="#2-dolar-abre-a-la-baja-en-medio-de-fuerte-alza-del-cobre-y-a-pesar-del-decepcionante-imacec-de-octubre">2.  Dólar abre a la baja en medio de fuerte alza del cobre y a pesar del decepcionante Imacec de octubre</a></li><li class="toc-l2"><a href="#3-crecimiento-e-inflacion-moderada-los-escenarios-de-julius-baer-para-el-proximo-ano">3.  Crecimiento e inflación moderada: los escenarios de Julius Baer para el próximo año</a></li><li class="toc-l2"><a href="#4-cuanta-deuda-puede-absorber-el-mercado-de-bonos-para-financiar-ia-la-proyeccion-de-schroders-para-2027">4.  ¿Cuánta deuda puede absorber el mercado de bonos para financiar IA? La proyección de Schroders para 2027</a></li><li class="toc-l2"><a href="#5-ejecutivo-presenta-indicaciones-en-mk4-mejora-gobernanza-del-fonavi-y-faculta-a-la-cmf-para-intervenir-agf">5.  Ejecutivo presenta indicaciones en MK4: mejora gobernanza del Fonavi y faculta a la CMF para intervenir AGF</a></li><li class="toc-l2"><a href="#6-a-solicitud-de-la-cmf-plansee-corrige-aviso-de-opa-por-molymet-y-suma-acciones-adquiridas-en-abril">6.  A solicitud de la CMF: Plansee corrige aviso de OPA por Molymet y suma acciones adquiridas en abril</a></li><li class="toc-l1"><a href="#empresas">EMPRESAS</a></li><li class="toc-l2"><a href="#1-la-chocolateria-la-fete-ajusta-su-ruta-de-crecimiento-modera-meta-de-aperturas-e-invertira-us-14-millones-en-2027">1.  La chocolatería La Fête ajusta su ruta de crecimiento: modera meta de aperturas e invertirá US$ 1,4 millones en 2027</a></li><li class="toc-l2"><a href="#2-isapres-consolidan-recuperacion-y-acumulan-mas-suscripciones-que-desafiliaciones-en-2026">2.  Isapres consolidan recuperación y acumulan más suscripciones que desafiliaciones en 2026</a></li><li class="toc-l2"><a href="#3-nuevas-normas-bajarian-en-hasta-25-el-ingreso-requerido-para-comprar-un-departamento">3.  Nuevas normas bajarían en hasta 25% el ingreso requerido para comprar un departamento</a></li><li class="toc-l1"><a href="#economia">ECONOMÍA</a></li><li class="toc-l2"><a href="#1-encuesta-cep-revela-un-fuerte-deterioro-en-la-percepcion-de-la-situacion-economica-y-pesimismo-alcanza-niveles-similares-a-los-de-la-crisis-asiatica">1.  Encuesta CEP revela un fuerte deterioro en la percepción de la situación económica y pesimismo alcanza niveles similares a los de la crisis asiática</a></li><li class="toc-l2"><a href="#2-el-imacec-cae-con-fuerza-en-octubre-en-la-cuarta-contraccion-mensual-consecutiva-de-la-actividad-economica">2.  El Imacec cae con fuerza en octubre en la cuarta contracción mensual consecutiva de la actividad económica</a></li><li class="toc-l2"><a href="#3-se-redujo-el-empleo-generado-por-la-inversion-publica-durante-el-tercer-trimestre">3.  Se redujo el empleo generado por la inversión pública durante el tercer trimestre</a></li><li class="toc-l2"><a href="#4-cnc-votara-reforma-estatutaria-para-permitir-que-sus-presidentes-puedan-optar-a-un-tercer-mandato">4.  CNC votará reforma estatutaria para permitir que sus presidentes puedan optar a un tercer mandato</a></li><li class="toc-l2"><a href="#5-la-casen-llega-a-37-de-su-meta-en-su-primer-mes-de-trabajo-en-terreno">5.  La Casen llega a 37% de su meta en su primer mes de trabajo en terreno</a></li><li class="toc-l1"><a href="#internacional">INTERNACIONAL</a></li><li class="toc-l2"><a href="#1-kim-jong-un-realiza-historica-visita-de-estado-a-china-y-abre-un-canal-indirecto-de-dialogo-con-trump-de-cara-al-g20">1.  Kim Jong Un realiza histórica visita de Estado a China y abre un canal indirecto de diálogo con Trump de cara al G20</a></li><li class="toc-l2"><a href="#2-lagarde-se-alista-para-presidir-el-foro-economico-mundial-tras-dejar-el-bce">2.  Lagarde se alista para presidir el Foro Económico Mundial tras dejar el BCE</a></li><li class="toc-l2"><a href="#3-santiago-lacalle-excoordinador-del-programa-economico-del-pp-los-ciudadanos-confian-en-la-estructura-de-gobierno-de-coalicion-del-pp-y-vox">3.  Santiago Lacalle, excoordinador del programa económico del PP: “Los ciudadanos confían en la estructura de gobierno de coalición del PP y Vox”</a></li><li class="toc-l2"><a href="#4-diego-sanchez-de-la-cruz-jefe-de-estudios-del-instituto-juan-de-mariana-creo-que-abascal-ocupara-una-vicepresidencia-del-gobierno-y-vox-tendra-tres-o-cuatro-ministerios">4.  Diego Sánchez de la Cruz, jefe de Estudios del Instituto Juan de Mariana: “Creo que Abascal ocupará una vicepresidencia del gobierno y Vox tendrá tres o cuatro ministerios”</a></li><li class="toc-l1"><a href="#innovacion">INNOVACIÓN</a></li><li class="toc-l2"><a href="#1-anthropic-detecta-fallas-en-criptografia-y-afirma-que-no-representan-una-amenaza-inmediata">1.  Anthropic detecta fallas en criptografía y afirma que no representan una amenaza inmediata</a></li><li class="toc-l2"><a href="#2-congreso-futuro-2027-crece-sera-en-la-estacion-mapocho-suma-una-tercera-cumbre-y-mas-expositores">2.  Congreso Futuro 2027 crece: será en la Estación Mapocho, suma una tercera cumbre y más expositores</a></li><li class="toc-l1"><a href="#opinion">OPINIÓN</a></li><li class="toc-l2"><a href="#1-los-proximos-desafios-economicos-de-espana">1.  Los próximos desafíos económicos de España</a></li></ul></nav>
+<div class="contenido">
+<p><strong>DIARIO FINANCIERO</strong></p><p>Resumen Ejecutivo del Día</p><p>1 De Diciembre De 2026</p><p>6 secciones  ·  21 artículos</p><p><strong>ÍNDICE</strong></p><h1 id="mercados"><strong>MERCADOS</strong></h1><h2 id="1-ipsa-supera-los-10900-puntos-en-positivo-entorno-bursatil-global-y-se-sobrepone-a-la-contraccion-del-imacec-en-octubre"><strong>1.  IPSA supera los 10.900 puntos en positivo entorno bursátil global y se sobrepone a la contracción del Imacec en octubre</strong></h2><p>La Bolsa de Santiago inició diciembre con un alza de 0,6% del MSCI IPSA hasta 10.935,72 puntos, encaminándose a su quinta sesión consecutiva de ganancias, liderada por Entel, Itaú y Cenco Malls, pese a la caída del Imacec de octubre. En noviembre el índice avanzó 6%, su mejor mes desde comienzos de año, aunque medido en dólares la ganancia se reduce a 1,7%; en lo que va de 2026 rinde 4,3% en pesos pero pierde 9% en dólares. A nivel global, los futuros de Wall Street anticipaban una apertura positiva, con Nvidia subiendo 4,2% ante versiones de que el gobierno de Trump evalúa tomar una participación en la compañía, mientras la tasa del Tesoro a 10 años volvía a superar el 5%. El mercado espera datos de empleo e ISM manufacturero en EEUU antes del informe de nóminas del viernes.</p><h2 id="2-dolar-abre-a-la-baja-en-medio-de-fuerte-alza-del-cobre-y-a-pesar-del-decepcionante-imacec-de-octubre"><strong>2.  Dólar abre a la baja en medio de fuerte alza del cobre y a pesar del decepcionante Imacec de octubre</strong></h2><p>El tipo de cambio cayó $3,6 hasta $1.031,5 en la apertura del martes, luego de subir más de $40 en noviembre y encadenar su racha de alzas mensuales más larga desde 2021. El retroceso respondió a un debilitamiento global del dólar (el dollar index bajaba 0,2%) y a un rebote de 1,8% del cobre a US$5,58 por libra, tras desplomarse 14,6% en noviembre, su peor mes desde 2011. El peso se apreciaba incluso tras un Imacec de octubre que cayó 1,7% anual, peor que el -1% esperado. ING estima que el dólar global está sobrecomprado, con el mercado descontando 42 pb de alzas de la Fed hasta enero de 2027 y 75 pb a junio, y prevé una recuperación de las monedas más sensibles al riesgo.</p><h2 id="3-crecimiento-e-inflacion-moderada-los-escenarios-de-julius-baer-para-el-proximo-ano"><strong>3.  Crecimiento e inflación moderada: los escenarios de Julius Baer para el próximo año</strong></h2><p>Julius Baer proyecta que en 2027 la economía mundial transitará hacia un escenario de crecimiento sin presiones inflacionarias, aunque condiciones financieras más restrictivas moderarían la actividad en EEUU sin llevarla a recesión, lo que implicaría retornos más bajos y estrategias más defensivas. El principal riesgo es una inflación persistente que obligue a la Fed a endurecer su política; en renta variable destaca que el P/U proyectado del S&amp;P 500 cayó cerca de 20% en 2026, dejando un punto de partida atractivo, y dentro de IA prefiere proveedores de nube sobre fabricantes de chips, además de salud, utilities, China e India. En renta fija favorece bonos de alta calidad y duración, con retornos basados en cupones, y anticipa caídas del petróleo y gas, un dólar que perdería fuerza tras un inicio firme y una visión positiva del oro. Tras la caída del cobre, el 20 de noviembre adoptó una postura favorable sobre el metal con un objetivo de retorno de largo plazo de 25%, apoyado en un déficit estructural impulsado por la electrificación.</p><h2 id="4-cuanta-deuda-puede-absorber-el-mercado-de-bonos-para-financiar-ia-la-proyeccion-de-schroders-para-2027"><strong>4.  ¿Cuánta deuda puede absorber el mercado de bonos para financiar IA? La proyección de Schroders para 2027</strong></h2><p>Schroders mantiene su confianza en el potencial de la inteligencia artificial, pero advierte que tanto ese auge como el gasto público se financian cada vez más con deuda, por lo que la pregunta clave para 2027 es cuánto endeudamiento pueden absorber los mercados de bonos, dado que ambos riesgos están cada vez más correlacionados. La gestora alerta sobre la concentración de los mercados y prevé que altas expectativas y un mayor costo de capital pongan a prueba utilidades y valorizaciones, con posibles decepciones en la adopción de IA. Ve oportunidades en mercados privados que salen de una desaceleración y en renta fija, pues los rendimientos soberanos están en máximos de varios años o décadas, y tasas de 5% a 7% permiten que los cupones generen buena parte del retorno. Además, espera que el ciclo bajista del dólar se reanude en 2027, favoreciendo la deuda emergente en moneda local.</p><h2 id="5-ejecutivo-presenta-indicaciones-en-mk4-mejora-gobernanza-del-fonavi-y-faculta-a-la-cmf-para-intervenir-agf"><strong>5.  Ejecutivo presenta indicaciones en MK4: mejora gobernanza del Fonavi y faculta a la CMF para intervenir AGF</strong></h2><p>El gobierno ingresó indicaciones al proyecto de mercado de capitales MK4 en el Senado, centradas en dar independencia al comité de supervisión del Fonavi respecto de BancoEstado, que será integrado por tres miembros nombrados por el Presidente con acuerdo del Senado, y sin el cual el fondo no podrá constituirse. En ahorro para la vivienda, permite pagar anticipadamente el pie de viviendas en verde con un saldo ahorrado de al menos 7% del precio y garantías de la inmobiliaria, y reconoce ahorros previos de 30 meses o más para acceder a la bonificación sin abrir una cuenta AVV. También amplía la Bolsa Junior a cualquier empresa eliminando el requisito de innovación, y aumenta en 42 cupos la dotación de la CMF. Además, otorga al regulador herramientas graduales para intervenir AGF con problemas patrimoniales o de gestión, desde planes de regularización hasta administradores provisionales y la liquidación de fondos.</p><h2 id="6-a-solicitud-de-la-cmf-plansee-corrige-aviso-de-opa-por-molymet-y-suma-acciones-adquiridas-en-abril"><strong>6.  A solicitud de la CMF: Plansee corrige aviso de OPA por Molymet y suma acciones adquiridas en abril</strong></h2><p>La austriaca Plansee actualizó el prospecto de su OPA por Molymet tras un oficio de la CMF que objetó la falta del domicilio legal de su filial chilena y de antecedentes de su controlador directo. El regulador también detectó una diferencia de 13.100 acciones en el total declarado y de 36 mil títulos en el historial de adquisiciones. Plansee aclaró que las 36 mil acciones fueron compradas entre el 20 y 21 de marzo de 2018, mientras que los 13.100 papeles se adquirieron en abril de este año y permanecen en custodia de Banchile en proceso de traspaso al registro de accionistas a su nombre.</p><h1 id="empresas"><strong>EMPRESAS</strong></h1><h2 id="1-la-chocolateria-la-fete-ajusta-su-ruta-de-crecimiento-modera-meta-de-aperturas-e-invertira-us-14-millones-en-2027"><strong>1.  La chocolatería La Fête ajusta su ruta de crecimiento: modera meta de aperturas e invertirá US$ 1,4 millones en 2027</strong></h2><p>La Fête, controlada por Nestlé desde 2020, redujo su meta de expansión y llegará a 78 tiendas a fines de 2027 desde las 74 actuales, frente a las 90 proyectadas en 2025, para concentrarse en potenciar sus activos y la relación con los clientes. Invertirá US$1,4 millones en 2027, menos que los US$3,5 millones de 2025-2026, en aperturas, productividad de su fábrica de 400 trabajadores, canales digitales y experiencia en tienda. Su gerente, José Manuel Aguirre, afirma que en cinco años duplicaron ventas y triplicaron el resultado operacional, con cerca de 40% de participación en chocolate premium y un 22% de ingresos provenientes de innovación. Descarta por ahora la internacionalización en 2027, priorizando la presencia nacional pese al escenario de bajo crecimiento.</p><h2 id="2-isapres-consolidan-recuperacion-y-acumulan-mas-suscripciones-que-desafiliaciones-en-2026"><strong>2.  Isapres consolidan recuperación y acumulan más suscripciones que desafiliaciones en 2026</strong></h2><p>Las isapres completaron en septiembre cinco meses seguidos con más suscripciones que desahucios, con un saldo positivo de 1.847 contratos, el mayor del año, acumulando 6.050 contratos netos desde mayo. Con ello, por primera vez en 2026 el balance anual es positivo: 171.840 suscripciones frente a 170.756 desafiliaciones entre enero y septiembre. El número de cotizantes creció por tercer mes consecutivo hasta 1.516.428, con 2.419.074 beneficiarios, aunque aún lejos de los 1,95 millones de cotizantes y 3,2 millones de beneficiarios de enero de 2022. Colmena y Esencial lideraron la captación neta del mes, mientras Consalud, Banmédica y Vida Tres registraron saldos negativos.</p><h2 id="3-nuevas-normas-bajarian-en-hasta-25-el-ingreso-requerido-para-comprar-un-departamento"><strong>3.  Nuevas normas bajarían en hasta 25% el ingreso requerido para comprar un departamento</strong></h2><p>Un estudio de Colliers estima que la combinación de la nueva Ordenanza General de Urbanismo, el subsidio a la tasa hipotecaria y la ampliación del subsidio DS1 reduciría entre 20% y 25% el ingreso familiar necesario para comprar un departamento en Santiago. La flexibilización de densidad y estacionamientos permitiría construir unidades bajo UF 4.000 en comunas donde hoy casi no existen, como Providencia (2% de la oferta) o Vitacura (0%), habilitando el aporte de UF 400 del DS1. Para un departamento de 35 m2 con crédito a 30 años y 20% de pie, el ingreso requerido en Providencia bajaría de $2,35 a $1,88 millones y en Macul de $1,39 a $1,03 millones. Así, unos 70 mil hogares adicionales podrían acceder en las ocho comunas analizadas, cifra que llegaría a 300 mil en toda la Región Metropolitana, aunque sin garantizar la aprobación de créditos.</p><h1 id="economia"><strong>ECONOMÍA</strong></h1><h2 id="1-encuesta-cep-revela-un-fuerte-deterioro-en-la-percepcion-de-la-situacion-economica-y-pesimismo-alcanza-niveles-similares-a-los-de-la-crisis-asiatica"><strong>1.  Encuesta CEP revela un fuerte deterioro en la percepción de la situación económica y pesimismo alcanza niveles similares a los de la crisis asiática</strong></h2><p>La encuesta CEP de octubre-noviembre mostró que la preocupación por el empleo saltó de 18% a 35%, el segundo mayor aumento de la serie desde 1994 tras la crisis asiática, mientras quienes califican mal la situación económica del país subieron de 45% a 62%. Las expectativas también empeoraron: 39% cree que la economía empeorará en 12 meses, frente a 24% que espera una mejora. La aprobación del gobierno de José Antonio Kast cayó de 34% a 21% y la desaprobación subió a 69%, la segunda más alta desde el estallido social, y el ministro de Hacienda, Jorge Quiroz, encabeza la evaluación negativa con 74%. El sondeo además reveló que 89% apoya pactar jornadas flexibles o parciales y que 55% ha usado inteligencia artificial, aunque la mayoría percibe efectos negativos en el pensamiento, la privacidad y el aprendizaje.</p><h2 id="2-el-imacec-cae-con-fuerza-en-octubre-en-la-cuarta-contraccion-mensual-consecutiva-de-la-actividad-economica"><strong>2.  El Imacec cae con fuerza en octubre en la cuarta contracción mensual consecutiva de la actividad económica</strong></h2><p>La actividad económica cayó 1,7% anual en octubre, una contracción peor que el consenso y la cuarta mensual consecutiva, sumando ocho caídas en el año; en la serie desestacionalizada retrocedió 0,1% mensual y 2,0% en doce meses, con un día hábil menos. El principal factor fue la minería, que se contrajo 7,2% por menores leyes del cobre, arrastrando a la producción de bienes a una baja de 3,3%, mientras la industria cayó 4,8% por menor elaboración de combustibles, químicos y alimentos. El Imacec no minero bajó 1,0% anual, el comercio retrocedió 1,8% por menores ventas mayoristas de maquinaria y automotrices, y los servicios cedieron 0,7% por servicios empresariales y de transporte. Solo el resto de bienes creció 1,9%, impulsado por mayor generación eléctrica gracias a la disponibilidad de agua.</p><h2 id="3-se-redujo-el-empleo-generado-por-la-inversion-publica-durante-el-tercer-trimestre"><strong>3.  Se redujo el empleo generado por la inversión pública durante el tercer trimestre</strong></h2><p>Según la Dipres, la inversión pública apoyó la creación de 554.183 empleos al cierre del tercer trimestre, por debajo de los 596.031 del segundo trimestre y de los 567.627 de un año antes, con Vivienda y Obras Públicas concentrando cerca del 70%. A septiembre, el gasto de capital solo había ejecutado 56,6% del presupuesto anual, frente al 60,2% de los dos años previos, con la inversión pública apenas sobre 50% y caídas interanuales de 22,3% en inversión y 4,4% en transferencias de capital. La merma se explica por menor gasto del MOP en vialidad, concesiones y obras hidráulicas, lentitud en Vivienda y Salud, y menores transferencias a gobiernos regionales, en un contexto de cambio de administración. El gobierno prepara un segundo paquete para acelerar proyectos y, en el protocolo presupuestario de 36 puntos, se comprometió a dar seguimiento y priorizar inversiones intensivas en empleo para 2027.</p><h2 id="4-cnc-votara-reforma-estatutaria-para-permitir-que-sus-presidentes-puedan-optar-a-un-tercer-mandato"><strong>4.  CNC votará reforma estatutaria para permitir que sus presidentes puedan optar a un tercer mandato</strong></h2><p>La Cámara Nacional de Comercio realizará el 2 de diciembre una asamblea extraordinaria para votar una reforma estatutaria que permitiría a sus presidentes una segunda reelección, revirtiendo la restricción aprobada en diciembre de 2023. La iniciativa nació de una carta firmada por cerca de 60 socios que respaldan la gestión de José Pakomio y buscan habilitarlo para un período adicional de dos años, argumentando la necesidad de liderazgos con experiencia ante desafíos de crecimiento, empleo y comercio ilícito. La reforma requiere el apoyo de dos tercios de los socios y solo habilitaría la candidatura, sin impedir otras postulaciones; la elección del directorio se resolverá en abril de 2027.</p><h2 id="5-la-casen-llega-a-37-de-su-meta-en-su-primer-mes-de-trabajo-en-terreno"><strong>5.  La Casen llega a 37% de su meta en su primer mes de trabajo en terreno</strong></h2><p>La encuesta Casen 2026 completó en su primer mes de terreno el 37% de su meta, con más de 27 mil hogares encuestados en las 16 regiones y 335 comunas del país. Las regiones con mayor avance son la Metropolitana, Biobío, Valparaíso y O'Higgins. El Ministerio de Desarrollo Social busca superar los 75 mil hogares hasta el 31 de enero y llamó a la población a colaborar con los encuestadores, recalcando la confidencialidad de la información.</p><h1 id="internacional"><strong>INTERNACIONAL</strong></h1><h2 id="1-kim-jong-un-realiza-historica-visita-de-estado-a-china-y-abre-un-canal-indirecto-de-dialogo-con-trump-de-cara-al-g20"><strong>1.  Kim Jong Un realiza histórica visita de Estado a China y abre un canal indirecto de diálogo con Trump de cara al G20</strong></h2><p>Kim Jong Un realizó su primera visita de Estado a China, un honor protocolar que Beijing no otorgaba a un líder norcoreano desde 1982 y que lo equipara a Trump y Putin, en señal de la recomposición de vínculos tras el acercamiento de Pyongyang con Moscú. Ambos países han reanudado servicios ferroviarios y aéreos y abierto un nuevo puente fronterizo para facilitar el comercio. La visita ocurre semanas antes de la cumbre del G20 en Miami, donde Xi se reunirá con Trump, quien ha manifestado interés en retomar el diálogo con Kim, por lo que analistas ven un canal indirecto para que Pyongyang transmita sus condiciones. Expertos destacan que Corea del Norte obtiene respaldo económico de China, tecnología militar de Rusia y reconocimiento de EEUU sin hacer concesiones, mientras reafirma su estatus nuclear.</p><h2 id="2-lagarde-se-alista-para-presidir-el-foro-economico-mundial-tras-dejar-el-bce"><strong>2.  Lagarde se alista para presidir el Foro Económico Mundial tras dejar el BCE</strong></h2><p>Christine Lagarde, que dejará la presidencia del BCE el 7 de febrero, casi nueve meses antes de lo previsto, se perfila para asumir la presidencia del Foro Económico Mundial, cuya junta votaría el viernes su candidatura sin oposición tras modificar un límite de permanencia. Sería apenas la segunda presidenta permanente del WEF en 55 años, tras la salida de su fundador Klaus Schwab en abril de 2025 por acusaciones de irregularidades financieras, período en que la organización fue dirigida interinamente por Larry Fink y André Hoffmann. Lagarde dejó anticipadamente el BCE para involucrarse en la política francesa antes de las presidenciales de 2027, y será sucedida en el banco central por Pablo Hernández de Cos.</p><h2 id="3-santiago-lacalle-excoordinador-del-programa-economico-del-pp-los-ciudadanos-confian-en-la-estructura-de-gobierno-de-coalicion-del-pp-y-vox"><strong>3.  Santiago Lacalle, excoordinador del programa económico del PP: “Los ciudadanos confían en la estructura de gobierno de coalición del PP y Vox”</strong></h2><p>El economista jefe de Tressis atribuye el triunfo de la derecha en España al descontento con Pedro Sánchez, la pérdida de poder adquisitivo, la crisis de vivienda y las alzas de impuestos que golpearon a la clase media. Sostiene que la coalición PP-Vox es confiable por su experiencia gobernando regiones, y que la mayoría de las propuestas del programa que coordinó en 2019 —rebajas tributarias, recorte de gasto innecesario, atracción de inversión y desregulación— ya están incorporadas. Ante una deuda cercana al 100% del PIB, defiende bajar impuestos junto con recortar gasto, argumentando que ello estimula inversión, consumo y recaudación, como en Madrid y Andalucía. Anticipa una relación fructífera con socios europeos, orientando a la UE hacia el crecimiento en lugar de políticas medioambientales que considera dañinas para la industria y el agro.</p><h2 id="4-diego-sanchez-de-la-cruz-jefe-de-estudios-del-instituto-juan-de-mariana-creo-que-abascal-ocupara-una-vicepresidencia-del-gobierno-y-vox-tendra-tres-o-cuatro-ministerios"><strong>4.  Diego Sánchez de la Cruz, jefe de Estudios del Instituto Juan de Mariana: “Creo que Abascal ocupará una vicepresidencia del gobierno y Vox tendrá tres o cuatro ministerios”</strong></h2><p>El analista considera que la alta participación y los 3 millones de votos adicionales para el centro y la derecha reflejan una clara voluntad de cambio en España, y espera de Feijóo un mayor rigor presupuestario basado en su gestión en Galicia, donde bajó impuestos, en contraste con Sánchez, que no aprobó presupuestos desde 2022. Prevé que Vox obtenga una vicepresidencia y tres o cuatro de 22 ministerios, consolidándose como partido institucional, dado que ya cogobierna con el PP en cuatro regiones sin conflictos. Las prioridades económicas serían revertir excesos regulatorios, como trabas a centros de datos, combatir la corrupción y retomar el crecimiento mediante rebajas tributarias selectivas acompañadas de auditorías y recortes de gasto.</p><h1 id="innovacion"><strong>INNOVACIÓN</strong></h1><h2 id="1-anthropic-detecta-fallas-en-criptografia-y-afirma-que-no-representan-una-amenaza-inmediata"><strong>1.  Anthropic detecta fallas en criptografía y afirma que no representan una amenaza inmediata</strong></h2><p>Anthropic informó que versiones aún no lanzadas de su modelo Claude detectaron vulnerabilidades en algunos estándares de criptografía postcuántica, diseñados para resistir futuros computadores cuánticos, aunque concluyó que no representan una amenaza práctica para los sistemas actuales. La empresa compartió los hallazgos con expertos y el gobierno de EEUU y publicó sus investigaciones; sus acciones caían cerca de 3% antes de la apertura tras subir 16% el lunes. Un grupo de revisión gubernamental recomendó continuar la transición a la criptografía postcuántica, impulsada por una orden ejecutiva de Trump de junio, pues los sistemas actuales serían vulnerables con muchos menos recursos cuánticos. El anuncio coincide con mayores advertencias de la industria sobre seguridad: Anthropic postergó el lanzamiento de un nuevo modelo y su CEO pidió una ley federal que exija evaluaciones de riesgo y permita al gobierno detener modelos demasiado potentes.</p><h2 id="2-congreso-futuro-2027-crece-sera-en-la-estacion-mapocho-suma-una-tercera-cumbre-y-mas-expositores"><strong>2.  Congreso Futuro 2027 crece: será en la Estación Mapocho, suma una tercera cumbre y más expositores</strong></h2><p>La 16ª edición del Congreso Futuro se realizará entre el 11 y 16 de enero en la Estación Mapocho, un recinto más amplio que los anteriores, con 130 expositores nacionales e internacionales y una nueva cumbre de Geopolítica y Democracia que se suma a las de Filosofía y Futuro del Trabajo. Bajo el lema El desafío de ser humanos, el encuentro reflexionará sobre cómo convivir con la inteligencia artificial aprovechando sus oportunidades y mitigando sus riesgos. El evento coincide con la discusión en el Congreso de proyectos sobre IA y violencia digital, y contará con figuras como Stanislas Dehaene, Paolo Benanti, Josep Borrell y la economista laboral Iona Marinescu.</p><h1 id="opinion"><strong>OPINIÓN</strong></h1><h2 id="1-los-proximos-desafios-economicos-de-espana"><strong>1.  Los próximos desafíos económicos de España</strong></h2><p>La editorial destaca la relevancia de España para Chile, como uno de sus principales inversionistas con un stock cercano a US$20.000 millones en banca, infraestructura y energía, y un intercambio comercial de US$4.266 millones el último año. España llega al nuevo ciclo político en una posición favorable, con un crecimiento proyectado de 2,6% este año y 2,1% en 2027, pero con un margen fiscal acotado: deuda cercana al 100% del PIB, déficit de 2,6% y un gasto que supera los límites de su plan fiscal, con advertencias de la Comisión Europea sobre incumplimiento de reglas. El gobierno de Feijóo deberá compatibilizar rebajas tributarias con consolidación fiscal sin profundizar la desaceleración, justo cuando se agotan los fondos europeos de recuperación, priorizando el gasto productivo y reformas estructurales que impulsen la competitividad y la inversión privada.</p>
+</div>
+<footer>
+  Análisis generado por Claude Cowork · Fuente: <a href="https://www.df.cl">df.cl</a>
+</footer>
+</div>
+
+<script>
+(function(){
+  var slugs = ['mercados','empresas','economia','internacional','innovacion','opinion'];
+  var enlaces = document.querySelectorAll('.sidebar a');
+  if(!enlaces.length) return;
+  var secciones = [];
+  slugs.forEach(function(s){
+    var el = document.getElementById(s);
+    if(el) secciones.push(el);
+  });
+  if(!secciones.length) return;
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var id = e.target.id;
+        enlaces.forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href').endsWith('#'+id));
+        });
+      }
+    });
+  }, {rootMargin:'-25% 0px -60% 0px'});
+  secciones.forEach(function(s){ obs.observe(s); });
+})();
+</script>
+
+</body>
+</html>

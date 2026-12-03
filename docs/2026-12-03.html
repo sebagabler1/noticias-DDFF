@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3 de diciembre de 2026 · Resumen DF</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --naranja:#E65000;--naranja-h:#ff6a1a;--naranja-soft:#fde6d6;
+  --crema:#fff8f3;
+  --bg:#fff;--card:#fff;--borde:#e5e7eb;
+  --texto:#1f2937;--texto-fuerte:#111827;--muted:#6b7280;--link:#0056b3;
+}
+body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+     background:var(--bg);color:var(--texto);line-height:1.7;margin:0;
+     -webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;background:rgba(255,255,255,.92);
+        backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+        border-bottom:1px solid var(--borde);padding:.75rem 1rem;z-index:10}
+.topbar-inner{max-width:720px;margin:0 auto;display:flex;
+              justify-content:space-between;align-items:center;gap:1rem}
+.topbar a{text-decoration:none;font-weight:600;font-size:.9rem}
+.topbar .volver{color:var(--naranja)}
+.topbar .volver:hover{color:var(--naranja-h)}
+.topbar .descargar{background:var(--naranja);color:#fff;padding:.45rem 1rem;
+                   border-radius:8px;font-size:.85rem;transition:background .15s}
+.topbar .descargar:hover{background:var(--naranja-h)}
+.container{max-width:720px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+header{margin-bottom:2.5rem}
+header .etiqueta{display:inline-block;color:var(--naranja);font-size:.78rem;
+                font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+                margin-bottom:.6rem}
+header h1{font-size:1.7rem;color:var(--texto-fuerte);margin-bottom:.4rem;
+          font-weight:800;letter-spacing:-.01em;line-height:1.25}
+header .fecha{color:var(--muted);font-size:1rem}
+.toc{background:var(--crema);border:1px solid var(--naranja-soft);
+     border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:2.5rem}
+.toc-titulo{font-size:.78rem;font-weight:700;color:var(--naranja);
+           text-transform:uppercase;letter-spacing:.1em;margin-bottom:.7rem}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin:.05rem 0;font-size:.93rem;line-height:1.45}
+.toc-l1>a{font-weight:600}
+.toc-l2{padding-left:.9rem}
+.toc-l3{padding-left:1.8rem;font-size:.86rem}
+.toc-l3>a{color:var(--muted)}
+.toc a{color:var(--texto);text-decoration:none;display:inline-block;
+      padding:.18rem 0;transition:color .12s,transform .12s}
+.toc a:hover{color:var(--naranja);transform:translateX(2px)}
+.contenido{font-size:1.02rem}
+.contenido h1,.contenido h2,.contenido h3{color:var(--naranja);
+                                          margin:2rem 0 .8rem;font-weight:700;
+                                          letter-spacing:-.005em;
+                                          scroll-margin-top:80px}
+.contenido h1{font-size:1.4rem}
+.contenido h2{font-size:1.2rem;border-bottom:2px solid var(--naranja-soft);
+              padding-bottom:.35rem}
+.contenido h3{font-size:1.05rem}
+.contenido p{margin-bottom:1rem}
+.contenido ul,.contenido ol{margin:.5rem 0 1.2rem 1.5rem}
+.contenido li{margin-bottom:.5rem}
+.contenido li::marker{color:var(--naranja)}
+.contenido strong{color:var(--texto-fuerte);font-weight:600}
+.contenido a{color:var(--link)}
+.contenido table{border-collapse:collapse;margin:1.2rem 0;width:100%;
+                font-size:.95rem}
+.contenido th,.contenido td{border:1px solid var(--borde);padding:.6rem .9rem;
+                            text-align:left}
+.contenido th{background:#fef3eb;color:var(--naranja);font-weight:600}
+.contenido blockquote{border-left:3px solid var(--naranja);padding-left:1rem;
+                     color:var(--muted);margin:1rem 0;font-style:italic}
+footer{text-align:center;color:#9ca3af;font-size:.85rem;
+       margin-top:4rem;padding-top:2rem;border-top:1px solid var(--borde)}
+footer a{color:var(--naranja);text-decoration:none}
+@media(max-width:640px){
+  .container{padding:2rem 1rem 3rem}
+  header h1{font-size:1.4rem}
+  .topbar .descargar{padding:.4rem .8rem;font-size:.8rem}
+}
+
+.sidebar{position:fixed;left:1.5rem;top:1.5rem;width:185px;
+        background:var(--card);border:1px solid var(--borde);
+        border-radius:12px;padding:1rem 1.1rem;z-index:5;
+        box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.sidebar-titulo{font-size:.72rem;font-weight:700;color:var(--naranja);
+                text-transform:uppercase;letter-spacing:.1em;
+                margin-bottom:.6rem;padding:0 .3rem}
+.sidebar ul{list-style:none;padding:0;margin:0}
+.sidebar li{margin:0}
+.sidebar a{color:var(--texto);text-decoration:none;display:block;
+          padding:.45rem .7rem;border-radius:7px;transition:all .15s;
+          font-size:.92rem}
+.sidebar a:hover{background:var(--naranja-soft);color:var(--naranja)}
+.sidebar a.active{background:var(--naranja);color:#fff;font-weight:600}
+@media(max-width:1140px){.sidebar{display:none}}
+
+.theme-toggle{position:fixed;top:1rem;right:1rem;z-index:100;
+              width:44px;height:44px;border-radius:50%;cursor:pointer;
+              background:rgba(255,255,255,.88);
+              backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+              border:1px solid rgba(0,0,0,.08);
+              box-shadow:0 2px 10px rgba(0,0,0,.12);
+              display:flex;align-items:center;justify-content:center;
+              transition:all .2s ease;padding:0;color:#1f2937}
+.theme-toggle svg{width:22px;height:22px;display:block}
+.theme-toggle:hover{transform:scale(1.1);
+                    box-shadow:0 4px 18px rgba(230,80,0,.3);
+                    color:var(--naranja)}
+.theme-toggle:active{transform:scale(.95)}
+[data-theme="dark"] .theme-toggle{background:rgba(26,29,39,.85);
+                                  border-color:rgba(255,255,255,.12);
+                                  box-shadow:0 2px 10px rgba(0,0,0,.5);
+                                  color:#ffd97a}
+[data-theme="dark"] .theme-toggle:hover{box-shadow:0 4px 18px rgba(255,217,122,.35);
+                                        color:#ffe69c}
+@media(max-width:840px){
+  .topbar-inner .descargar{margin-right:3.5rem}
+}
+
+[data-theme="dark"]{
+  --bg:#0f1117;
+  --card:#1a1d27;
+  --borde:#2e3248;
+  --texto:#e2e6f0;
+  --texto-fuerte:#f5f7fa;
+  --muted:#7a82a0;
+  --naranja-soft:#3a2010;
+  --crema:#1a1410;
+}
+[data-theme="dark"] body{background:var(--bg);color:var(--texto)}
+[data-theme="dark"] .topbar{background:rgba(15,17,23,.92);
+                            border-bottom-color:var(--borde)}
+[data-theme="dark"] header h1{color:var(--texto-fuerte)}
+[data-theme="dark"] .featured h2{color:var(--texto-fuerte)}
+[data-theme="dark"] .featured .snippet,
+[data-theme="dark"] .card .snippet{color:#a8b0c0}
+[data-theme="dark"] .featured{box-shadow:0 8px 30px rgba(0,0,0,.4)}
+[data-theme="dark"] .featured:hover{box-shadow:0 12px 40px rgba(255,122,42,.18)}
+[data-theme="dark"] .card:hover{box-shadow:0 6px 20px rgba(255,122,42,.15)}
+[data-theme="dark"] .toc{background:#22263a;border-color:var(--borde)}
+[data-theme="dark"] .toc a{color:var(--texto)}
+[data-theme="dark"] .sidebar{background:var(--card);border-color:var(--borde);
+                             box-shadow:0 4px 12px rgba(0,0,0,.4)}
+[data-theme="dark"] .contenido strong{color:var(--texto-fuerte)}
+[data-theme="dark"] .contenido h2{border-bottom-color:#3a2818}
+[data-theme="dark"] .contenido th{background:#2a1810;color:#ff9555}
+[data-theme="dark"] .contenido a{color:#79b8ff}
+[data-theme="dark"] footer{border-top-color:var(--borde);color:#6b7280}
+[data-theme="dark"] .historico-titulo{color:#9ca3af}
+[data-theme="dark"] .empty{background:var(--card);border-color:var(--borde)}
+[data-theme="dark"] .card .meta,
+[data-theme="dark"] .card{border-top-color:#2a2e44}
+</style>
+
+<script>
+(function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+function toggleTheme(){var h=document.documentElement;var n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}}
+</script>
+
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar modo" title="Cambiar a modo noche / día">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9 18h6"/>
+    <path d="M10 22h4"/>
+    <path d="M12 2a7 7 0 0 0-4 12.7c1 .8 1.5 1.7 1.5 2.7v.6h5v-.6c0-1 .5-1.9 1.5-2.7A7 7 0 0 0 12 2z"/>
+  </svg>
+</button>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="volver">← Todas las ediciones</a>
+    <a href="2026-12-03.docx" download class="descargar">⬇ Word</a>
+  </div>
+</nav>
+
+<aside class="sidebar">
+  <div class="sidebar-titulo">📚 Por sección</div>
+  <ul><li><a href="#mercados">Mercados</a></li><li><a href="#empresas">Empresas</a></li><li><a href="#economia">Economía</a></li><li><a href="#internacional">Internacional</a></li><li><a href="#innovacion">Innovación</a></li><li><a href="#opinion">Opinión</a></li></ul>
+</aside>
+<div class="container">
+<header>
+  <span class="etiqueta">Edición Jueves</span>
+  <h1>Resumen Diario Financiero</h1>
+  <div class="fecha">3 de diciembre de 2026</div>
+</header>
+<nav class="toc"><div class="toc-titulo">📍 En esta edición</div><ul><li class="toc-l1"><a href="#mercados">MERCADOS</a></li><li class="toc-l2"><a href="#1-dolar-abre-al-alza-en-chile-a-medida-que-el-apetito-por-riesgo-global-sufre-un-golpe-por-temores-sobre-ciberseguridad">1.  Dólar abre al alza en Chile a medida que el apetito por riesgo global sufre un golpe por temores sobre ciberseguridad</a></li><li class="toc-l2"><a href="#2-el-bitcoin-se-hunde-a-un-minimo-en-mas-de-dos-anos-por-los-crecientes-temores-sobre-la-seguridad-criptografica-frente-a-la-ia">2.  El bitcoin se hunde a un mínimo en más de dos años por los crecientes temores sobre la seguridad criptográfica frente a la IA</a></li><li class="toc-l2"><a href="#3-juan-andres-camus-presidente-de-la-bolsa-de-santiago-el-legado-de-buffett-es-mirar-las-cosas-a-largo-plazo-y-no-buscar-ganancias-de-la-noche-a-la-manana">3.  Juan Andrés Camus, presidente de la Bolsa de Santiago: El legado de Buffett es “mirar las cosas a largo plazo y no buscar ganancias de la noche a la mañana”</a></li><li class="toc-l2"><a href="#4-mk4-senado-aprueba-eliminar-rut-para-extranjeros">4.  MK4: Senado aprueba eliminar RUT para extranjeros</a></li><li class="toc-l1"><a href="#empresas">EMPRESAS</a></li><li class="toc-l2"><a href="#1-mineras-ponen-la-mira-en-colombia-con-nuevos-planes-de-inversion-en-cobre-y-oro">1.  Mineras ponen la mira en Colombia con nuevos planes de inversión en cobre y oro</a></li><li class="toc-l2"><a href="#2-tras-cerrar-la-compra-de-empresas-banmedica-patria-mueve-la-grua-y-debuta-en-el-directorio-de-help-seguros">2.  Tras cerrar la compra de Empresas Banmédica, Patria mueve la grúa y debuta en el directorio de Help Seguros</a></li><li class="toc-l2"><a href="#3-sea-ratifica-la-aprobacion-ambiental-de-planta-desaladora-de-collahuasi-que-fue-parada-por-judicializacion">3.  SEA ratifica la aprobación ambiental de planta desaladora de Collahuasi que fue parada por judicialización</a></li><li class="toc-l2"><a href="#4-bhp-y-lundin-deciden-impulsar-primera-etapa-del-megaproyecto-vicuna-en-la-frontera-de-chile-y-argentina-con-una-inversion-de-us-8700-millones">4.  BHP y Lundin deciden impulsar primera etapa del megaproyecto Vicuña, en la frontera de Chile y Argentina, con una inversión de US$ 8.700 millones</a></li><li class="toc-l2"><a href="#5-embajador-de-noruega-y-aportes-a-estudios-de-la-salmonicultura-chilena-hay-espacio-para-investigaciones-independientes-que-desafian-posiciones">5.  Embajador de Noruega y aportes a estudios de la salmonicultura chilena: “Hay espacio para investigaciones independientes que desafían posiciones”</a></li><li class="toc-l1"><a href="#economia">ECONOMÍA</a></li><li class="toc-l2"><a href="#1-encuesta-del-banco-central-empresas-mantienen-su-proyeccion-de-inflacion-a-un-ano-en-4">1.  Encuesta del Banco Central: empresas mantienen su proyección de inflación a un año en 4%</a></li><li class="toc-l2"><a href="#2-desde-el-fondo-e-al-cobro-de-impuestos-a-plataformas-gobierno-ingresa-requerimiento-al-tc-para-declarar-inconstitucionales-25-disposiciones-aprobadas-en-el-presupuesto-2027">2.  Desde el fondo E al cobro de impuestos a plataformas: Gobierno ingresa requerimiento al TC para declarar inconstitucionales 25 disposiciones aprobadas en el Presupuesto 2027</a></li><li class="toc-l2"><a href="#3-griffith-jones-y-la-persona-que-reemplace-a-costa-pragmatica-no-demasiado-ideologica-y-colaboradora">3.  Griffith-Jones y la persona que reemplace a Costa: “Pragmática, no demasiado ideológica y colaboradora”</a></li><li class="toc-l2"><a href="#4-un-tercer-periodo-para-pakomio-camara-nacional-de-comercio-aprueba-cambios-a-estatutos">4.  ¿Un tercer período para Pakomio? Cámara Nacional de Comercio aprueba cambios a estatutos</a></li><li class="toc-l2"><a href="#5-df-tax-la-informacion-tributaria-internacional-un-activo-estrategico-de-los-estados">5.  DF Tax | La información tributaria internacional: un activo estratégico de los Estados</a></li><li class="toc-l2"><a href="#6-df-tax-la-rebaja-de-impuestos-a-las-herencias-y-donaciones-y-la-justicia">6.  DF Tax | La rebaja de impuestos a las herencias y donaciones y la justicia</a></li><li class="toc-l1"><a href="#internacional">INTERNACIONAL</a></li><li class="toc-l2"><a href="#1-feijoo-y-abascal-formalizan-las-negociaciones-para-formar-gobierno-en-espana">1.  Feijóo y Abascal formalizan las negociaciones para formar gobierno en España</a></li><li class="toc-l2"><a href="#2-china-prorroga-por-dos-anos-la-exencion-de-visas-para-chile-y-otros-48-paises">2.  China prorroga por dos años la exención de visas para Chile y otros 48 países</a></li><li class="toc-l2"><a href="#3-las-grandes-tecnologicas-y-eeuu-advierten-sobre-una-amenaza-urgente-para-los-sistemas-de-cifrado-tras-los-avances-de-la-ia">3.  Las grandes tecnológicas y EEUU advierten sobre una amenaza urgente para los sistemas de cifrado tras los avances de la IA</a></li><li class="toc-l2"><a href="#4-brasil-pone-fin-a-cinco-anos-de-crecimiento-y-aumenta-la-presion-sobre-el-banco-central-y-lula">4.  Brasil pone fin a cinco años de crecimiento y aumenta la presión sobre el Banco Central y Lula</a></li><li class="toc-l1"><a href="#innovacion">INNOVACIÓN</a></li><li class="toc-l2"><a href="#1-vest-brain-alista-ensayos-clinicos-en-eeuu-de-su-tecnologia-basada-en-neurociencia-para-tratar-la-depresion">1.  Vest Brain alista ensayos clínicos en EEUU de su tecnología basada en neurociencia para tratar la depresión</a></li><li class="toc-l1"><a href="#opinion">OPINIÓN</a></li><li class="toc-l2"><a href="#1-institucionalidad-modelo-del-banco-central">1.  Institucionalidad modelo del Banco Central</a></li><li class="toc-l2"><a href="#2-regulacion-de-las-apuestas-en-linea">2.  Regulación de las apuestas en línea</a></li><li class="toc-l2"><a href="#3-donde-esta-el-verdadero-lastre-minero">3.  ¿Dónde está el verdadero lastre minero?</a></li><li class="toc-l2"><a href="#4-el-uranio-no-cotizaba-en-bolsa">4.  El uranio no cotizaba en bolsa</a></li></ul></nav>
+<div class="contenido">
+<p><strong>DIARIO FINANCIERO</strong></p><p>Resumen Ejecutivo del Día</p><p>3 De Diciembre De 2026</p><p>6 secciones  ·  24 artículos</p><p><strong>ÍNDICE</strong></p><h1 id="mercados"><strong>MERCADOS</strong></h1><h2 id="1-dolar-abre-al-alza-en-chile-a-medida-que-el-apetito-por-riesgo-global-sufre-un-golpe-por-temores-sobre-ciberseguridad"><strong>1.  Dólar abre al alza en Chile a medida que el apetito por riesgo global sufre un golpe por temores sobre ciberseguridad</strong></h2><p>El tipo de cambio en Chile abrió el jueves con un alza de $4,2 hasta $1.026, interrumpiendo la baja de mitad de semana, en una jornada en que una advertencia inédita sobre ciberseguridad golpeó el apetito global por riesgo. El peso se debilitó pese a que el cobre en Londres avanzaba 0,6%, mientras el Brent retrocedía 1,5% y el rendimiento del Tesoro a 10 años bajaba 3,2 puntos base, a cerca de 5%. El bitcoin se desplomó ante el temor de que agentes de IA puedan vulnerar la criptografía, luego de que la NSA alertara sobre una amenaza significativa a los sistemas de cifrado y gigantes como Apple, Google, Anthropic y OpenAI pidieran adoptar de inmediato estándares más robustos. El mercado aguardaba además el ISM de servicios de EEUU, estimado en 54,6 puntos, y las nóminas no agrícolas del viernes.</p><h2 id="2-el-bitcoin-se-hunde-a-un-minimo-en-mas-de-dos-anos-por-los-crecientes-temores-sobre-la-seguridad-criptografica-frente-a-la-ia"><strong>2.  El bitcoin se hunde a un mínimo en más de dos años por los crecientes temores sobre la seguridad criptográfica frente a la IA</strong></h2><p>El bitcoin llegó a caer 6,8%, a cerca de US$ 55.000, su menor nivel desde septiembre de 2024, y el ether retrocedió alrededor de 6,2%, con más de US$ 500 millones en posiciones alcistas liquidadas en cuatro horas. La caída siguió a una alerta de la NSA para acelerar la migración a criptografía poscuántica, tras un informe de Anthropic según el cual sus modelos Claude hallaron debilidades en los fundamentos matemáticos de esos estándares, aunque la firma aclaró que no hay riesgo inmediato. El golpe se suma a un mal momento del activo: cayó cerca de 24% en noviembre, su peor mes en más de cuatro años, presionado por diez sesiones seguidas de salidas desde los ETF (revertidas con entradas por US$ 190 millones el miércoles), el hackeo de Binance por unos US$ 6.300 millones y un panorama regulatorio más incierto tras el triunfo demócrata en el Congreso. Gestores anticipan más presión por ventas de fin de año con fines tributarios y por una nueva alza de tasas de la Fed bajo Kevin Warsh, prevista para la próxima semana.</p><h2 id="3-juan-andres-camus-presidente-de-la-bolsa-de-santiago-el-legado-de-buffett-es-mirar-las-cosas-a-largo-plazo-y-no-buscar-ganancias-de-la-noche-a-la-manana"><strong>3.  Juan Andrés Camus, presidente de la Bolsa de Santiago: El legado de Buffett es “mirar las cosas a largo plazo y no buscar ganancias de la noche a la mañana”</strong></h2><p>Tras la muerte de Warren Buffett a los 96 años, el presidente de la Bolsa de Santiago, Juan Andrés Camus, sostuvo que su principal enseñanza es invertir con horizonte de largo plazo, evaluando el valor de los activos de una compañía más que el precio pagado, y evitar la especulación de corto plazo. Camus explicó que esa filosofía inspiró la fundación de Celfin (hoy BTG Pactual) en 1988, con la decisión pionera de no operar cartera propia y evitar conflictos de interés con los clientes. Destacó la consistencia del proceso inversor de Buffett, su disciplina de invertir solo en negocios que entendía —lo que lo alejó de la tecnología— y advirtió que, en el debate sobre una posible burbuja de IA, el valor de las empresas también reside en activos intangibles como el conocimiento y la relación con clientes. Resaltó además su humildad y su defensa de remuneraciones ejecutivas sensatas.</p><h2 id="4-mk4-senado-aprueba-eliminar-rut-para-extranjeros"><strong>4.  MK4: Senado aprueba eliminar RUT para extranjeros</strong></h2><p>La comisión de Hacienda del Senado avanzó en la votación en particular de la reforma de mercado de capitales MK4, aprobando por tres votos contra uno eliminar la exigencia de RUT a inversionistas extranjeros en ciertos instrumentos financieros y cuotas de fondos, aunque manteniendo las obligaciones antilavado para los intermediarios. También se aprobó ampliar la Bolsa Junior a empresas en crecimiento que cumplan requisitos de tamaño, patrimonio y ventas, sin limitarlas por sector. La instancia rechazó suprimir normas sobre gastos de exploración minera greenfield y atribución anticipada, y aprobó el resto del artículo tercero y el noveno transitorio por tres votos y una abstención, dejando pendiente para las próximas sesiones el debate sobre el régimen tributario.</p><h1 id="empresas"><strong>EMPRESAS</strong></h1><h2 id="1-mineras-ponen-la-mira-en-colombia-con-nuevos-planes-de-inversion-en-cobre-y-oro"><strong>1.  Mineras ponen la mira en Colombia con nuevos planes de inversión en cobre y oro</strong></h2><p>Colombia está atrayendo renovado interés minero por los altos precios del cobre y el oro, su potencial geológico poco explorado y expectativas de mayor estabilidad regulatoria: en noviembre AngloGold Ashanti, Collective Mining y Mineros anunciaron planes por más de US$ 3.200 millones, encabezados por los US$ 2.500 millones del proyecto cuprífero Quebradona, aún sujeto a permisos ambientales. Según Plusmining, Quebradona y El Alacrán podrían producir unas 85 mil toneladas anuales de cobre, más de 20 veces las cerca de 4.000 toneladas que el país produjo en 2025, aunque equivalentes a una sola mina chilena como Antucoya; en oro, Soto Norte y Gramalote elevarían en torno a 20% una producción de 69 toneladas. Los expertos advierten que el dinamismo aún se concentra en exploración y permisos, y que la seguridad, la regulación, la tramitación y la relación con comunidades siguen siendo riesgos; un retraso de varios años puede restar cerca de 25% al valor presente de un proyecto. Para Chile, la señal es que la competencia por capital minero en la región se intensifica.</p><h2 id="2-tras-cerrar-la-compra-de-empresas-banmedica-patria-mueve-la-grua-y-debuta-en-el-directorio-de-help-seguros"><strong>2.  Tras cerrar la compra de Empresas Banmédica, Patria mueve la grúa y debuta en el directorio de Help Seguros</strong></h2><p>Patria Investments y Linzor Capital Partners concretaron la toma de control de Empresas Banmédica, un año después de que UnitedHealth anunciara su venta, y el primer cambio visible fue en Help Seguros de Vida, donde dos ejecutivos de Moneda Patria reemplazaron a los directores salientes ligados al antiguo controlador. En Chile, el grupo suma más de un millón de asegurados vía las isapres Banmédica y Vida Tres y Help, además de 1.300 camas en cinco clínicas y la red VidaIntegra; Patria planea consolidar nuevos centros médicos, elaborar un plan de inversión para las clínicas y reforzar la actividad comercial de las isapres. En Colombia, la operación se enmarca en un plan de cerca de US$ 2.600 millones en salud, infraestructura e inmuebles, con 588.000 asegurados actuales, la meta de sumar 86.000 afiliados al 2031, ampliar clínicas comenzando por oncología y crear unos 600 empleos directos.</p><h2 id="3-sea-ratifica-la-aprobacion-ambiental-de-planta-desaladora-de-collahuasi-que-fue-parada-por-judicializacion"><strong>3.  SEA ratifica la aprobación ambiental de planta desaladora de Collahuasi que fue parada por judicialización</strong></h2><p>El Servicio de Evaluación Ambiental emitió una resolución favorable para el proyecto de expansión de Collahuasi, cumpliendo la orden del Segundo Tribunal Ambiental que en mayo obligó a reevaluar aspectos de la planta desaladora vinculados al medio marino y humano; es la tercera aprobación ambiental que recibe la iniciativa. Con ello, la minera controlada por Anglo American y Glencore recupera el permiso para reanudar su desaladora, con más de 95% de avance y detenida por más de seis meses. El proyecto contempla US$ 3.500 millones para extender la operación hasta 2041, y la planta, de 1.050 litros por segundo, debería entrar en marcha el primer semestre de 2027, habilitando el plan de crecimiento productivo de la compañía en Tarapacá.</p><h2 id="4-bhp-y-lundin-deciden-impulsar-primera-etapa-del-megaproyecto-vicuna-en-la-frontera-de-chile-y-argentina-con-una-inversion-de-us-8700-millones"><strong>4.  BHP y Lundin deciden impulsar primera etapa del megaproyecto Vicuña, en la frontera de Chile y Argentina, con una inversión de US$ 8.700 millones</strong></h2><p>Lundin Mining y BHP, socios al 50% en Vicuña Corp, tomaron la decisión final de inversión para la Etapa 1 del proyecto de cobre, oro y plata Vicuña, en la frontera entre San Juan y Atacama, centrada en el yacimiento Josemaría y una concentradora de 175.000 toneladas diarias. La inversión inicial asciende a US$ 8.700 millones, 22% más que la estimación anterior —la mitad del alza se explica por inflación y tipo de cambio—, con US$ 1.420 millones a desembolsar en 2027 y el inicio de producción previsto para el segundo semestre de 2030. En sus primeros cinco años la Etapa 1 produciría en promedio unas 200.000 toneladas de cobre, 350.000 onzas de oro y 1,7 millones de onzas de plata al año, con el concentrado exportado por un puerto chileno. A plena escala, sumando Filo del Sol en etapas posteriores aún no aprobadas, Vicuña podría superar las 500.000 toneladas anuales de cobre y ubicarse entre las cinco mayores minas del mundo con costos de primer cuartil.</p><h2 id="5-embajador-de-noruega-y-aportes-a-estudios-de-la-salmonicultura-chilena-hay-espacio-para-investigaciones-independientes-que-desafian-posiciones"><strong>5.  Embajador de Noruega y aportes a estudios de la salmonicultura chilena: “Hay espacio para investigaciones independientes que desafían posiciones”</strong></h2><p>El embajador noruego Per Anders Nilsen destacó la creciente presencia empresarial de su país en Chile, con 90 firmas tras la llegada de 10 en tres meses, y la colaboración en salmonicultura, donde ambos países concentran cerca del 80% de la producción mundial. Atribuyó que Noruega produzca hoy más del doble que Chile a una política pública con metas claras, inversión empresarial sostenida e innovación en convivencia con otros sectores, elementos que dice ver también en Chile. Consultado por Darklax, investigación crítica de la industria salmonera chilena financiada con US$ 1,22 millones del Consejo de Investigación noruego y con objetivos de incidencia en Subpesca y la ONU, defendió la independencia académica y la transparencia en el uso de fondos, y afirmó no conocer otros financiamientos noruegos a ONG contrarias a la industria.</p><h1 id="economia"><strong>ECONOMÍA</strong></h1><h2 id="1-encuesta-del-banco-central-empresas-mantienen-su-proyeccion-de-inflacion-a-un-ano-en-4"><strong>1.  Encuesta del Banco Central: empresas mantienen su proyección de inflación a un año en 4%</strong></h2><p>La Encuesta de Expectativas y Determinantes de Precios del Banco Central para el trimestre agosto-octubre mostró que la mediana de las empresas mantiene en 4% su proyección de inflación a 12 meses y en 3,5% a 24 meses, ambas por encima de la meta de 3%. El informe señala que la percepción de alza de costos continúa moderándose levemente y que los precios de venta se mantienen estables, mientras ventas y márgenes siguen bajo niveles neutrales. Sin embargo, el tipo de cambio es el único factor cuya presión sobre los precios sigue aumentando, y creció la proporción de firmas que espera mayores costos de insumos y que planea subir sus precios en el próximo año.</p><h2 id="2-desde-el-fondo-e-al-cobro-de-impuestos-a-plataformas-gobierno-ingresa-requerimiento-al-tc-para-declarar-inconstitucionales-25-disposiciones-aprobadas-en-el-presupuesto-2027"><strong>2.  Desde el fondo E al cobro de impuestos a plataformas: Gobierno ingresa requerimiento al TC para declarar inconstitucionales 25 disposiciones aprobadas en el Presupuesto 2027</strong></h2><p>El gobierno de José Antonio Kast presentó ante el Tribunal Constitucional un requerimiento de 56 páginas para invalidar 25 glosas del Presupuesto 2027 introducidas por el Congreso, argumentando que invaden atribuciones exclusivas del Ejecutivo según los artículos 65, 67 y 69 de la Constitución. Entre las disposiciones impugnadas figuran la prohibición al SII de usar recursos para cobrar impuestos a plataformas de apuestas en línea no autorizadas, la orden a la Superintendencia de Pensiones de licitar una auditoría de las operaciones con derivados de las AFP tras las pérdidas del fondo E, y la exención del SEIA para proyectos habitacionales de hasta 300 viviendas. También se objetan gastos de origen parlamentario, como la ampliación del Subsidio Unificado al Empleo con al menos $114.000 millones y un fondo para 300.000 contrataciones, además de la revisión extraordinaria de reducciones de condena otorgadas desde marzo de 2026.</p><h2 id="3-griffith-jones-y-la-persona-que-reemplace-a-costa-pragmatica-no-demasiado-ideologica-y-colaboradora"><strong>3.  Griffith-Jones y la persona que reemplace a Costa: “Pragmática, no demasiado ideológica y colaboradora”</strong></h2><p>La exvicepresidenta del Banco Central Stephany Griffith-Jones calificó como exitosa la gestión de Rosanna Costa, quien enfrentó una inflación que llegó a 14,1% en 2022 con una TPM de hasta 11,25% y logró llevarla bajo la meta (2,4%) en febrero de este año, sin sacrificar mucho crecimiento gracias a una buena coordinación con la política fiscal. Advirtió que quien la suceda enfrentará un escenario más difícil, con inflación de 4,5% anual y un crecimiento nulo o posiblemente negativo este año, lo que exigirá equilibrar el control de precios con el apoyo a la actividad. A su juicio, el próximo presidente del instituto emisor debe ser técnicamente muy preparado, pragmático, poco ideológico y capaz de construir consensos en un Consejo de decisiones colegiadas, y en igualdad de capacidades debería preferirse a una mujer.</p><h2 id="4-un-tercer-periodo-para-pakomio-camara-nacional-de-comercio-aprueba-cambios-a-estatutos"><strong>4.  ¿Un tercer período para Pakomio? Cámara Nacional de Comercio aprueba cambios a estatutos</strong></h2><p>La Cámara Nacional de Comercio, Servicios y Turismo aprobó en asamblea extraordinaria una reforma estatutaria que permite a sus presidentes ejercer hasta tres períodos consecutivos de dos años, con más de 70% de los votos —sobre el quórum de dos tercios— y una participación cercana al 74% de los socios. El cambio habilita a José Pakomio para buscar un tercer mandato en las elecciones de abril de 2027, aunque él no ha confirmado su candidatura y otros podrán postular. La iniciativa, impulsada por unos 60 socios que valoran la continuidad de la gestión frente a desafíos como crecimiento, empleo y comercio ilícito, revierte la restricción adoptada en 2023 tras la polémica por el tercer período de Ricardo Mewes.</p><h2 id="5-df-tax-la-informacion-tributaria-internacional-un-activo-estrategico-de-los-estados"><strong>5.  DF Tax | La información tributaria internacional: un activo estratégico de los Estados</strong></h2><p>El académico Víctor Villalón plantea que la información tributaria internacional debe considerarse un activo estratégico del Estado, dado el peso de las operaciones transfronterizas en Chile: en 2023 las remesas al exterior sumaron $33,5 billones (12% del PIB), las inversiones acumuladas afuera equivalen al 45% del PIB y en 2024 las transacciones entre empresas relacionadas representaron 36% de las exportaciones y 32% de las importaciones. Advierte que varios grupos tributan bajo el 15%, umbral del impuesto mínimo global del Pilar II, por lo que incentivos locales como el del artículo 107 podrían terminar generando recaudación en otras jurisdicciones. Sostiene que una baja tributación no implica necesariamente incumplimiento, pero que se requiere trazabilidad, y critica que la eliminación del RUT para inversionistas extranjeros pueda debilitarla. Propone usar estos datos para evaluar convenios e incentivos y coordinar mejor a las instituciones que los producen.</p><h2 id="6-df-tax-la-rebaja-de-impuestos-a-las-herencias-y-donaciones-y-la-justicia"><strong>6.  DF Tax | La rebaja de impuestos a las herencias y donaciones y la justicia</strong></h2><p>La abogada Mirenchu Muñoz defiende que la rebaja transitoria de un año de la Ley N° 21.850, que permite donar a futuros herederos pagando la mitad del impuesto y con facilidades de financiamiento, responde a un problema real de falta de liquidez más que a un beneficio para grandes fortunas. Usando el ejemplo de Picasso, cuyos herederos pagaron con obras de arte, explica que las empresas familiares heredan acciones respaldadas por activos productivos, lo que sin planificación obliga a retirar utilidades, endeudarse o vender activos para pagar el tributo. Sostiene que la verdadera falencia de la ley es su carácter temporal y parcial, pues no constituye una política integral para la continuidad de las pymes, que representan el 98,5% de las empresas y el 47% del empleo.</p><h1 id="internacional"><strong>INTERNACIONAL</strong></h1><h2 id="1-feijoo-y-abascal-formalizan-las-negociaciones-para-formar-gobierno-en-espana"><strong>1.  Feijóo y Abascal formalizan las negociaciones para formar gobierno en España</strong></h2><p>El líder del PP, Alberto Núñez Feijóo, y el presidente de Vox, Santiago Abascal, se reunieron en Madrid y acordaron formar un equipo negociador reducido para definir el programa de un nuevo gobierno estable en España, tras el contundente resultado de las elecciones generales. Las conversaciones serán discretas y sus acuerdos se harán públicos al concluir, aunque aún no hay fecha de inicio ni definición sobre si Vox tendrá ministerios. El PP busca un pacto estable ligado a la aprobación de los Presupuestos Generales del Estado y varios de sus dirigentes ven con buenos ojos la entrada de Vox al gabinete, mientras este partido pretende cerrar un acuerdo en diciembre priorizando primero las políticas y luego los cargos, como en cuatro comunidades autónomas.</p><h2 id="2-china-prorroga-por-dos-anos-la-exencion-de-visas-para-chile-y-otros-48-paises"><strong>2.  China prorroga por dos años la exención de visas para Chile y otros 48 países</strong></h2><p>China extendió hasta el 31 de diciembre de 2028 su exención unilateral de visas para ciudadanos de 49 países, entre ellos Chile, cuyo beneficio vigente desde junio de 2025 vencía a fin de este año. La medida permite estadías de hasta 30 días por negocios, turismo, visitas familiares, intercambios, tránsito o participación en ferias, sin límite de ingresos, lo que facilita los viajes al principal socio comercial de Chile. Beijing busca así profundizar su apertura en medio de la recuperación del turismo: entre enero y agosto las entradas y salidas de extranjeros subieron 19,5% hasta 61,29 millones, y los ingresos sin visa crecieron 26,8% a 23,72 millones, 77,6% del total. En la región también se benefician Argentina, Brasil, Perú y Uruguay.</p><h2 id="3-las-grandes-tecnologicas-y-eeuu-advierten-sobre-una-amenaza-urgente-para-los-sistemas-de-cifrado-tras-los-avances-de-la-ia"><strong>3.  Las grandes tecnológicas y EEUU advierten sobre una amenaza urgente para los sistemas de cifrado tras los avances de la IA</strong></h2><p>La NSA advirtió que descubrimientos comunicados por empresas de IA de frontera representan una amenaza significativa para los sistemas criptográficos y pidió a los operadores de seguridad nacional una transición inmediata a criptografía poscuántica, en una alerta de urgencia inusual. Apple, Google, Anthropic, OpenAI, Amazon, Microsoft, Oracle y Cloudflare respaldaron conjuntamente migrar cuanto antes a los estándares PQC del NIST, mientras el CEO de Cloudflare insinuó que el riesgo podría ser mayor que una vulneración de RSA-2048. Como ejemplo, Anthropic informó que sus sistemas encontraron un algoritmo capaz de resolver parte de los problemas matemáticos detrás de los estándares poscuánticos ML-KEM y ML-DSA, aunque sin riesgo inmediato. El cambio anticipa una costosa renovación de sistemas a nivel global, alertas similares de la autoridad alemana BSI, y golpeó al bitcoin, que cayó más de 5% hasta unos US$ 56.000.</p><h2 id="4-brasil-pone-fin-a-cinco-anos-de-crecimiento-y-aumenta-la-presion-sobre-el-banco-central-y-lula"><strong>4.  Brasil pone fin a cinco años de crecimiento y aumenta la presión sobre el Banco Central y Lula</strong></h2><p>El PIB de Brasil cayó 0,4% trimestral en el tercer trimestre, su primera contracción en cinco años, y además se revisaron a la baja los dos trimestres previos (a 0,3% y 1%), con retrocesos en inversión fija (-0,7%), servicios (-0,4%) y consumo de hogares (-0,1%). Economistas atribuyen el deterioro a una política monetaria ultrarrestrictiva, con la Selic que llegó a 15% y hoy está en 13,75%, y a un endeudamiento récord de los hogares, con 84,2 millones de morosos y US$ 110 mil millones en deudas impagas. Aunque algunos ven urgente iniciar recortes, otros no esperan cambios relevantes hasta el segundo trimestre de 2027, pese a los estímulos del gobierno de Lula como créditos con aval estatal y condonaciones tributarias por unos US$ 2.860 millones. El mercado proyecta un crecimiento de 1,7% en 2026, y el futuro ministro de Hacienda, Luiz Carlos Trabuco, prometió cumplir metas fiscales, contener el gasto y estabilizar la deuda.</p><h1 id="innovacion"><strong>INNOVACIÓN</strong></h1><h2 id="1-vest-brain-alista-ensayos-clinicos-en-eeuu-de-su-tecnologia-basada-en-neurociencia-para-tratar-la-depresion"><strong>1.  Vest Brain alista ensayos clínicos en EEUU de su tecnología basada en neurociencia para tratar la depresión</strong></h2><p>La chilena Vest Brain, fundada en 2014 por la médica Ana María Soza, desarrolló una terapia no invasiva que combina una silla robotizada y sensores oculares para detectar asimetrías vestibulares y aplicar estímulos personalizados contra la depresión resistente, con resultados previos en que siete de cada diez pacientes redujeron sus síntomas a la mitad y cerca de 55% alcanzó remisión. La firma tiene siete patentes en mercados como EEUU, Japón, China y Europa, y ha atendido a más de 2 mil pacientes en dos centros en Vitacura. Tras participar en el programa Latam BioBridge de ChileMass, negocia con el Massachusetts General Hospital y UT Southwestern para iniciar ensayos clínicos en 2027 y busca la autorización comercial de la FDA. Además, prevé lanzar en julio de 2027 un modelo de leasing tecnológico a clínicas chilenas con cobro por paciente atendido.</p><h1 id="opinion"><strong>OPINIÓN</strong></h1><h2 id="1-institucionalidad-modelo-del-banco-central"><strong>1.  Institucionalidad modelo del Banco Central</strong></h2><p>El editorial valora la gestión de Rosanna Costa, cuya renuncia se hará efectiva el 3 de febrero al cumplir su período como primera mujer presidenta del Banco Central, y la solidez institucional que la hizo posible. Recuerda que enfrentó una inflación que llegó a 14,1% en agosto de 2022, con una TPM elevada a 11,25% hasta los recortes de julio de 2023, logrando bajarla a 3,9% al cierre de ese año, y que defendió la autonomía y el mandato del instituto emisor en los procesos constitucionales. Destaca la transparencia y rendición de cuentas del Banco como referente para el Estado, y llama a que los nombramientos de la nueva presidencia y la vacante del Consejo preserven la solvencia técnica e independencia, pilares de la estabilidad económica.</p><h2 id="2-regulacion-de-las-apuestas-en-linea"><strong>2.  Regulación de las apuestas en línea</strong></h2><p>La columna advierte que la propuesta de prohibir las apuestas en línea salvo para la Polla Chilena, la Lotería de Concepción y los hipódromos podría chocar con los tratados de libre comercio, ya que Chile no hizo reservas para el comercio transfronterizo de estos servicios. Si bien el país puede prohibir o restringir la actividad por razones como la ludopatía o el orden público, no puede permitir a operadores nacionales y vetar a los extranjeros, pues sería una discriminación injustificable. Como precedente cita el caso que Antigua y Barbuda ganó en la OMC en 2003 contra una ley estadounidense con una excepción similar para apuestas hípicas locales, e insta a regular con estricto apego a las obligaciones internacionales.</p><h2 id="3-donde-esta-el-verdadero-lastre-minero"><strong>3.  ¿Dónde está el verdadero lastre minero?</strong></h2><p>La columna sostiene que, mientras en Chile se debate si la minería es un lastre, en el exterior hay un interés creciente por su ecosistema minero más allá del cobre, como se vio en la Asia Copper Week y la Shanghai Metals Expo. Advierte una paradoja: Cochilco proyecta que la producción de cobre caerá 8,4% este año a su nivel más bajo desde 2003, pese a que la inversión de la gran minería alcanzó un récord de US$ 15.524 millones en 2025. Además, según el índice de Cesco, Chile es tercero en número de prospectos pero octavo en presupuesto de exploración, con apenas 3,9% del total, lo que revela dificultades para transformar potencial geológico en nuevos proyectos. El autor llama a dejar de ser solo proveedor de minerales y salir activamente a captar capital, socios y mercados.</p><h2 id="4-el-uranio-no-cotizaba-en-bolsa"><strong>4.  El uranio no cotizaba en bolsa</strong></h2><p>Los autores destacan que la acción de Nvidia subió más de 4% cuando la empresa aceptó límites del gobierno estadounidense a la exportación de sus chips a países de preocupación, lo que muestra que el mercado puede premiar la regulación cuando un producto se vuelve estratégico. Argumentan que, en ese contexto, la certidumbre regulatoria y la alineación con el Estado pasan de ser un costo a funcionar como un activo. Contrastan el régimen de control nuclear del siglo XX, viable porque el uranio era escaso, rastreable y no destinado a usarse, con los chips avanzados, producidos a escala industrial, cuyo valor depende de su uso y que cotizan en bolsa. Concluyen que Chile, como oferente de energía, territorio, minerales críticos y centros de datos, debe definir sus condiciones de participación antes de que lo hagan los contratos.</p>
+</div>
+<footer>
+  Análisis generado por Claude Cowork · Fuente: <a href="https://www.df.cl">df.cl</a>
+</footer>
+</div>
+
+<script>
+(function(){
+  var slugs = ['mercados','empresas','economia','internacional','innovacion','opinion'];
+  var enlaces = document.querySelectorAll('.sidebar a');
+  if(!enlaces.length) return;
+  var secciones = [];
+  slugs.forEach(function(s){
+    var el = document.getElementById(s);
+    if(el) secciones.push(el);
+  });
+  if(!secciones.length) return;
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var id = e.target.id;
+        enlaces.forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href').endsWith('#'+id));
+        });
+      }
+    });
+  }, {rootMargin:'-25% 0px -60% 0px'});
+  secciones.forEach(function(s){ obs.observe(s); });
+})();
+</script>
+
+</body>
+</html>

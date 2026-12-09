@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9 de diciembre de 2026 · Resumen DF</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --naranja:#E65000;--naranja-h:#ff6a1a;--naranja-soft:#fde6d6;
+  --crema:#fff8f3;
+  --bg:#fff;--card:#fff;--borde:#e5e7eb;
+  --texto:#1f2937;--texto-fuerte:#111827;--muted:#6b7280;--link:#0056b3;
+}
+body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+     background:var(--bg);color:var(--texto);line-height:1.7;margin:0;
+     -webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;background:rgba(255,255,255,.92);
+        backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+        border-bottom:1px solid var(--borde);padding:.75rem 1rem;z-index:10}
+.topbar-inner{max-width:720px;margin:0 auto;display:flex;
+              justify-content:space-between;align-items:center;gap:1rem}
+.topbar a{text-decoration:none;font-weight:600;font-size:.9rem}
+.topbar .volver{color:var(--naranja)}
+.topbar .volver:hover{color:var(--naranja-h)}
+.topbar .descargar{background:var(--naranja);color:#fff;padding:.45rem 1rem;
+                   border-radius:8px;font-size:.85rem;transition:background .15s}
+.topbar .descargar:hover{background:var(--naranja-h)}
+.container{max-width:720px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+header{margin-bottom:2.5rem}
+header .etiqueta{display:inline-block;color:var(--naranja);font-size:.78rem;
+                font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+                margin-bottom:.6rem}
+header h1{font-size:1.7rem;color:var(--texto-fuerte);margin-bottom:.4rem;
+          font-weight:800;letter-spacing:-.01em;line-height:1.25}
+header .fecha{color:var(--muted);font-size:1rem}
+.toc{background:var(--crema);border:1px solid var(--naranja-soft);
+     border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:2.5rem}
+.toc-titulo{font-size:.78rem;font-weight:700;color:var(--naranja);
+           text-transform:uppercase;letter-spacing:.1em;margin-bottom:.7rem}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin:.05rem 0;font-size:.93rem;line-height:1.45}
+.toc-l1>a{font-weight:600}
+.toc-l2{padding-left:.9rem}
+.toc-l3{padding-left:1.8rem;font-size:.86rem}
+.toc-l3>a{color:var(--muted)}
+.toc a{color:var(--texto);text-decoration:none;display:inline-block;
+      padding:.18rem 0;transition:color .12s,transform .12s}
+.toc a:hover{color:var(--naranja);transform:translateX(2px)}
+.contenido{font-size:1.02rem}
+.contenido h1,.contenido h2,.contenido h3{color:var(--naranja);
+                                          margin:2rem 0 .8rem;font-weight:700;
+                                          letter-spacing:-.005em;
+                                          scroll-margin-top:80px}
+.contenido h1{font-size:1.4rem}
+.contenido h2{font-size:1.2rem;border-bottom:2px solid var(--naranja-soft);
+              padding-bottom:.35rem}
+.contenido h3{font-size:1.05rem}
+.contenido p{margin-bottom:1rem}
+.contenido ul,.contenido ol{margin:.5rem 0 1.2rem 1.5rem}
+.contenido li{margin-bottom:.5rem}
+.contenido li::marker{color:var(--naranja)}
+.contenido strong{color:var(--texto-fuerte);font-weight:600}
+.contenido a{color:var(--link)}
+.contenido table{border-collapse:collapse;margin:1.2rem 0;width:100%;
+                font-size:.95rem}
+.contenido th,.contenido td{border:1px solid var(--borde);padding:.6rem .9rem;
+                            text-align:left}
+.contenido th{background:#fef3eb;color:var(--naranja);font-weight:600}
+.contenido blockquote{border-left:3px solid var(--naranja);padding-left:1rem;
+                     color:var(--muted);margin:1rem 0;font-style:italic}
+footer{text-align:center;color:#9ca3af;font-size:.85rem;
+       margin-top:4rem;padding-top:2rem;border-top:1px solid var(--borde)}
+footer a{color:var(--naranja);text-decoration:none}
+@media(max-width:640px){
+  .container{padding:2rem 1rem 3rem}
+  header h1{font-size:1.4rem}
+  .topbar .descargar{padding:.4rem .8rem;font-size:.8rem}
+}
+
+.sidebar{position:fixed;left:1.5rem;top:1.5rem;width:185px;
+        background:var(--card);border:1px solid var(--borde);
+        border-radius:12px;padding:1rem 1.1rem;z-index:5;
+        box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.sidebar-titulo{font-size:.72rem;font-weight:700;color:var(--naranja);
+                text-transform:uppercase;letter-spacing:.1em;
+                margin-bottom:.6rem;padding:0 .3rem}
+.sidebar ul{list-style:none;padding:0;margin:0}
+.sidebar li{margin:0}
+.sidebar a{color:var(--texto);text-decoration:none;display:block;
+          padding:.45rem .7rem;border-radius:7px;transition:all .15s;
+          font-size:.92rem}
+.sidebar a:hover{background:var(--naranja-soft);color:var(--naranja)}
+.sidebar a.active{background:var(--naranja);color:#fff;font-weight:600}
+@media(max-width:1140px){.sidebar{display:none}}
+
+.theme-toggle{position:fixed;top:1rem;right:1rem;z-index:100;
+              width:44px;height:44px;border-radius:50%;cursor:pointer;
+              background:rgba(255,255,255,.88);
+              backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+              border:1px solid rgba(0,0,0,.08);
+              box-shadow:0 2px 10px rgba(0,0,0,.12);
+              display:flex;align-items:center;justify-content:center;
+              transition:all .2s ease;padding:0;color:#1f2937}
+.theme-toggle svg{width:22px;height:22px;display:block}
+.theme-toggle:hover{transform:scale(1.1);
+                    box-shadow:0 4px 18px rgba(230,80,0,.3);
+                    color:var(--naranja)}
+.theme-toggle:active{transform:scale(.95)}
+[data-theme="dark"] .theme-toggle{background:rgba(26,29,39,.85);
+                                  border-color:rgba(255,255,255,.12);
+                                  box-shadow:0 2px 10px rgba(0,0,0,.5);
+                                  color:#ffd97a}
+[data-theme="dark"] .theme-toggle:hover{box-shadow:0 4px 18px rgba(255,217,122,.35);
+                                        color:#ffe69c}
+@media(max-width:840px){
+  .topbar-inner .descargar{margin-right:3.5rem}
+}
+
+[data-theme="dark"]{
+  --bg:#0f1117;
+  --card:#1a1d27;
+  --borde:#2e3248;
+  --texto:#e2e6f0;
+  --texto-fuerte:#f5f7fa;
+  --muted:#7a82a0;
+  --naranja-soft:#3a2010;
+  --crema:#1a1410;
+}
+[data-theme="dark"] body{background:var(--bg);color:var(--texto)}
+[data-theme="dark"] .topbar{background:rgba(15,17,23,.92);
+                            border-bottom-color:var(--borde)}
+[data-theme="dark"] header h1{color:var(--texto-fuerte)}
+[data-theme="dark"] .featured h2{color:var(--texto-fuerte)}
+[data-theme="dark"] .featured .snippet,
+[data-theme="dark"] .card .snippet{color:#a8b0c0}
+[data-theme="dark"] .featured{box-shadow:0 8px 30px rgba(0,0,0,.4)}
+[data-theme="dark"] .featured:hover{box-shadow:0 12px 40px rgba(255,122,42,.18)}
+[data-theme="dark"] .card:hover{box-shadow:0 6px 20px rgba(255,122,42,.15)}
+[data-theme="dark"] .toc{background:#22263a;border-color:var(--borde)}
+[data-theme="dark"] .toc a{color:var(--texto)}
+[data-theme="dark"] .sidebar{background:var(--card);border-color:var(--borde);
+                             box-shadow:0 4px 12px rgba(0,0,0,.4)}
+[data-theme="dark"] .contenido strong{color:var(--texto-fuerte)}
+[data-theme="dark"] .contenido h2{border-bottom-color:#3a2818}
+[data-theme="dark"] .contenido th{background:#2a1810;color:#ff9555}
+[data-theme="dark"] .contenido a{color:#79b8ff}
+[data-theme="dark"] footer{border-top-color:var(--borde);color:#6b7280}
+[data-theme="dark"] .historico-titulo{color:#9ca3af}
+[data-theme="dark"] .empty{background:var(--card);border-color:var(--borde)}
+[data-theme="dark"] .card .meta,
+[data-theme="dark"] .card{border-top-color:#2a2e44}
+</style>
+
+<script>
+(function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+function toggleTheme(){var h=document.documentElement;var n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}}
+</script>
+
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar modo" title="Cambiar a modo noche / día">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9 18h6"/>
+    <path d="M10 22h4"/>
+    <path d="M12 2a7 7 0 0 0-4 12.7c1 .8 1.5 1.7 1.5 2.7v.6h5v-.6c0-1 .5-1.9 1.5-2.7A7 7 0 0 0 12 2z"/>
+  </svg>
+</button>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="volver">← Todas las ediciones</a>
+    <a href="2026-12-09.docx" download class="descargar">⬇ Word</a>
+  </div>
+</nav>
+
+<aside class="sidebar">
+  <div class="sidebar-titulo">📚 Por sección</div>
+  <ul><li><a href="#mercados">Mercados</a></li><li><a href="#empresas">Empresas</a></li><li><a href="#economia">Economía</a></li><li><a href="#internacional">Internacional</a></li><li><a href="#innovacion">Innovación</a></li><li><a href="#opinion">Opinión</a></li></ul>
+</aside>
+<div class="container">
+<header>
+  <span class="etiqueta">Edición Miércoles</span>
+  <h1>Resumen Diario Financiero</h1>
+  <div class="fecha">9 de diciembre de 2026</div>
+</header>
+<nav class="toc"><div class="toc-titulo">📍 En esta edición</div><ul><li class="toc-l1"><a href="#mercados">MERCADOS</a></li><li class="toc-l2"><a href="#1-dolar-cae-por-debajo-de-los-1030-en-jornada-clave-por-la-decision-y-proyecciones-de-tasas-de-la-fed">1.  Dólar cae por debajo de los $ 1.030 en jornada clave por la decisión y proyecciones de tasas de la Fed</a></li><li class="toc-l2"><a href="#2-caso-sartor-clark-acude-a-la-corte-de-apelaciones-con-reclamo-de-ilegalidad-contra-la-cmf-por-multa-de-uf-20-mil-por-omision-de-opa">2.  Caso Sartor: Clark acude a la Corte de Apelaciones con reclamo de ilegalidad contra la CMF por multa de UF 20 mil por omisión de OPA</a></li><li class="toc-l2"><a href="#3-bolsa-chilena-se-estabiliza-y-futuros-del-nasdaq-caen-previo-a-la-decision-de-politica-monetaria-en-eeuu">3.  Bolsa chilena se estabiliza y futuros del Nasdaq caen previo a la decisión de política monetaria en EEUU</a></li><li class="toc-l2"><a href="#4-mercado-valora-propuesta-de-norma-de-provisiones-hipotecarias-podria-mover-la-aguja-en-el-pie">4.  Mercado valora propuesta de norma de provisiones hipotecarias: “Podría mover la aguja en el pie”</a></li><li class="toc-l2"><a href="#5-cotizantes-de-afp-sobre-la-edad-de-jubilar-suben-68-en-una-decada-y-los-de-hasta-30-anos-siguen-en-retroceso">5.  Cotizantes de AFP sobre la edad de jubilar suben 68% en una década y los de hasta 30 años siguen en retroceso</a></li><li class="toc-l1"><a href="#empresas">EMPRESAS</a></li><li class="toc-l2"><a href="#1-el-minvu-tiene-que-ser-uno-de-los-motores-esenciales-en-recuperacion-economica-las-primeras-declaraciones-de-guillermo-rolando-al-mando-de-vivienda">1.  “El Minvu tiene que ser uno de los motores esenciales en recuperación económica”: Las primeras declaraciones de Guillermo Rolando al mando de Vivienda</a></li><li class="toc-l2"><a href="#2-tercer-cambio-de-gabinete-de-kast-guillermo-rolando-asume-como-ministro-de-vivienda-y-gonzalo-arenas-como-titular-de-la-segegob">2.  Tercer cambio de gabinete de Kast: Guillermo Rolando asume como ministro de Vivienda y Gonzalo Arenas como titular de la Segegob</a></li><li class="toc-l2"><a href="#3-vecinos-de-vitacura-objetan-cambios-a-la-oguc-y-gobierno-pide-desechar-suspension-afectaria-la-certeza-juridica">3.  Vecinos de Vitacura objetan cambios a la OGUC y gobierno pide desechar suspensión: “Afectaría la certeza jurídica”</a></li><li class="toc-l2"><a href="#4-venta-de-viviendas-nuevas-en-la-region-metropolitana-sube-15-en-octubre-y-se-preve-positivo-2027">4.  Venta de viviendas nuevas en la Región Metropolitana sube 15% en octubre y se prevé positivo 2027</a></li><li class="toc-l2"><a href="#5-elecmetal-es-premiada-como-la-empresa-consolidada-mas-innovadora-de-chile-en-2026">5.  Elecmetal es premiada como la empresa consolidada más innovadora de Chile en 2026</a></li><li class="toc-l1"><a href="#economia">ECONOMÍA</a></li><li class="toc-l2"><a href="#1-solicitudes-de-patentes-crecen-con-el-impulso-de-residentes-en-chile-y-mayor-protagonismo-de-regiones">1.  Solicitudes de patentes crecen con el impulso de residentes en Chile y mayor protagonismo de regiones</a></li><li class="toc-l2"><a href="#2-mercado-laboral-bajo-presion-ejecutivos-de-empresas-preven-que-el-desempleo-recien-caera-de-9-en-2028">2.  Mercado laboral bajo presión: ejecutivos de empresas prevén que el desempleo recién caerá de 9% en 2028</a></li><li class="toc-l2"><a href="#3-datos-a-octubre-abren-la-puerta-a-cumplir-meta-fiscal-pero-caida-del-cobre-le-pone-un-signo-de-interrogacion">3.  Datos a octubre abren la puerta a cumplir meta fiscal, pero caída del cobre le pone un signo de interrogación</a></li><li class="toc-l2"><a href="#4-inclusion-laboral-head-hunters-advierten-que-persisten-los-prejuicios-al-contratar-personas-con-discapacidad">4.  Inclusión laboral: head hunters advierten que persisten los prejuicios al contratar personas con discapacidad</a></li><li class="toc-l1"><a href="#internacional">INTERNACIONAL</a></li><li class="toc-l2"><a href="#1-mamdani-propone-us-8000-millones-en-nuevos-impuestos-para-los-residentes-mas-ricos-de-nueva-york">1.  Mamdani propone US $8.000 millones en nuevos impuestos para los residentes más ricos de Nueva York</a></li><li class="toc-l2"><a href="#2-los-huties-atacan-en-riad-a-uno-de-los-simbolos-del-poder-economico-de-arabia-saudita">2.  Los hutíes atacan en Riad a uno de los símbolos del poder económico de Arabia Saudita</a></li><li class="toc-l2"><a href="#3-contrabandistas-chinos-desvian-el-trafico-de-chips-de-ia-a-traves-de-europa">3.  Contrabandistas chinos desvían el tráfico de chips de IA a través de Europa</a></li><li class="toc-l2"><a href="#4-trump-rompe-con-dos-decadas-de-tradicion-del-g20-y-lleva-su-propia-agenda-a-miami">4.  Trump rompe con dos décadas de tradición del G20 y lleva su propia agenda a Miami</a></li><li class="toc-l1"><a href="#innovacion">INNOVACIÓN</a></li><li class="toc-l2"><a href="#1-legaltech-magnar-abre-oficina-en-brasil-y-alista-aterrizaje-en-mexico">1.  Legaltech Magnar abre oficina en Brasil y alista aterrizaje en México</a></li><li class="toc-l1"><a href="#opinion">OPINIÓN</a></li><li class="toc-l2"><a href="#1-seguridad-que-los-avances-se-perciban">1.  SEGURIDAD: QUE LOS AVANCES SE PERCIBAN</a></li></ul></nav>
+<div class="contenido">
+<p><strong>DIARIO FINANCIERO</strong></p><p>Resumen Ejecutivo del Día</p><p>9 De Diciembre De 2026</p><p>6 secciones  ·  20 artículos</p><p><strong>ÍNDICE</strong></p><h1 id="mercados"><strong>MERCADOS</strong></h1><h2 id="1-dolar-cae-por-debajo-de-los-1030-en-jornada-clave-por-la-decision-y-proyecciones-de-tasas-de-la-fed"><strong>1.  Dólar cae por debajo de los $ 1.030 en jornada clave por la decisión y proyecciones de tasas de la Fed</strong></h2><p>El Comité Federal de Mercado Abierto publicará a las 16:00 horas su decisión de política monetaria, vale decir, justo al cierre oficial del mercado chileno. Se espera que anuncie una subida de 25 puntos sobre el tipo oficial. El dólar caía este miércoles, día en que la Reserva Federal (Fed) concluirá su reunión de política monetaria, en medio de la alta expectación sobre las subidas de tasas de interés que podrían estar avecinándose en Estados Unidos. La paridad dólar-peso bajaba $ 3,8 hasta los $ 1.025 durante la mañana, según los datos de Bloomberg, de vuelta del feriado del martes en Chile, y después dehaber empezado la semana en baja.</p><h2 id="2-caso-sartor-clark-acude-a-la-corte-de-apelaciones-con-reclamo-de-ilegalidad-contra-la-cmf-por-multa-de-uf-20-mil-por-omision-de-opa"><strong>2.  Caso Sartor: Clark acude a la Corte de Apelaciones con reclamo de ilegalidad contra la CMF por multa de UF 20 mil por omisión de OPA</strong></h2><p>La defensa liderada por el exministro de Justicia, Luis Cordero, argumentó que el regulador no tomó en consideración la cancelación de la compraventa de cuotas del fondo dueño de Azul Azul, mientras que habría sancionado hechos que eran materia de discusión en la Corte Suprema y objetos de investigación penal en curso. Elexpresidente de Azul Azul e imputado por el caso Sartor, Michael Clark,volvió a acudir a la Corte de Apelaciones por la arista regulatoria que pesan sobre el empresario, hoy en prisión preventiva. A través de su defensa, encabezada por el exministro de Justicia, Luis Cordero,ingresó un reclamo de ilegalidad en contra de la Comisión para el Mercado Financiero (CMF).En específico, la acción va dirigida a la resolución sancionatoria del 8 de octubre en la que multó con UF 20 mil (más de $ 800 millones) por omitir lanzar una oferta pública de adquisición de acciones (OPA) en su fallida toma de control de Azul Azul, la concesionaria y controladora del club de fútbol Universidad de Chile.</p><h2 id="3-bolsa-chilena-se-estabiliza-y-futuros-del-nasdaq-caen-previo-a-la-decision-de-politica-monetaria-en-eeuu"><strong>3.  Bolsa chilena se estabiliza y futuros del Nasdaq caen previo a la decisión de política monetaria en EEUU</strong></h2><p>Mientras Trump insiste en que la Fed baje cuanto antes las tasas de forma significativa, el mercado espera no solo una subida este miércoles, sino también dos alzas adicionales en la primera mitad de 2027. La bolsa chilena se estabilizaba este miércoles, con desempeños variados en los distintos mercados, que aguardan la decisión de política monetaria de la Reserva Federal (Fed). El MSCI IPSA operaba plano en 10.706,43 puntos, de vuelta del feriado nacional del martes, y después dehaber empezado la semana a la baja. Si bienSQM-B (-1,2%)presionaba hacia abajo de forma importante, la mayoría de los componentes del IPSA subía.</p><h2 id="4-mercado-valora-propuesta-de-norma-de-provisiones-hipotecarias-podria-mover-la-aguja-en-el-pie"><strong>4.  Mercado valora propuesta de norma de provisiones hipotecarias: “Podría mover la aguja en el pie”</strong></h2><p>Expertos de PwC y Deloitte coincidieron en que la idea del regulador va en línea con dinamizar este tipo de préstamos, privilegiando la gestión saludable del riesgo. La norma en consulta que publicó recientemente la Comisión para el Mercado Financiero (CMF), y que ajusta el método estándar de provisiones para las colocaciones hipotecarias, fue valorada por la industria en general. La propuesta busca actualizar los parámetros de la matriz de provisiones de manera que los requerimientos de resguardos resulten acordes con el riesgo observado en la cartera de créditos de vivienda.</p><h2 id="5-cotizantes-de-afp-sobre-la-edad-de-jubilar-suben-68-en-una-decada-y-los-de-hasta-30-anos-siguen-en-retroceso"><strong>5.  Cotizantes de AFP sobre la edad de jubilar suben 68% en una década y los de hasta 30 años siguen en retroceso</strong></h2><p>Expertos vincularon ambas tendencias con el envejecimiento de la población y la transformación que está enfrentando el mercado laboral. La composición delos cotizantes del sistema de pensionesha experimentado un cambio relevante durante la última década: mientrasaumentó la cantidad de personas que continuaron aportando después de alcanzar la edad legal de jubilación, disminuyó el número de jóvenes de hasta 30 años que cotizaron en las AFP. Según cifras de la Superintendencia de Pensiones -con datos a septiembre de 2026-las mujeres mayores de 60 años y los hombres sobre 65 que efectuaron aportes previsionales sumaron 64.564 personas. Ello representó un incremento de 68,1%frente al mismo período de 2016, cuando se contabilizaron 38.401.</p><h1 id="empresas"><strong>EMPRESAS</strong></h1><h2 id="1-el-minvu-tiene-que-ser-uno-de-los-motores-esenciales-en-recuperacion-economica-las-primeras-declaraciones-de-guillermo-rolando-al-mando-de-vivienda"><strong>1.  “El Minvu tiene que ser uno de los motores esenciales en recuperación económica”: Las primeras declaraciones de Guillermo Rolando al mando de Vivienda</strong></h2><p>El nuevo secretario de Estado puso énfasis en el acceso a la casa propia, tanto para las familias más vulnerables como para los sectores medios, y en el rol de la cartera en la reactivación económica del país. Tal como estaba previsto, a las 8:30 horas de este miércoles se llevó a cabo eltercer cambio de gabinetede la administración del Presidente José Antonio Kast, en el que seoficializó el nombramiento de Guillermo Rolando como ministro de Vivienda y Urbanismo (Minvu). Tras la ceremonia, el ingeniero civil entregó sus primeras declaraciones como titular de la cartera, recalcando que,tal como lo señaló el propio Mandatario, el foco del ministerio y de las políticas públicas habitacionales debe estar puesto en el sueño de la casa propia.</p><h2 id="2-tercer-cambio-de-gabinete-de-kast-guillermo-rolando-asume-como-ministro-de-vivienda-y-gonzalo-arenas-como-titular-de-la-segegob"><strong>2.  Tercer cambio de gabinete de Kast: Guillermo Rolando asume como ministro de Vivienda y Gonzalo Arenas como titular de la Segegob</strong></h2><p>Claudio Alvarado, quien hasta ahora se desempeñaba como biministro del Interior y de la Secretaría General de Gobierno, continuará únicamente al mando de la primera cartera mencionada. El Presidente Kast agradeció a Poduje y a modo de explicación por su salida, dijo: "para gobernar mejor, tenemos que trabajar en equipo”. A las 8:31 horas de este miércoles comenzaron a ingresar los ministros al salón de La Moneda para dar inicio al tercer cambio de gabinete de la administración del Presidente José Antonio Kast, instancia en la que seoficializó la llegada de Guillermo Rolando al Ministerio de Vivienda y Urbanismo (Minvu). El subsecretario del Interior, Máximo Pavez, fue el encargado de abrir la ceremonia con la lectura del decreto que acepta, a contar del 9 de diciembre, larenuncia de Claudio Alvarado al cargo de ministro secretario general de Gobierno (Segegob) y que nombra, desde esa misma fecha, al hasta ahora subsecretario de la cartera, Gonzalo Arenas, como su sucesor.</p><h2 id="3-vecinos-de-vitacura-objetan-cambios-a-la-oguc-y-gobierno-pide-desechar-suspension-afectaria-la-certeza-juridica"><strong>3.  Vecinos de Vitacura objetan cambios a la OGUC y gobierno pide desechar suspensión: “Afectaría la certeza jurídica”</strong></h2><p>El abogado Alberto Barros advierte que el efecto acumulado de una mayor superficie edificable y modificaciones de permisos anteriores “alterará los flujos de tránsito”. El abogadoAlberto Barros Bordeu, por sí y en representación de tres juntas de vecinos de la comuna de Vitacura, solicitó sumarse al juicio iniciado para dejar sin efecto el Decreto Supremo 68 del Ministerio de Vivienda y Urbanismo (Minvu) (DS 68), el que permite, entre otras materias, una reducción de estacionamientos, mayor constructibilidad efectiva y aumento en el número de departamentos dentro del mismo volumen edificado. El socio del estudioEnrique Barros &amp; Compañíabusca hacerse parte enel proceso que se lleva ante la Corte de Apelaciones de Santiago, el que fue iniciado por un grupo de vecinos de Ñuñoa, que presentaron un recurso de protecciónen contra del Minvupor el mentado decreto con el que el gobierno busca enfrentar el déficit habitacional y reactivar la industria inmobiliaria por medio decambios a la Ordenanza General de Urbanismo y Construcciones (OGUC).</p><h2 id="4-venta-de-viviendas-nuevas-en-la-region-metropolitana-sube-15-en-octubre-y-se-preve-positivo-2027"><strong>4.  Venta de viviendas nuevas en la Región Metropolitana sube 15% en octubre y se prevé positivo 2027</strong></h2><p>Departamentos de menos de 4.000 UF impulsaron el crecimiento, según datos de Toctoc. La venta de viviendas nuevas en la Región Metropolitana subió 15% en octubre frente al mes anterior, hasta alcanzar las 2.449 unidades, según el reporte Infoinmobiliario de Toctoc. Los departamentos de menos de 4.000 UF impulsaron el crecimiento, destacó la consultora. “Tenemos una leve recuperación, que podríamos calificar como acotada, según los datos que poseemos hasta la fecha, pues se enmarcan en un mercado que todavía enfrenta restricciones de acceso al financiamiento”, dijo Cristóbal Bravo, head of Research de Toctoc.</p><h2 id="5-elecmetal-es-premiada-como-la-empresa-consolidada-mas-innovadora-de-chile-en-2026"><strong>5.  Elecmetal es premiada como la empresa consolidada más innovadora de Chile en 2026</strong></h2><p>El galardón es entregado por PwC, la Universidad del Desarrollo y La Tercera-Pulso. Este jueves se realizó la 14° edición, donde Sudvet obtuvo el reconocimiento en la categoría de empresa emergente. De izq. a der.: Ricardo Arraño, socio principal de PwC; Eugenio Arteaga, CEO de Elecmetal; Jacqueline González, jefa de desarrollo e innovación de la compañía; Baltazar Sánchez, presidente de Elecmetal; Constanza Echeverría, global sustainability director de Elecmetal y Federico Valdés, rector de la UDD. Elecmetal fue reconocida con el Premio PwC Chile Innovación 2026 en la categoría Empresas Consolidadas. La compañía -ligada al Grupo DF- fue distinguida porsu modelo de negocio circular global, que transforma componentes mineros desgastados y residuos metalúrgicos en materias primas y productos de alto valor.</p><h1 id="economia"><strong>ECONOMÍA</strong></h1><h2 id="1-solicitudes-de-patentes-crecen-con-el-impulso-de-residentes-en-chile-y-mayor-protagonismo-de-regiones"><strong>1.  Solicitudes de patentes crecen con el impulso de residentes en Chile y mayor protagonismo de regiones</strong></h2><p>De los requerimientos ingresados a Inapi, aquellas zonas distintas de la Metropolitana explicaron el 92% del aumento. Una expansión de 9,4% registraron las solicitudes de patentes en el país durante los primeros 10 meses del año, hasta alcanzar 3.691, según los antecedentes del Instituto Nacional de Propiedad Industrial (Inapi). Un dinamismo explicado en gran medida por el interés de personas naturales o jurídicas asentadas en Chile en proteger sus invenciones.</p><h2 id="2-mercado-laboral-bajo-presion-ejecutivos-de-empresas-preven-que-el-desempleo-recien-caera-de-9-en-2028"><strong>2.  Mercado laboral bajo presión: ejecutivos de empresas prevén que el desempleo recién caerá de 9% en 2028</strong></h2><p>Índice de riesgos de Deloitte-Cadem mostró que 56% del Panel de Negocios anticipa una mantención de la dotación de trabajadores el próximo año. Un 31% cree que se reducirá. El aumento de latasa de desempleo nacional a 10% en el trimestre agosto-octubreno hizo más que constatar la profundidad dela crisis que atraviesa el mercado laboral chileno. Un escenario que se ha ido configurando durante los últimos años y que ya se consolidó comola principal preocupación, tanto para la ciudadanía como para el mundo ligado a las empresasmostró la edición de noviembre delÍndice de Riesgos Deloitte Cadem. La medición, realizadaen alianza con Diario Financiero, identificóla falta de trabajo como el segundo problema más mencionadopor la opinión pública -con un 32%, después del 39% que apuntó a la inflación-, en circunstancias en quelideró con un 64% entre los lomos de toro que detectaron los 90 ejecutivos de empresas que componen el Panel de Negocios.</p><h2 id="3-datos-a-octubre-abren-la-puerta-a-cumplir-meta-fiscal-pero-caida-del-cobre-le-pone-un-signo-de-interrogacion"><strong>3.  Datos a octubre abren la puerta a cumplir meta fiscal, pero caída del cobre le pone un signo de interrogación</strong></h2><p>Analistas profundizan en las cifras de ejecución presupuestaria del décimo mes del año, que mostraron un fuerte incremento de los ingresos y una relevante reducción del déficit, aunque previo al descenso del metal rojo en noviembre. El ministro de Hacienda, Jorge Quiroz, y el director de Presupuestos, José Pablo Gómez. Foto: Aton. Los esfuerzos del Ministerio de Hacienda por ordenar las cuentas fiscales encontraron un aliado en octubre. Según datos de la Dirección de Presupuestos (Dipres), los ingresos del sector público se expandieron un 18,9% real anual en dicho mes, de la mano de la recaudación de impuestos a la renta -tanto de la minería como del resto de contribuyentes-, las rentas de la propiedad asociadas al litio y los traspasos de Codelco.</p><h2 id="4-inclusion-laboral-head-hunters-advierten-que-persisten-los-prejuicios-al-contratar-personas-con-discapacidad"><strong>4.  Inclusión laboral: head hunters advierten que persisten los prejuicios al contratar personas con discapacidad</strong></h2><p>Más de la mitad de los integrantes del Panel Laboral UNAB identificó las principales barreras al interior de las propias empresas. Los cambios legales de los últimos años en el país en favor de la inclusión laboral no necesariamente han tenido un correlato en la cultura interna de las empresas. La última edición del Panel Laboral de la Universidad Andrés Bello (UNAB), que reúne a 27 especialistas en reclutamiento y selección, mostró que la incorporación al mundo del trabajo de las personas con discapacidad sigue condicionada a cumplir con las exigencias normativas. La respectiva legislación, que entró en escena en abril de 2018, obliga a las compañías con 100 o más trabajadores a contar con al menos un 1% de personas con discapacidad o asignatarias de una pensión de invalidez de cualquier régimen previsional en su dotación.</p><h1 id="internacional"><strong>INTERNACIONAL</strong></h1><h2 id="1-mamdani-propone-us-8000-millones-en-nuevos-impuestos-para-los-residentes-mas-ricos-de-nueva-york"><strong>1.  Mamdani propone US $8.000 millones en nuevos impuestos para los residentes más ricos de Nueva York</strong></h2><p>El plan es la medida más reciente en la campaña del alcalde socialista para "gravar a los ricos" con el fin de abordar la crisis del costo de vida. Zohran Mamdani ha propuestomás de US $8.000 millones al año en nuevos impuestos para los residentes más ricos y las empresas más rentables de la ciudad de Nueva York, intensificando el plan del alcalde socialista democrático para "gravar a los ricos". Las propuestas de Mamdani apuntan a losresidentes de la ciudad de Nueva York que ganan al menos US $1 millón al añoy llevarían las tasas impositivas de las grandes corporaciones e instituciones financieras a un terreno de dos dígitos.</p><h2 id="2-los-huties-atacan-en-riad-a-uno-de-los-simbolos-del-poder-economico-de-arabia-saudita"><strong>2.  Los hutíes atacan en Riad a uno de los símbolos del poder económico de Arabia Saudita</strong></h2><p>La ofensiva dejó 13 heridos, en medio de un conflicto que constituye en la práctica un segundo frente en la guerra entre EEUU e Irán y que, según ha dado señales el gobierno saudita, se prolongará hasta 2027. Los hutíes hirieron a 13 personas en un ataque contra la emblemática Kingdom Tower de Riad,el último de una serie de ataques entre el grupo militante respaldado por Irán y Arabia Saudita. Entre los heridos había seis ciudadanos extranjeros, según la agencia de defensa civil de Arabia Saudita.El multimillonario príncipe Alwaleed bin Talal afirmó que la Kingdom Tower, propiedad de su compañía de inversiones, fue alcanzaday que las reparaciones de los “importantes daños” comenzarían el jueves.</p><h2 id="3-contrabandistas-chinos-desvian-el-trafico-de-chips-de-ia-a-traves-de-europa"><strong>3.  Contrabandistas chinos desvían el tráfico de chips de IA a través de Europa</strong></h2><p>La ofensiva de Estados Unidos contra el comercio ilegal a través del sudeste asiático ha obligado al sector tecnológico chino a acelerar sus esfuerzos para asegurar capacidad de cómputo para inteligencia artificial. Los contrabandistas chinos están redirigiendo chips avanzados a través de Europa, luego de que una ofensiva de Estados Unidos contra el comercio ilegal en el sudeste asiático obligara al sector tecnológico chino a acelerar sus esfuerzos para asegurar su capacidad de cómputo para inteligencia artificial (IA). En los últimos meses, los contrabandistas han recurrido aReino Unido, Francia, Alemania y Dinamarcacomo nuevos centros desde los cuales adquirir chips de IA de Nvidia, según varias personas familiarizadas con el asunto.</p><h2 id="4-trump-rompe-con-dos-decadas-de-tradicion-del-g20-y-lleva-su-propia-agenda-a-miami"><strong>4.  Trump rompe con dos décadas de tradición del G20 y lleva su propia agenda a Miami</strong></h2><p>El Presidente de EEUU modificó la lista de invitados y las prioridades del grupo. Las discrepancias podrían dificultar la adopción de una declaración conjunta. Donald Trump Presidente de EEUU y anfitrión de este g20; Xi Jinping Presidente de China; Claudia Sheinbaum Presidenta de México; Narendra Modi Presidente de India; Lula da silva Presidente de Brasil; Sanae Takaichi Primera ministra de Japón; Emmanuel Macron Presidente de Francia; Ursula Von Der Leyen Presidenta de la comisión Europea; Javier Milei Presidente de Argentina. Desde quiénes podrán sentarse a la mesa hasta dónde dormirán los mandatarios, las decisiones del Presidente de Estados Unidos, Donald Trump, como anfitrión del G20 han convertido los preparativos de la cumbre del 14 y 15 de diciembre en Miami en una sucesión de controversias diplomáticas, que anticipan un encuentro marcado por las divisiones entre las principales economías del planeta.</p><h1 id="innovacion"><strong>INNOVACIÓN</strong></h1><h2 id="1-legaltech-magnar-abre-oficina-en-brasil-y-alista-aterrizaje-en-mexico"><strong>1.  Legaltech Magnar abre oficina en Brasil y alista aterrizaje en México</strong></h2><p>La startup chilena de inteligencia artificial instaló un equipo de siete personas en São Paulo y apunta a superar los 70 mil usuarios en ese país en 2027. Ese año también se instalará en Ciudad de México. Magnar, la legaltech chilena de inteligencia artificial (IA) para estudios de abogados y gerencias legales,abrió oficinas en São Paulo y alista su llegada a Ciudad de México en 2027con su plataforma tecnológica, la que el CEO y cofundador, Andrés Arellano, definió como “el sistema operativo legal con IA” de una organización. La plataformareúne investigación jurídica, redacción de documentos, monitoreo de causas, gestión de contratos y firma electrónica. Funcionasobreuna base de datos jurídica regional que ya cuenta con100 millones de documentos procesados e indexados,“en la que trabajan 60 personas a tiempo completo”, contó Arellano.</p><h1 id="opinion"><strong>OPINIÓN</strong></h1><h2 id="1-seguridad-que-los-avances-se-perciban"><strong>1.  SEGURIDAD: QUE LOS AVANCES SE PERCIBAN</strong></h2><p><em>(Sin detalle disponible.)</em></p>
+</div>
+<footer>
+  Análisis generado por Claude Cowork · Fuente: <a href="https://www.df.cl">df.cl</a>
+</footer>
+</div>
+
+<script>
+(function(){
+  var slugs = ['mercados','empresas','economia','internacional','innovacion','opinion'];
+  var enlaces = document.querySelectorAll('.sidebar a');
+  if(!enlaces.length) return;
+  var secciones = [];
+  slugs.forEach(function(s){
+    var el = document.getElementById(s);
+    if(el) secciones.push(el);
+  });
+  if(!secciones.length) return;
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var id = e.target.id;
+        enlaces.forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href').endsWith('#'+id));
+        });
+      }
+    });
+  }, {rootMargin:'-25% 0px -60% 0px'});
+  secciones.forEach(function(s){ obs.observe(s); });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15 de diciembre de 2026 · Resumen DF</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --naranja:#E65000;--naranja-h:#ff6a1a;--naranja-soft:#fde6d6;
+  --crema:#fff8f3;
+  --bg:#fff;--card:#fff;--borde:#e5e7eb;
+  --texto:#1f2937;--texto-fuerte:#111827;--muted:#6b7280;--link:#0056b3;
+}
+body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+     background:var(--bg);color:var(--texto);line-height:1.7;margin:0;
+     -webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;background:rgba(255,255,255,.92);
+        backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+        border-bottom:1px solid var(--borde);padding:.75rem 1rem;z-index:10}
+.topbar-inner{max-width:720px;margin:0 auto;display:flex;
+              justify-content:space-between;align-items:center;gap:1rem}
+.topbar a{text-decoration:none;font-weight:600;font-size:.9rem}
+.topbar .volver{color:var(--naranja)}
+.topbar .volver:hover{color:var(--naranja-h)}
+.topbar .descargar{background:var(--naranja);color:#fff;padding:.45rem 1rem;
+                   border-radius:8px;font-size:.85rem;transition:background .15s}
+.topbar .descargar:hover{background:var(--naranja-h)}
+.container{max-width:720px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+header{margin-bottom:2.5rem}
+header .etiqueta{display:inline-block;color:var(--naranja);font-size:.78rem;
+                font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+                margin-bottom:.6rem}
+header h1{font-size:1.7rem;color:var(--texto-fuerte);margin-bottom:.4rem;
+          font-weight:800;letter-spacing:-.01em;line-height:1.25}
+header .fecha{color:var(--muted);font-size:1rem}
+.toc{background:var(--crema);border:1px solid var(--naranja-soft);
+     border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:2.5rem}
+.toc-titulo{font-size:.78rem;font-weight:700;color:var(--naranja);
+           text-transform:uppercase;letter-spacing:.1em;margin-bottom:.7rem}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin:.05rem 0;font-size:.93rem;line-height:1.45}
+.toc-l1>a{font-weight:600}
+.toc-l2{padding-left:.9rem}
+.toc-l3{padding-left:1.8rem;font-size:.86rem}
+.toc-l3>a{color:var(--muted)}
+.toc a{color:var(--texto);text-decoration:none;display:inline-block;
+      padding:.18rem 0;transition:color .12s,transform .12s}
+.toc a:hover{color:var(--naranja);transform:translateX(2px)}
+.contenido{font-size:1.02rem}
+.contenido h1,.contenido h2,.contenido h3{color:var(--naranja);
+                                          margin:2rem 0 .8rem;font-weight:700;
+                                          letter-spacing:-.005em;
+                                          scroll-margin-top:80px}
+.contenido h1{font-size:1.4rem}
+.contenido h2{font-size:1.2rem;border-bottom:2px solid var(--naranja-soft);
+              padding-bottom:.35rem}
+.contenido h3{font-size:1.05rem}
+.contenido p{margin-bottom:1rem}
+.contenido ul,.contenido ol{margin:.5rem 0 1.2rem 1.5rem}
+.contenido li{margin-bottom:.5rem}
+.contenido li::marker{color:var(--naranja)}
+.contenido strong{color:var(--texto-fuerte);font-weight:600}
+.contenido a{color:var(--link)}
+.contenido table{border-collapse:collapse;margin:1.2rem 0;width:100%;
+                font-size:.95rem}
+.contenido th,.contenido td{border:1px solid var(--borde);padding:.6rem .9rem;
+                            text-align:left}
+.contenido th{background:#fef3eb;color:var(--naranja);font-weight:600}
+.contenido blockquote{border-left:3px solid var(--naranja);padding-left:1rem;
+                     color:var(--muted);margin:1rem 0;font-style:italic}
+footer{text-align:center;color:#9ca3af;font-size:.85rem;
+       margin-top:4rem;padding-top:2rem;border-top:1px solid var(--borde)}
+footer a{color:var(--naranja);text-decoration:none}
+@media(max-width:640px){
+  .container{padding:2rem 1rem 3rem}
+  header h1{font-size:1.4rem}
+  .topbar .descargar{padding:.4rem .8rem;font-size:.8rem}
+}
+
+.sidebar{position:fixed;left:1.5rem;top:1.5rem;width:185px;
+        background:var(--card);border:1px solid var(--borde);
+        border-radius:12px;padding:1rem 1.1rem;z-index:5;
+        box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.sidebar-titulo{font-size:.72rem;font-weight:700;color:var(--naranja);
+                text-transform:uppercase;letter-spacing:.1em;
+                margin-bottom:.6rem;padding:0 .3rem}
+.sidebar ul{list-style:none;padding:0;margin:0}
+.sidebar li{margin:0}
+.sidebar a{color:var(--texto);text-decoration:none;display:block;
+          padding:.45rem .7rem;border-radius:7px;transition:all .15s;
+          font-size:.92rem}
+.sidebar a:hover{background:var(--naranja-soft);color:var(--naranja)}
+.sidebar a.active{background:var(--naranja);color:#fff;font-weight:600}
+@media(max-width:1140px){.sidebar{display:none}}
+
+.theme-toggle{position:fixed;top:1rem;right:1rem;z-index:100;
+              width:44px;height:44px;border-radius:50%;cursor:pointer;
+              background:rgba(255,255,255,.88);
+              backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+              border:1px solid rgba(0,0,0,.08);
+              box-shadow:0 2px 10px rgba(0,0,0,.12);
+              display:flex;align-items:center;justify-content:center;
+              transition:all .2s ease;padding:0;color:#1f2937}
+.theme-toggle svg{width:22px;height:22px;display:block}
+.theme-toggle:hover{transform:scale(1.1);
+                    box-shadow:0 4px 18px rgba(230,80,0,.3);
+                    color:var(--naranja)}
+.theme-toggle:active{transform:scale(.95)}
+[data-theme="dark"] .theme-toggle{background:rgba(26,29,39,.85);
+                                  border-color:rgba(255,255,255,.12);
+                                  box-shadow:0 2px 10px rgba(0,0,0,.5);
+                                  color:#ffd97a}
+[data-theme="dark"] .theme-toggle:hover{box-shadow:0 4px 18px rgba(255,217,122,.35);
+                                        color:#ffe69c}
+@media(max-width:840px){
+  .topbar-inner .descargar{margin-right:3.5rem}
+}
+
+[data-theme="dark"]{
+  --bg:#0f1117;
+  --card:#1a1d27;
+  --borde:#2e3248;
+  --texto:#e2e6f0;
+  --texto-fuerte:#f5f7fa;
+  --muted:#7a82a0;
+  --naranja-soft:#3a2010;
+  --crema:#1a1410;
+}
+[data-theme="dark"] body{background:var(--bg);color:var(--texto)}
+[data-theme="dark"] .topbar{background:rgba(15,17,23,.92);
+                            border-bottom-color:var(--borde)}
+[data-theme="dark"] header h1{color:var(--texto-fuerte)}
+[data-theme="dark"] .featured h2{color:var(--texto-fuerte)}
+[data-theme="dark"] .featured .snippet,
+[data-theme="dark"] .card .snippet{color:#a8b0c0}
+[data-theme="dark"] .featured{box-shadow:0 8px 30px rgba(0,0,0,.4)}
+[data-theme="dark"] .featured:hover{box-shadow:0 12px 40px rgba(255,122,42,.18)}
+[data-theme="dark"] .card:hover{box-shadow:0 6px 20px rgba(255,122,42,.15)}
+[data-theme="dark"] .toc{background:#22263a;border-color:var(--borde)}
+[data-theme="dark"] .toc a{color:var(--texto)}
+[data-theme="dark"] .sidebar{background:var(--card);border-color:var(--borde);
+                             box-shadow:0 4px 12px rgba(0,0,0,.4)}
+[data-theme="dark"] .contenido strong{color:var(--texto-fuerte)}
+[data-theme="dark"] .contenido h2{border-bottom-color:#3a2818}
+[data-theme="dark"] .contenido th{background:#2a1810;color:#ff9555}
+[data-theme="dark"] .contenido a{color:#79b8ff}
+[data-theme="dark"] footer{border-top-color:var(--borde);color:#6b7280}
+[data-theme="dark"] .historico-titulo{color:#9ca3af}
+[data-theme="dark"] .empty{background:var(--card);border-color:var(--borde)}
+[data-theme="dark"] .card .meta,
+[data-theme="dark"] .card{border-top-color:#2a2e44}
+</style>
+
+<script>
+(function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+function toggleTheme(){var h=document.documentElement;var n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}}
+</script>
+
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar modo" title="Cambiar a modo noche / día">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9 18h6"/>
+    <path d="M10 22h4"/>
+    <path d="M12 2a7 7 0 0 0-4 12.7c1 .8 1.5 1.7 1.5 2.7v.6h5v-.6c0-1 .5-1.9 1.5-2.7A7 7 0 0 0 12 2z"/>
+  </svg>
+</button>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="volver">← Todas las ediciones</a>
+    <a href="2026-12-15.docx" download class="descargar">⬇ Word</a>
+  </div>
+</nav>
+
+<aside class="sidebar">
+  <div class="sidebar-titulo">📚 Por sección</div>
+  <ul><li><a href="#mercados">Mercados</a></li><li><a href="#empresas">Empresas</a></li><li><a href="#economia">Economía</a></li><li><a href="#internacional">Internacional</a></li><li><a href="#innovacion">Innovación</a></li><li><a href="#opinion">Opinión</a></li></ul>
+</aside>
+<div class="container">
+<header>
+  <span class="etiqueta">Edición Martes</span>
+  <h1>Resumen Diario Financiero</h1>
+  <div class="fecha">15 de diciembre de 2026</div>
+</header>
+<nav class="toc"><div class="toc-titulo">📍 En esta edición</div><ul><li class="toc-l1"><a href="#mercados">MERCADOS</a></li><li class="toc-l2"><a href="#1-bolsa-chilena-revierte-una-parte-de-las-subitas-fuertes-alzas-que-llegaron-con-su-ultima-subasta-de-cierre">1.  Bolsa chilena revierte una parte de las súbitas fuertes alzas que llegaron con su última subasta de cierre</a></li><li class="toc-l2"><a href="#2-dolar-abre-con-leve-caida-antes-de-los-precios-del-productor-de-eeuu-y-la-decision-de-politica-del-banco-central">2.  Dólar abre con leve caída antes de los precios del productor de EEUU y la decisión de política del Banco Central</a></li><li class="toc-l2"><a href="#3-ciberataque-a-la-principal-plataforma-de-pagos-electronicos-de-espana-afecta-a-medio-millon-de-tarjetas-bancarias">3.  Ciberataque a la principal plataforma de pagos electrónicos de España afecta a medio millón de tarjetas bancarias</a></li><li class="toc-l2"><a href="#4-el-precio-del-cobre-toca-en-londres-su-minimo-de-un-ano-por-el-alza-del-dolar-y-las-preocupaciones-sobre-la-demanda-de-la-ia">4.  El precio del cobre toca en Londres su mínimo de un año por el alza del dólar y las preocupaciones sobre la demanda de la IA</a></li><li class="toc-l2"><a href="#5-las-recomendaciones-del-mercado-para-que-chile-logre-convertirse-en-un-hub-financiero-en-la-region">5.  Las recomendaciones del mercado para que Chile logre convertirse en un hub financiero en la región</a></li><li class="toc-l2"><a href="#6-millonario-juicio-por-inundacion-del-mapocho-llega-a-la-corte-de-apelaciones-tras-recursos-del-fisco-costanera-norte-y-sacyr">6.  Millonario juicio por inundación del Mapocho llega a la Corte de Apelaciones tras recursos del Fisco, Costanera Norte y Sacyr</a></li><li class="toc-l1"><a href="#empresas">EMPRESAS</a></li><li class="toc-l2"><a href="#1-alianza-entre-enami-y-rio-tinto-suma-nuevo-flanco-piden-a-contraloria-fiscalizar-negociaciones-del-proyecto-de-litio-salares-altoandinos">1.  Alianza entre Enami y Rio Tinto suma nuevo flanco: piden a Contraloría fiscalizar negociaciones del proyecto de litio Salares Altoandinos</a></li><li class="toc-l2"><a href="#2-jose-ignacio-morales-gerente-general-de-andacor-hemos-recuperado-el-terreno-perdidode-cuando-caimos-en-reorganizacion">2.  José Ignacio Morales, gerente general de Andacor: “Hemos recuperado el terreno perdidode cuando caímos en reorganización”</a></li><li class="toc-l1"><a href="#economia">ECONOMÍA</a></li><li class="toc-l2"><a href="#1-la-banca-extranjera-preve-una-fuerte-caida-del-pib-en-chile-este-ano-y-apuesta-a-una-recuperacion-leve-para-2027-de-la-mano-de-la-mineria-y-mayor-espacio-fiscal">1.  La banca extranjera prevé una fuerte caída del PIB en Chile este año y apuesta a una recuperación leve para 2027 de la mano de la minería y mayor espacio fiscal</a></li><li class="toc-l2"><a href="#2-senador-juan-luis-castro-cede-a-la-presion-de-su-bancada-y-renuncia-a-la-jefatura-del-comite-ps-ppd-pl">2.  Senador Juan Luis Castro cede a la presión de su bancada y renuncia a la jefatura del Comité PS-PPD-PL</a></li><li class="toc-l2"><a href="#3-gobierno-anuncia-nuevas-medidas-pro-empleo-con-foco-en-reforzar-los-subsidios-del-plan-chile-despega">3.  Gobierno anuncia nuevas medidas pro empleo con foco en reforzar los subsidios del plan “Chile Despega”</a></li><li class="toc-l2"><a href="#4-gobierno-nominaria-la-proxima-semana-a-fontaine-para-reemplazar-a-costa-en-el-banco-central">4.  Gobierno nominaría la próxima semana a Fontaine para reemplazar a Costa en el Banco Central</a></li><li class="toc-l2"><a href="#5-comienza-a-reducirse-la-historica-ventaja-de-trabajadores-con-educacion-media-tecnico-profesional">5.  Comienza a reducirse la histórica ventaja de trabajadores con educación media técnico-profesional</a></li><li class="toc-l2"><a href="#6-economistas-del-gpm-sugieren-mantener-la-tasa-con-la-lupa-puesta-en-el-impacto-del-dolar-en-la-inflacion">6.  Economistas del GPM sugieren mantener la tasa con la lupa puesta en el impacto del dólar en la inflación</a></li><li class="toc-l1"><a href="#internacional">INTERNACIONAL</a></li><li class="toc-l2"><a href="#1-la-cena-de-trump-que-sento-a-la-misma-mesa-al-poder-politico-mundial-y-a-los-protagonistas-de-la-revolucion-tecnologica">1.  La cena de Trump que sentó a la misma mesa al poder político mundial y a los protagonistas de la revolución tecnológica</a></li><li class="toc-l2"><a href="#2-el-futbol-europeo-acuerda-minimos-de-descanso-para-los-jugadores-tres-semanas-consecutivas-fuera-de-temporada-y-al-menos-dos-dias-completos-entre-partidos">2.  El fútbol europeo acuerda mínimos de descanso para los jugadores: tres semanas consecutivas fuera de temporada y al menos dos días completos entre partidos</a></li><li class="toc-l2"><a href="#3-nvidia-suspende-envios-a-china-de-chips-de-ia-que-cumplen-con-las-normas-de-eeuu">3.  Nvidia suspende envíos a China de chips de IA que cumplen con las normas de EEUU</a></li><li class="toc-l1"><a href="#innovacion">INNOVACIÓN</a></li><li class="toc-l2"><a href="#1-este-jueves-debuta-en-chile-el-sistema-de-conduccion-autonoma-asistida-de-tesla">1.  Este jueves debuta en Chile el sistema de conducción autónoma asistida de Tesla</a></li><li class="toc-l2"><a href="#2-gobierno-presento-20-indicaciones-al-proyecto-de-ley-de-fondo-de-fondos">2.  Gobierno presentó 20 indicaciones al proyecto de ley de fondo de fondos</a></li><li class="toc-l1"><a href="#opinion">OPINIÓN</a></li><li class="toc-l2"><a href="#1-el-anhelado-repunte-de-la-inversion">1.  El anhelado repunte de la inversión</a></li></ul></nav>
+<div class="contenido">
+<p><strong>DIARIO FINANCIERO</strong></p><p>Resumen Ejecutivo del Día</p><p>15 De Diciembre De 2026</p><p>6 secciones  ·  20 artículos</p><p><strong>ÍNDICE</strong></p><h1 id="mercados"><strong>MERCADOS</strong></h1><h2 id="1-bolsa-chilena-revierte-una-parte-de-las-subitas-fuertes-alzas-que-llegaron-con-su-ultima-subasta-de-cierre"><strong>1.  Bolsa chilena revierte una parte de las súbitas fuertes alzas que llegaron con su última subasta de cierre</strong></h2><p>El IPSA retrocedía 1,3% hasta 10.767,58 puntos, devolviendo parte del salto de 2% del lunes, con IAM (-7%), ILC (-5%) y SQM-B (-3,7%) a la cabeza de las bajas tras haber sido de las más compradas en la víspera. El mercado local aguardaba la decisión de tasas del Banco Central, donde el escenario principal es la mantención, aunque algunos apuestan por un alza de 25 puntos base. En Estados Unidos, los futuros del Nasdaq 100 subían 1% gracias a que los resultados de Oracle calmaron las dudas sobre la inversión en IA, mientras la inflación al productor cedió a 5,7% anual, dos décimas menos que lo previsto. El Brent rondaba los US$ 84,3 por barril, en mínimos desde agosto, y Trump firmó un acuerdo comercial con India en el marco del G20.</p><h2 id="2-dolar-abre-con-leve-caida-antes-de-los-precios-del-productor-de-eeuu-y-la-decision-de-politica-del-banco-central"><strong>2.  Dólar abre con leve caída antes de los precios del productor de EEUU y la decisión de política del Banco Central</strong></h2><p>El tipo de cambio partió la jornada con una baja de $ 1,3, hasta $ 1.030,9, a la espera de los precios al productor de Estados Unidos y de la reunión del Banco Central de Chile. Los swaps asignan cerca de 40% de probabilidad a un alza de 25 puntos base, frente al escenario base de mantención. BBVA advierte que la debilidad de la actividad dificulta un ciclo prolongado de alzas y que una pausa podría restar apoyo al peso, con los $ 1.000 como soporte cada vez más relevante para el dólar. En el frente externo, el cobre cedía 0,5% a US$ 5,26 por libra por los flojos datos chinos y el dólar global seguía en máximos desde marzo de 2025, mientras la caída del Brent a US$ 83,8 aliviaba las expectativas de inflación.</p><h2 id="3-ciberataque-a-la-principal-plataforma-de-pagos-electronicos-de-espana-afecta-a-medio-millon-de-tarjetas-bancarias"><strong>3.  Ciberataque a la principal plataforma de pagos electrónicos de España afecta a medio millón de tarjetas bancarias</strong></h2><p>Redsys, la mayor plataforma española de pagos electrónicos, reveló que un ciberataque ocurrido el 30 de noviembre comprometió unas 500 mil tarjetas: 397 mil nacionales y 103 mil internacionales. La empresa asegura que contuvo el incidente el mismo día y que no ha identificado fraudes vinculados. Los pagos en comercios físicos, las transferencias por Bizum y las compras en línea con tarjetas previamente guardadas no se vieron afectados. El caso se enmarca en un alza global de ataques a bancos y empresas potenciados por la IA, que eleva los riesgos de fraude y el gasto en ciberseguridad.</p><h2 id="4-el-precio-del-cobre-toca-en-londres-su-minimo-de-un-ano-por-el-alza-del-dolar-y-las-preocupaciones-sobre-la-demanda-de-la-ia"><strong>4.  El precio del cobre toca en Londres su mínimo de un año por el alza del dólar y las preocupaciones sobre la demanda de la IA</strong></h2><p>El cobre llegó a caer 1,4% en Londres, a US$ 11.490,5 por tonelada (US$ 5,21 por libra), su menor valor desde el 12 de diciembre de 2025, para luego recortar la baja a 0,2% y cotizar en US$ 11.624 (US$ 5,27 por libra). La presión provino de las débiles cifras chinas de noviembre: las ventas minoristas crecieron apenas 0,5% interanual y la producción industrial se moderó a 4,6%, ambas por debajo de lo esperado. El metal ya venía golpeado por la corrección de las tecnológicas, que en noviembre le significó su mayor caída mensual desde 2011 al enfriar las expectativas de demanda ligada a la IA. Según Saxo Bank, el posterior repunte de las acciones tecnológicas ayudó a contener las pérdidas.</p><h2 id="5-las-recomendaciones-del-mercado-para-que-chile-logre-convertirse-en-un-hub-financiero-en-la-region"><strong>5.  Las recomendaciones del mercado para que Chile logre convertirse en un hub financiero en la región</strong></h2><p>El presidente del DCV, Guillermo Tagle, alertó que la meta de transformar a Chile en un centro financiero regional mediante la reforma MK4 puede fracasar si falla su implementación, que exigirá un cambio regulatorio profundo y coordinación entre la CMF, el Banco Central, el SII y la UAF. Desde Hacienda, Eugenio Symon admitió que las AFP seguirán invirtiendo fuera del país aun con la ley aprobada, por lo que se requiere atraer nuevo capital. Para ello destacó los cambios a los artículos 107 y 108 de la Ley de la Renta, que extienden los beneficios tributarios a la renta variable y a la reinversión entre fondos. La presidenta de la CMF, Catherine Tornel, respaldó la coordinación entre organismos y planteó evaluar las normas sobre la marcha para corregir lo que no funcione, mientras el proyecto se vota en el Senado.</p><h2 id="6-millonario-juicio-por-inundacion-del-mapocho-llega-a-la-corte-de-apelaciones-tras-recursos-del-fisco-costanera-norte-y-sacyr"><strong>6.  Millonario juicio por inundación del Mapocho llega a la Corte de Apelaciones tras recursos del Fisco, Costanera Norte y Sacyr</strong></h2><p>El Fisco, Costanera Norte y Sacyr Chile impugnaron el fallo del 29 de octubre que los condenó a pagar cerca de UF 455 mil (unos $ 19 mil millones) y US$ 2 millones por el desborde del río Mapocho de abril de 2016. La mayor indemnización corresponde a Suramericana, con UF 342.766 y US$ 788 mil, seguida por Penta y Liberty (UF 64.125 en conjunto), Torre A (UF 48.384) y Orión (US$ 1,2 millón). El tribunal estimó que hubo negligencias en la ejecución y prevención de riesgos de las obras en el cauce, y fijó una responsabilidad no solidaria, de modo que cada demandado respondería por un tercio. Son ocho los recursos presentados, incluidas apelaciones de Orión y Torre A, y el pago quedó suspendido mientras la Corte de Apelaciones de Santiago decide si anula, confirma, modifica o revoca la sentencia.</p><h1 id="empresas"><strong>EMPRESAS</strong></h1><h2 id="1-alianza-entre-enami-y-rio-tinto-suma-nuevo-flanco-piden-a-contraloria-fiscalizar-negociaciones-del-proyecto-de-litio-salares-altoandinos"><strong>1.  Alianza entre Enami y Rio Tinto suma nuevo flanco: piden a Contraloría fiscalizar negociaciones del proyecto de litio Salares Altoandinos</strong></h2><p>La Cámara de Diputados ofició a la Contraloría, a solicitud de la diputada Gael Yeomans (FA), para que fiscalice al Ministerio de Minería y a Enami por la asociación con Rio Tinto en Salares Altoandinos, proyecto de litio en Atacama que demanda al menos US$ 3.000 millones. El acuerdo de julio de 2025 contempla que Rio Tinto tome el 51% de Enami Litio, reembolse los gastos de exploración y financie la construcción, pero el plazo para cumplir las condiciones de cierre vence el 23 de diciembre tras una prórroga de solo un mes. La parlamentaria pide aclarar los perjuicios que sufriría la estatal si el pacto caduca, se modifica o se vende su 49%, además de descartar conflictos de interés. También solicita indagar supuestas gestiones ante el gobierno de la francesa Eramet, que perdió la licitación, y si la negociación se trasladó al ministerio sin los equipos técnicos de Enami.</p><h2 id="2-jose-ignacio-morales-gerente-general-de-andacor-hemos-recuperado-el-terreno-perdidode-cuando-caimos-en-reorganizacion"><strong>2.  José Ignacio Morales, gerente general de Andacor: “Hemos recuperado el terreno perdidode cuando caímos en reorganización”</strong></h2><p>Morales sostiene que Andacor, dueña de El Colorado y Farellones, está financieramente sana, con una relación deuda-patrimonio diez veces menor que en marzo de 2024 y capacidad para resistir una mala temporada en 2027. La empresa propone prepagar con recursos propios el 65% de la deuda de su reorganización judicial, plan que los acreedores evaluarán el 17 de diciembre. A septiembre, la caja creció 76% a $ 13.296 millones, aunque los ingresos bajaron 6,3% a $ 22.804 millones y la utilidad cayó 34,4% a $ 3.394 millones, en un año con menos esquiadores. El ejecutivo lamenta que las exigencias de la FNE frustraran el ingreso de Mountain Capital Partners, pues cree que integrar los tres valles habría fortalecido a toda la industria, y reconoce un escenario competitivo exigente para 2027, con una inversión prevista de unos $ 1.500 millones.</p><h1 id="economia"><strong>ECONOMÍA</strong></h1><h2 id="1-la-banca-extranjera-preve-una-fuerte-caida-del-pib-en-chile-este-ano-y-apuesta-a-una-recuperacion-leve-para-2027-de-la-mano-de-la-mineria-y-mayor-espacio-fiscal"><strong>1.  La banca extranjera prevé una fuerte caída del PIB en Chile este año y apuesta a una recuperación leve para 2027 de la mano de la minería y mayor espacio fiscal</strong></h2><p>El Instituto de Finanzas Internacionales (IIF) estima que el PIB chileno se contraerá 0,5% en 2026, un vuelco frente al alza de 2,1% que proyectaba en mayo y el único retroceso entre las ocho principales economías latinoamericanas. La cifra es más pesimista que el -0,4% de la encuesta del Banco Central y contrasta con el crecimiento de 0,7% que calcula Hacienda, en un año golpeado por el alza de los combustibles y el desplome minero. Para 2027 anticipa un repunte de 2,6%, tres décimas menos que su pronóstico previo y bajo el 3,3% del gobierno, aunque sobre el promedio regional de 1,8%. La recuperación se apoyaría en la inversión, la normalización de la producción minera, los buenos fundamentos del cobre y una posición fiscal relativamente sólida, factores que también atraerían más capitales.</p><h2 id="2-senador-juan-luis-castro-cede-a-la-presion-de-su-bancada-y-renuncia-a-la-jefatura-del-comite-ps-ppd-pl"><strong>2.  Senador Juan Luis Castro cede a la presión de su bancada y renuncia a la jefatura del Comité PS-PPD-PL</strong></h2><p>El senador socialista Juan Luis Castro dejó la jefatura del comité PS-PPD-Liberales presionado por sus propios pares, casi un mes después de que estallara el llamado caso firmas. La controversia, que llegó a tribunales, se refiere a la supuesta falsificación de las firmas de Fidel Espinoza y Ximena Órdenes para retirar sus permisos constitucionales e incidir en el quorum de la votación del Presupuesto, a mediados de noviembre. Castro no reconoció explícitamente responsabilidad y atribuyó su salida a una ofensiva comunicacional del gobierno contra el senador Vlado Mirosevic, además del interés por preservar la unidad opositora. Su renuncia cumpliría la exigencia del PPD para cerrar el conflicto con el PS.</p><h2 id="3-gobierno-anuncia-nuevas-medidas-pro-empleo-con-foco-en-reforzar-los-subsidios-del-plan-chile-despega"><strong>3.  Gobierno anuncia nuevas medidas pro empleo con foco en reforzar los subsidios del plan “Chile Despega”</strong></h2><p>El gobierno presentará la próxima semana un paquete para fortalecer el plan Chile Despega y enfrentar el desempleo, que alcanzó 10% en agosto-octubre, en un contexto en que el Imacec de octubre cayó 1,7% anual. El ministro de Hacienda, Jorge Quiroz, condicionó las medidas al marco fiscal vigente y recordó que se han entregado 50 mil de los 100 mil subsidios a la contratación disponibles, además de plantear intensificar las obras públicas y adelantar gasto en vivienda. El plan original, lanzado en septiembre, moviliza US$ 1.300 millones para crear más de 100 mil empleos. Hacienda revisa las propuestas de los partidos oficialistas y el Ejecutivo también alista disposiciones para reactivar la construcción, aunque no entregó detalles.</p><h2 id="4-gobierno-nominaria-la-proxima-semana-a-fontaine-para-reemplazar-a-costa-en-el-banco-central"><strong>4.  Gobierno nominaría la próxima semana a Fontaine para reemplazar a Costa en el Banco Central</strong></h2><p>La Moneda propondría la próxima semana a un sucesor para Rosanna Costa, cuya renuncia a la presidencia y al Consejo del Banco Central se hará efectiva el 3 de febrero, y el exministro Juan Andrés Fontaine aparece como el favorito. El nombre requiere mayoría simple en el Senado, es decir, 26 votos que el oficialismo ya tendría, y se votaría en enero; de aprobarse, Fontaine encabezaría el instituto emisor hasta diciembre de 2029. La oposición prefiere un perfil que considera más pragmático, como el del exvicepresidente Sebastián Claro, y teme una excesiva cercanía ideológica con el ministro Quiroz. El senador Pedro Araya (PPD) advirtió sobre el riesgo de politizar al organismo en medio de la crisis económica, mientras el gobierno busca no opacar el último IPoM de Costa, este miércoles.</p><h2 id="5-comienza-a-reducirse-la-historica-ventaja-de-trabajadores-con-educacion-media-tecnico-profesional"><strong>5.  Comienza a reducirse la histórica ventaja de trabajadores con educación media técnico-profesional</strong></h2><p>Un estudio del OCEC UDP muestra que el desempleo de los egresados de enseñanza media técnico-profesional sin estudios superiores subió de 8,4% a 11,3% en un año, con lo que su ventaja sobre los científico-humanistas se estrechó a 0,3 puntos, frente a un promedio de 1,8 desde 2010. Entre las mujeres y los menores de 30 años la ventaja incluso se revirtió, con tasas de 13,2% y 21,4%, respectivamente. Los autores apuntan al desplazamiento por parte de personas con educación superior que aceptan empleos menos calificados, y a la automatización y el cambio demográfico, que golpean ocupaciones como secretariado, contabilidad y educación parvularia. La vía técnica conserva menor informalidad (25,3% contra 32%) e ingresos 6,4% más altos, y los investigadores recomiendan ampliar la formación dual, que bajó de 13,2% a 11,1% de la matrícula técnica entre 2014 y 2025.</p><h2 id="6-economistas-del-gpm-sugieren-mantener-la-tasa-con-la-lupa-puesta-en-el-impacto-del-dolar-en-la-inflacion"><strong>6.  Economistas del GPM sugieren mantener la tasa con la lupa puesta en el impacto del dólar en la inflación</strong></h2><p>El Grupo de Política Monetaria recomendó al Banco Central dejar la tasa en 4,5% en la última reunión del año, sopesando una actividad y un empleo más débiles de lo previsto con una inflación que subió a 4,8% en noviembre. Los economistas prefieren esperar a ver cuánto se traspasa a los precios un dólar sobre los $ 1.000 antes de evaluar un alza, y llaman a vigilar la inflación subyacente y el anclaje de las expectativas. A su juicio, la segunda subida consecutiva de la Reserva Federal no obliga a Chile a replicarla, porque el tipo de cambio flexible otorga autonomía monetaria. Además, las realidades difieren: Estados Unidos produce petróleo y vive un auge de inversión ligado a la IA, mientras Chile importa energía.</p><h1 id="internacional"><strong>INTERNACIONAL</strong></h1><h2 id="1-la-cena-de-trump-que-sento-a-la-misma-mesa-al-poder-politico-mundial-y-a-los-protagonistas-de-la-revolucion-tecnologica"><strong>1.  La cena de Trump que sentó a la misma mesa al poder político mundial y a los protagonistas de la revolución tecnológica</strong></h2><p>La cena de gala del G20 en Mar-a-Lago reunió a Donald Trump, Xi Jinping y otros mandatarios con líderes tecnológicos como Elon Musk, Sergey Brin, Sundar Pichai, Lisa Su y Sam Altman; solo ocho de los multimillonarios presentes suman fortunas cercanas a US$ 1,2 billones. Altman usó la cita para impulsar una agencia federal y un organismo internacional que supervisen la IA, con límites a los sistemas más avanzados y la obligación de corregir riesgos antes de seguir desarrollándolos. La idea choca con la resistencia de Washington a una regulación global, que el Reino Unido quiere promover durante su presidencia del G20 en 2027. Destacó la ausencia de Jensen Huang, de Nvidia, en medio del escrutinio del Congreso por los chips exportados a China, mientras la guerra en Ucrania siguió tensionando la cumbre.</p><h2 id="2-el-futbol-europeo-acuerda-minimos-de-descanso-para-los-jugadores-tres-semanas-consecutivas-fuera-de-temporada-y-al-menos-dos-dias-completos-entre-partidos"><strong>2.  El fútbol europeo acuerda mínimos de descanso para los jugadores: tres semanas consecutivas fuera de temporada y al menos dos días completos entre partidos</strong></h2><p>La UEFA, los clubes, las ligas europeas y el sindicato FIFPRO Europe pactaron estándares de descanso para el fútbol profesional masculino, en el marco del diálogo social de la Unión Europea. La resolución fija tres semanas seguidas de receso fuera de temporada, dos días completos entre partidos aunque sean de torneos distintos y una jornada libre semanal. También contempla pretemporadas de duración equivalente al receso cuando sea posible, reincorporaciones personalizadas tras lesiones y mayor resguardo para menores de 18 años. El acuerdo responde a la saturación del calendario de los futbolistas de élite y servirá de base para la postura europea ante la FIFA sobre los calendarios internacionales.</p><h2 id="3-nvidia-suspende-envios-a-china-de-chips-de-ia-que-cumplen-con-las-normas-de-eeuu"><strong>3.  Nvidia suspende envíos a China de chips de IA que cumplen con las normas de EEUU</strong></h2><p>Nvidia avisó a sus clientes chinos que detiene los despachos de cuatro chips de IA que sí se ajustan a los controles de exportación estadounidenses, entre ellos el L20, el RTX Pro 5000 y el RTX Pro 6000D, según fuentes citadas por Reuters. También canceló las entregas iniciales de diciembre del nuevo RTX Pro 5500, del que ByteDance, Alibaba y Tencent habían encargado más de 3 millones de unidades por más de US$ 35 mil millones a precio de lista. No se conocen los motivos ni la duración de la medida, que rompe con la estrategia de vender a China productos de menor rendimiento. El mercado es relevante: los ingresos de China y Hong Kong llegaron a US$ 11.050 millones en el último trimestre, frente a US$ 2.970 millones un año antes, mientras crece en Washington el escrutinio sobre la compañía y su CEO por el presunto desvío de semiconductores avanzados.</p><h1 id="innovacion"><strong>INNOVACIÓN</strong></h1><h2 id="1-este-jueves-debuta-en-chile-el-sistema-de-conduccion-autonoma-asistida-de-tesla"><strong>1.  Este jueves debuta en Chile el sistema de conducción autónoma asistida de Tesla</strong></h2><p>Tesla lanzará este jueves en Chile su Full Self-Driving Supervisado, con lo que el país será el primero de Sudamérica en contar con el sistema, tras dos años y medio de pruebas de adaptación local. El software costará $ 110.999 mensuales y ofrece autonomía de nivel 2, por lo que exige un conductor atento a intervenir; la empresa afirma, según estudios internos, que es siete veces más seguro que el manejo humano y que no requiere un permiso especial. La marca cerrará 2026 con más de 4 mil vehículos vendidos en el país, frente a unos mil anuales antes, impulsada por rebajas de $ 7 millones, versiones más económicas y financiamiento. Para 2027 prevé abrir cinco estaciones de supercargadores en enero junto a Copec Voltex y llegar a 10 a fin de año, además de inaugurar en dos semanas un local de 5 mil m2 en Vitacura.</p><h2 id="2-gobierno-presento-20-indicaciones-al-proyecto-de-ley-de-fondo-de-fondos"><strong>2.  Gobierno presentó 20 indicaciones al proyecto de ley de fondo de fondos</strong></h2><p>El Ejecutivo ingresó 20 indicaciones al proyecto que permite a Corfo aportar hasta 35% en fondos de fondos y hasta 30% en vehículos de capital de riesgo, con el fin de atraer inversión institucional y extranjera hacia las startups chilenas. El cambio principal autoriza a la agencia a comprometer US$ 350 millones durante la vigencia de la ley, ampliables a US$ 450 millones y con visto bueno de Hacienda, en vez de depender de cada Presupuesto anual. Los fondos apoyados deberán invertir en empresas con impacto económico en Chile, bajo riesgo de ver reducidos los aportes pendientes. Además, se propone una evaluación externa elegida por concurso público, nuevos criterios para seleccionar gestoras y definiciones alineadas con la reforma MK4, manteniendo a Corfo como socio minoritario.</p><h1 id="opinion"><strong>OPINIÓN</strong></h1><h2 id="1-el-anhelado-repunte-de-la-inversion"><strong>1.  El anhelado repunte de la inversión</strong></h2><p>El editorial ve motivos para un optimismo moderado sobre la inversión en 2027, clave para revertir la contracción y elevar la capacidad de crecimiento del país. El catastro de la CBC registra 85 proyectos por US$ 26.325 millones que iniciarían obras ese año, más del doble del monto de 2026, con 44 de ellos en el primer trimestre, entre los que figuran Santo Domingo, el Puerto Exterior de San Antonio y la Línea 8 del Metro. El Banco Central proyectaba en septiembre un alza de 8,1% de la inversión para 2027, pero las presiones inflacionarias limitan su margen para dar estímulo monetario pese a un desempleo de 10%. Por ello, el texto plantea que es crucial remover trabas administrativas y cumplir los plazos de los permisos, sobre todo en minería y energía, donde retrocedieron los indicadores de efectividad de la evaluación ambiental.</p>
+</div>
+<footer>
+  Análisis generado por Claude Cowork · Fuente: <a href="https://www.df.cl">df.cl</a>
+</footer>
+</div>
+
+<script>
+(function(){
+  var slugs = ['mercados','empresas','economia','internacional','innovacion','opinion'];
+  var enlaces = document.querySelectorAll('.sidebar a');
+  if(!enlaces.length) return;
+  var secciones = [];
+  slugs.forEach(function(s){
+    var el = document.getElementById(s);
+    if(el) secciones.push(el);
+  });
+  if(!secciones.length) return;
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var id = e.target.id;
+        enlaces.forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href').endsWith('#'+id));
+        });
+      }
+    });
+  }, {rootMargin:'-25% 0px -60% 0px'});
+  secciones.forEach(function(s){ obs.observe(s); });
+})();
+</script>
+
+</body>
+</html>

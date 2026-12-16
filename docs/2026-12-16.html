@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>16 de diciembre de 2026 · Resumen DF</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --naranja:#E65000;--naranja-h:#ff6a1a;--naranja-soft:#fde6d6;
+  --crema:#fff8f3;
+  --bg:#fff;--card:#fff;--borde:#e5e7eb;
+  --texto:#1f2937;--texto-fuerte:#111827;--muted:#6b7280;--link:#0056b3;
+}
+body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+     background:var(--bg);color:var(--texto);line-height:1.7;margin:0;
+     -webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;background:rgba(255,255,255,.92);
+        backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+        border-bottom:1px solid var(--borde);padding:.75rem 1rem;z-index:10}
+.topbar-inner{max-width:720px;margin:0 auto;display:flex;
+              justify-content:space-between;align-items:center;gap:1rem}
+.topbar a{text-decoration:none;font-weight:600;font-size:.9rem}
+.topbar .volver{color:var(--naranja)}
+.topbar .volver:hover{color:var(--naranja-h)}
+.topbar .descargar{background:var(--naranja);color:#fff;padding:.45rem 1rem;
+                   border-radius:8px;font-size:.85rem;transition:background .15s}
+.topbar .descargar:hover{background:var(--naranja-h)}
+.container{max-width:720px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+header{margin-bottom:2.5rem}
+header .etiqueta{display:inline-block;color:var(--naranja);font-size:.78rem;
+                font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+                margin-bottom:.6rem}
+header h1{font-size:1.7rem;color:var(--texto-fuerte);margin-bottom:.4rem;
+          font-weight:800;letter-spacing:-.01em;line-height:1.25}
+header .fecha{color:var(--muted);font-size:1rem}
+.toc{background:var(--crema);border:1px solid var(--naranja-soft);
+     border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:2.5rem}
+.toc-titulo{font-size:.78rem;font-weight:700;color:var(--naranja);
+           text-transform:uppercase;letter-spacing:.1em;margin-bottom:.7rem}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin:.05rem 0;font-size:.93rem;line-height:1.45}
+.toc-l1>a{font-weight:600}
+.toc-l2{padding-left:.9rem}
+.toc-l3{padding-left:1.8rem;font-size:.86rem}
+.toc-l3>a{color:var(--muted)}
+.toc a{color:var(--texto);text-decoration:none;display:inline-block;
+      padding:.18rem 0;transition:color .12s,transform .12s}
+.toc a:hover{color:var(--naranja);transform:translateX(2px)}
+.contenido{font-size:1.02rem}
+.contenido h1,.contenido h2,.contenido h3{color:var(--naranja);
+                                          margin:2rem 0 .8rem;font-weight:700;
+                                          letter-spacing:-.005em;
+                                          scroll-margin-top:80px}
+.contenido h1{font-size:1.4rem}
+.contenido h2{font-size:1.2rem;border-bottom:2px solid var(--naranja-soft);
+              padding-bottom:.35rem}
+.contenido h3{font-size:1.05rem}
+.contenido p{margin-bottom:1rem}
+.contenido ul,.contenido ol{margin:.5rem 0 1.2rem 1.5rem}
+.contenido li{margin-bottom:.5rem}
+.contenido li::marker{color:var(--naranja)}
+.contenido strong{color:var(--texto-fuerte);font-weight:600}
+.contenido a{color:var(--link)}
+.contenido table{border-collapse:collapse;margin:1.2rem 0;width:100%;
+                font-size:.95rem}
+.contenido th,.contenido td{border:1px solid var(--borde);padding:.6rem .9rem;
+                            text-align:left}
+.contenido th{background:#fef3eb;color:var(--naranja);font-weight:600}
+.contenido blockquote{border-left:3px solid var(--naranja);padding-left:1rem;
+                     color:var(--muted);margin:1rem 0;font-style:italic}
+footer{text-align:center;color:#9ca3af;font-size:.85rem;
+       margin-top:4rem;padding-top:2rem;border-top:1px solid var(--borde)}
+footer a{color:var(--naranja);text-decoration:none}
+@media(max-width:640px){
+  .container{padding:2rem 1rem 3rem}
+  header h1{font-size:1.4rem}
+  .topbar .descargar{padding:.4rem .8rem;font-size:.8rem}
+}
+
+.sidebar{position:fixed;left:1.5rem;top:1.5rem;width:185px;
+        background:var(--card);border:1px solid var(--borde);
+        border-radius:12px;padding:1rem 1.1rem;z-index:5;
+        box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.sidebar-titulo{font-size:.72rem;font-weight:700;color:var(--naranja);
+                text-transform:uppercase;letter-spacing:.1em;
+                margin-bottom:.6rem;padding:0 .3rem}
+.sidebar ul{list-style:none;padding:0;margin:0}
+.sidebar li{margin:0}
+.sidebar a{color:var(--texto);text-decoration:none;display:block;
+          padding:.45rem .7rem;border-radius:7px;transition:all .15s;
+          font-size:.92rem}
+.sidebar a:hover{background:var(--naranja-soft);color:var(--naranja)}
+.sidebar a.active{background:var(--naranja);color:#fff;font-weight:600}
+@media(max-width:1140px){.sidebar{display:none}}
+
+.theme-toggle{position:fixed;top:1rem;right:1rem;z-index:100;
+              width:44px;height:44px;border-radius:50%;cursor:pointer;
+              background:rgba(255,255,255,.88);
+              backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+              border:1px solid rgba(0,0,0,.08);
+              box-shadow:0 2px 10px rgba(0,0,0,.12);
+              display:flex;align-items:center;justify-content:center;
+              transition:all .2s ease;padding:0;color:#1f2937}
+.theme-toggle svg{width:22px;height:22px;display:block}
+.theme-toggle:hover{transform:scale(1.1);
+                    box-shadow:0 4px 18px rgba(230,80,0,.3);
+                    color:var(--naranja)}
+.theme-toggle:active{transform:scale(.95)}
+[data-theme="dark"] .theme-toggle{background:rgba(26,29,39,.85);
+                                  border-color:rgba(255,255,255,.12);
+                                  box-shadow:0 2px 10px rgba(0,0,0,.5);
+                                  color:#ffd97a}
+[data-theme="dark"] .theme-toggle:hover{box-shadow:0 4px 18px rgba(255,217,122,.35);
+                                        color:#ffe69c}
+@media(max-width:840px){
+  .topbar-inner .descargar{margin-right:3.5rem}
+}
+
+[data-theme="dark"]{
+  --bg:#0f1117;
+  --card:#1a1d27;
+  --borde:#2e3248;
+  --texto:#e2e6f0;
+  --texto-fuerte:#f5f7fa;
+  --muted:#7a82a0;
+  --naranja-soft:#3a2010;
+  --crema:#1a1410;
+}
+[data-theme="dark"] body{background:var(--bg);color:var(--texto)}
+[data-theme="dark"] .topbar{background:rgba(15,17,23,.92);
+                            border-bottom-color:var(--borde)}
+[data-theme="dark"] header h1{color:var(--texto-fuerte)}
+[data-theme="dark"] .featured h2{color:var(--texto-fuerte)}
+[data-theme="dark"] .featured .snippet,
+[data-theme="dark"] .card .snippet{color:#a8b0c0}
+[data-theme="dark"] .featured{box-shadow:0 8px 30px rgba(0,0,0,.4)}
+[data-theme="dark"] .featured:hover{box-shadow:0 12px 40px rgba(255,122,42,.18)}
+[data-theme="dark"] .card:hover{box-shadow:0 6px 20px rgba(255,122,42,.15)}
+[data-theme="dark"] .toc{background:#22263a;border-color:var(--borde)}
+[data-theme="dark"] .toc a{color:var(--texto)}
+[data-theme="dark"] .sidebar{background:var(--card);border-color:var(--borde);
+                             box-shadow:0 4px 12px rgba(0,0,0,.4)}
+[data-theme="dark"] .contenido strong{color:var(--texto-fuerte)}
+[data-theme="dark"] .contenido h2{border-bottom-color:#3a2818}
+[data-theme="dark"] .contenido th{background:#2a1810;color:#ff9555}
+[data-theme="dark"] .contenido a{color:#79b8ff}
+[data-theme="dark"] footer{border-top-color:var(--borde);color:#6b7280}
+[data-theme="dark"] .historico-titulo{color:#9ca3af}
+[data-theme="dark"] .empty{background:var(--card);border-color:var(--borde)}
+[data-theme="dark"] .card .meta,
+[data-theme="dark"] .card{border-top-color:#2a2e44}
+</style>
+
+<script>
+(function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+function toggleTheme(){var h=document.documentElement;var n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}}
+</script>
+
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar modo" title="Cambiar a modo noche / día">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9 18h6"/>
+    <path d="M10 22h4"/>
+    <path d="M12 2a7 7 0 0 0-4 12.7c1 .8 1.5 1.7 1.5 2.7v.6h5v-.6c0-1 .5-1.9 1.5-2.7A7 7 0 0 0 12 2z"/>
+  </svg>
+</button>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="volver">← Todas las ediciones</a>
+    <a href="2026-12-16.docx" download class="descargar">⬇ Word</a>
+  </div>
+</nav>
+
+<aside class="sidebar">
+  <div class="sidebar-titulo">📚 Por sección</div>
+  <ul><li><a href="#mercados">Mercados</a></li><li><a href="#empresas">Empresas</a></li><li><a href="#economia">Economía</a></li><li><a href="#internacional">Internacional</a></li><li><a href="#innovacion">Innovación</a></li><li><a href="#opinion">Opinión</a></li></ul>
+</aside>
+<div class="container">
+<header>
+  <span class="etiqueta">Edición Miércoles</span>
+  <h1>Resumen Diario Financiero</h1>
+  <div class="fecha">16 de diciembre de 2026</div>
+</header>
+<nav class="toc"><div class="toc-titulo">📍 En esta edición</div><ul><li class="toc-l1"><a href="#mercados">MERCADOS</a></li><li class="toc-l2"><a href="#1-dolar-abre-con-una-caida-de-13-tras-la-sorpresiva-alza-de-tasas-del-banco-central-y-se-desmarca-del-apetito-global-por-la-divisa">1.  Dólar abre con una caída de $ 13 tras la sorpresiva alza de tasas del Banco Central y se desmarca del apetito global por la divisa</a></li><li class="toc-l2"><a href="#2-aldo-morales-de-bice-inversiones-bancos-y-constructoras-serian-las-principales-en-capturar-el-mejor-ciclo-economico-de-2027">2.  Aldo Morales, de Bice Inversiones: “Bancos y constructoras serían las principales en capturar el mejor ciclo económico de 2027”</a></li><li class="toc-l2"><a href="#3-sistema-unico-de-cobranza-previsional-reporta-recuperacion-de-86-de-deudas-impagas">3.  Sistema Único de Cobranza Previsional reporta recuperación de 86% de deudas impagas</a></li><li class="toc-l1"><a href="#empresas">EMPRESAS</a></li><li class="toc-l2"><a href="#1-jorge-gomez-fija-como-prioridad-recuperar-la-confiabilidad-operacional-de-codelco-y-abre-la-puerta-a-nuevas-alianzas-mineras">1.  Jorge Gómez fija como prioridad recuperar la confiabilidad operacional de Codelco y abre la puerta a nuevas alianzas mineras</a></li><li class="toc-l2"><a href="#2-directorio-de-noruega-statkraft-aprueba-inversion-en-el-norte-de-chile-de-su-mayor-desarrollo-solar-con-baterias-de-su-cartera-mundial">2.  Directorio de noruega Statkraft aprueba inversión en el norte de Chile de su mayor desarrollo solar con baterías de su cartera mundial</a></li><li class="toc-l2"><a href="#3-seremi-de-vivienda-rechaza-reclamacion-de-clinica-alemana-y-deja-en-jaque-proyecto-de-salud-mental-en-lo-barnechea">3.  Seremi de Vivienda rechaza reclamación de Clínica Alemana y deja en jaque proyecto de salud mental en Lo Barnechea</a></li><li class="toc-l1"><a href="#economia">ECONOMÍA</a></li><li class="toc-l2"><a href="#1-cepal-recorta-su-proyeccion-para-chile-y-lo-situa-como-el-unico-pais-de-sudamerica-cuya-economia-se-contraera-en-2026">1.  Cepal recorta su proyección para Chile y lo sitúa como el único país de Sudamérica cuya economía se contraerá en 2026</a></li><li class="toc-l2"><a href="#2-ipom-advierte-que-la-mineria-es-el-sector-que-mas-ha-restado-al-pib-chileno-y-pone-en-duda-recuperacion-en-los-proximos-anos">2.  IPoM advierte que la minería es el sector que más ha restado al PIB chileno y pone en duda recuperación en los próximos años</a></li><li class="toc-l2"><a href="#3-banco-central-advierte-sobre-los-impactos-macro-de-el-nino-y-calcula-que-le-restaria-03-decimas-al-pib-chileno-este-ano">3.  Banco Central advierte sobre los impactos macro de El Niño y calcula que le restaría 0,3 décimas al PIB chileno este año</a></li><li class="toc-l2"><a href="#4-banco-central-asume-un-2026-en-recesion-y-reduce-el-rango-de-crecimiento-del-pib-para-el-proximo-ano-a-175-275">4.  Banco Central asume un 2026 en recesión y reduce el rango de crecimiento del PIB para el próximo año a 1,75%-2,75%</a></li><li class="toc-l2"><a href="#5-la-de-diciembre-no-seria-la-unica-el-mercado-se-abre-a-la-opcion-de-una-nueva-alza-en-la-tasa-de-politica-monetaria-en-enero">5.  La de diciembre no sería la única: el mercado se abre a la opción de una nueva alza en la Tasa de Política Monetaria en enero</a></li><li class="toc-l2"><a href="#6-mas-de-134-mil-adultos-mayores-han-solicitado-exencion-de-contribuciones-para-su-vivienda-principal">6.  Más de 134 mil adultos mayores han solicitado exención de contribuciones para su vivienda principal</a></li><li class="toc-l2"><a href="#7-licencias-medicas-y-salud-mental-que-se-puede-hacer-durante-el-reposo">7.  Licencias médicas y salud mental: ¿Qué se puede hacer durante el reposo?</a></li><li class="toc-l1"><a href="#internacional">INTERNACIONAL</a></li><li class="toc-l2"><a href="#1-india-firma-historico-acuerdo-con-la-ue-y-corona-su-ascenso-como-nuevo-polo-comercial-mundial">1.  India firma histórico acuerdo con la UE y corona su ascenso como nuevo polo comercial mundial</a></li><li class="toc-l2"><a href="#2-trump-y-xi-se-abren-a-cooperar-en-chips-pero-no-confirman-la-extension-de-la-tregua-comercial">2.  Trump y Xi se abren a cooperar en chips, pero no confirman la extensión de la tregua comercial</a></li><li class="toc-l2"><a href="#3-jensen-huang-admite-haber-tenido-relaciones-sexuales-con-mas-mujeres-extranjeras-segun-el-nyt">3.  Jensen Huang admite haber tenido relaciones sexuales con más mujeres extranjeras, según el NYT</a></li><li class="toc-l2"><a href="#4-el-vestido-de-la-venganza-de-diana-adquirido-por-el-museo-de-la-moda-de-jorge-yarur-pone-el-broche-de-oro-a-un-ano-record-para-las-subastas-de-lujo">4.  El &quot;vestido de la venganza&quot; de Diana adquirido por el Museo de la Moda de Jorge Yarur pone el broche de oro a un año récord para las subastas de lujo</a></li><li class="toc-l2"><a href="#5-astrazeneca-se-une-al-boom-de-medicamentos-contra-la-obesidad-y-anuncia-compra-de-rhythm-por-us-11200-millones">5.  AstraZeneca se une al boom de medicamentos contra la obesidad y anuncia compra de Rhythm por US$ 11.200 millones</a></li><li class="toc-l1"><a href="#innovacion">INNOVACIÓN</a></li><li class="toc-l2"><a href="#1-startup-campus-vivo-pilotea-en-providencia-solucion-de-riego-automatizado-con-energia-solar">1.  Startup Campus Vivo pilotea en Providencia solución de riego automatizado con energía solar</a></li><li class="toc-l2"><a href="#2-nueva-country-manager-de-zapping-esta-cambiando-la-forma-de-consumir-entretenimiento">2.  Nueva country manager de Zapping: “Está cambiando la forma de consumir entretenimiento”</a></li><li class="toc-l1"><a href="#opinion">OPINIÓN</a></li><li class="toc-l2"><a href="#1-ife-la-tentacion-de-repetir-errores">1.  IFE: la tentación de repetir errores</a></li><li class="toc-l2"><a href="#2-la-paradoja-del-cable-humboldt">2.  La paradoja del cable Humboldt</a></li><li class="toc-l2"><a href="#3-la-exencion-de-iva-no-resuelve-quienes-pueden-invertir-en-vivienda">3.  La exención de IVA no resuelve quiénes pueden invertir en vivienda</a></li></ul></nav>
+<div class="contenido">
+<p><strong>DIARIO FINANCIERO</strong></p><p>Resumen Ejecutivo del Día</p><p>16 De Diciembre De 2026</p><p>6 secciones  ·  23 artículos</p><p><strong>ÍNDICE</strong></p><h1 id="mercados"><strong>MERCADOS</strong></h1><h2 id="1-dolar-abre-con-una-caida-de-13-tras-la-sorpresiva-alza-de-tasas-del-banco-central-y-se-desmarca-del-apetito-global-por-la-divisa"><strong>1.  Dólar abre con una caída de $ 13 tras la sorpresiva alza de tasas del Banco Central y se desmarca del apetito global por la divisa</strong></h2><p>El tipo de cambio partió la jornada con un descenso de $ 13,2, hasta $ 1.006,3, luego de que el Banco Central subiera la TPM en 25 puntos base, con un voto disidente que pedía 50 pb. Las tasas swap avanzaban cerca de 10 pb, ya que la mayoría de las encuestas anticipaba una mantención. El peso se fortaleció pese a un entorno externo adverso, con el dollar index subiendo 0,6% a 106,3 puntos, su mayor nivel desde marzo de 2025. BBVA cree que un ajuste al alza de la trayectoria de la TPM en el IPoM podría dar más soporte en el corto plazo, aunque la sensibilidad a factores externos y el escaso atractivo del carry trade limitarían una recuperación más duradera.</p><h2 id="2-aldo-morales-de-bice-inversiones-bancos-y-constructoras-serian-las-principales-en-capturar-el-mejor-ciclo-economico-de-2027"><strong>2.  Aldo Morales, de Bice Inversiones: “Bancos y constructoras serían las principales en capturar el mejor ciclo económico de 2027”</strong></h2><p>BICE Inversiones prevé que la economía pase de contraerse 0,5% en 2026 a crecer 3% en 2027, impulsada por un salto de 7% en la inversión, el ciclo minero, permisos más ágiles y la rebaja del impuesto corporativo. En ese escenario, Morales proyecta alzas de utilidades superiores a 25% en construcción, con SalfaCorp, Besalco y Echeverría Izquierdo como las mejor posicionadas, y de más de 10% en la banca, donde también destaca a los negocios financieros de Falabella y Ripley. La visión es neutral para las eléctricas y más cauta para el consumo, afectado por la baja confianza y un dólar cercano a $ 1.000 en el primer semestre. Las ganancias del IPSA crecerían solo entre 3% y 5%, frenadas por materias primas con exceso de oferta como el litio, cuyo precio ha caído cerca de 40% desde mediados de año y presiona a SQM.</p><h2 id="3-sistema-unico-de-cobranza-previsional-reporta-recuperacion-de-86-de-deudas-impagas"><strong>3.  Sistema Único de Cobranza Previsional reporta recuperación de 86% de deudas impagas</strong></h2><p>El SUCC, creado por la reforma previsional para centralizar el cobro de cotizaciones adeudadas desde mayo de 2026, informó una tasa de recuperación de 86% tras cinco meses de gestión. La deuda nominal que entró a cobranza prejudicial promedió US$ 37 millones mensuales entre mayo y octubre, con 30 mil empleadores y 285 mil trabajadores involucrados. En febrero de 2027 será obligatoria para las AFP la cobranza judicial unificada y se permitirán pagos parciales. Aparte, la deuda total registrada en los fondos de pensiones, que incluye obligaciones anteriores al sistema, llegó al equivalente de US$ 45.679 millones en septiembre, 12% más en un año, y ProVida, Habitat y Capital concentran casi 82%.</p><h1 id="empresas"><strong>EMPRESAS</strong></h1><h2 id="1-jorge-gomez-fija-como-prioridad-recuperar-la-confiabilidad-operacional-de-codelco-y-abre-la-puerta-a-nuevas-alianzas-mineras"><strong>1.  Jorge Gómez fija como prioridad recuperar la confiabilidad operacional de Codelco y abre la puerta a nuevas alianzas mineras</strong></h2><p>El presidente ejecutivo de Codelco sostuvo que el principal reto de la estatal es volver a tener operaciones confiables, mediante mejor gestión de activos, mantenimiento, planificación minera y cumplimiento de las metas de producción comprometidas. A su juicio, la variabilidad de los procesos y la caída de la productividad son los problemas más graves del negocio. Sobre el acuerdo Andina-Los Bronces, afirmó que puede elevar la producción con menos capital, riesgo y plazo, sin necesidad de fusionar las compañías, aunque falta construir el modelo operativo conjunto. También ve espacio para sinergias con vecinos en el norte, como desaladoras y depósitos de relaves, mientras Cochilco y Cesco plantearon la necesidad de nuevos proyectos y de una política clara para atraer inversión en exploración.</p><h2 id="2-directorio-de-noruega-statkraft-aprueba-inversion-en-el-norte-de-chile-de-su-mayor-desarrollo-solar-con-baterias-de-su-cartera-mundial"><strong>2.  Directorio de noruega Statkraft aprueba inversión en el norte de Chile de su mayor desarrollo solar con baterías de su cartera mundial</strong></h2><p>La estatal noruega Statkraft dio luz verde a Pauna, un proyecto de US$ 300 millones en María Elena, Región de Antofagasta, cuya construcción comenzará en el segundo semestre de 2027. Incluirá una planta fotovoltaica de 116 MWac y baterías de 400 MW, capaces de guardar 1.600 MWh, equivalentes a cuatro horas a plena potencia. La inversión bajó desde los US$ 500 millones previstos inicialmente gracias a la optimización del diseño y al abaratamiento de la tecnología. Será su primera iniciativa en el norte del país, apunta también a la demanda minera y se enmarca en la meta de alcanzar entre 800 MW y 1.000 MW instalados en Chile a 2030.</p><h2 id="3-seremi-de-vivienda-rechaza-reclamacion-de-clinica-alemana-y-deja-en-jaque-proyecto-de-salud-mental-en-lo-barnechea"><strong>3.  Seremi de Vivienda rechaza reclamación de Clínica Alemana y deja en jaque proyecto de salud mental en Lo Barnechea</strong></h2><p>La Seremi de Vivienda respaldó a la Municipalidad de Lo Barnechea en su negativa a otorgar los permisos de edificación del Centro de Salud Mental y Bienestar de Clínica Alemana, un proyecto de US$ 9 millones. El rechazo se originó porque el informe de mitigación vial no se presentó a tiempo, y la autoridad descartó que las demoras de ese trámite justificaran extender el plazo de los permisos. Volver a solicitarlos obligaría a cumplir el nuevo plan regulador, que bajó la altura máxima de cinco a cuatro pisos, lo que según fuentes volvería inviable económicamente la iniciativa. El recinto, pensado para 20 pacientes hospitalizados y 20 ambulatorios, debía abrir en el segundo semestre de 2027; la clínica lamentó la decisión y evalúa sus próximos pasos.</p><h1 id="economia"><strong>ECONOMÍA</strong></h1><h2 id="1-cepal-recorta-su-proyeccion-para-chile-y-lo-situa-como-el-unico-pais-de-sudamerica-cuya-economia-se-contraera-en-2026"><strong>1.  Cepal recorta su proyección para Chile y lo sitúa como el único país de Sudamérica cuya economía se contraerá en 2026</strong></h2><p>La Cepal rebajó en 0,7 puntos porcentuales su estimación para Chile y ahora espera una caída del PIB de 0,5% en 2026, seguida de un repunte de 2,2% en 2027. Sería la única contracción en América del Sur, región que crecería 1,9% este año, y el recorte iguala al de Argentina, cuya expansión se estima en 1,2%. En el frente laboral, la desocupación chilena llegó a 9,4% en el primer semestre, frente a 6,1% del promedio sudamericano, con unos 49.900 desempleados más. Como contrapunto, las expectativas de inflación a 24 meses siguen en la meta de 3%, aunque el organismo advierte riesgos energéticos, financieros y climáticos para la región.</p><h2 id="2-ipom-advierte-que-la-mineria-es-el-sector-que-mas-ha-restado-al-pib-chileno-y-pone-en-duda-recuperacion-en-los-proximos-anos"><strong>2.  IPoM advierte que la minería es el sector que más ha restado al PIB chileno y pone en duda recuperación en los próximos años</strong></h2><p>El Banco Central identificó a la minería como el sector con mayor incidencia en el retroceso del PIB de 2026, que caería 0,5%, debido sobre todo a la menor producción de cobre. El deterioro combina factores transitorios, como los eventos climáticos ligados a El Niño, con otros persistentes, como la menor ley del mineral y el envejecimiento de las faenas. Aunque el PIB minero se recuperaría en 2027 y 2028, el crecimiento promedio entre 2026 y 2028 sería negativo y las inversiones compensarían solo en parte la tendencia descendente. El emisor estima que el efecto de las disrupciones recientes sobre la actividad no minera y la inflación es limitado, si bien cambios duraderos pueden afectar los ingresos fiscales y la inversión.</p><h2 id="3-banco-central-advierte-sobre-los-impactos-macro-de-el-nino-y-calcula-que-le-restaria-03-decimas-al-pib-chileno-este-ano"><strong>3.  Banco Central advierte sobre los impactos macro de El Niño y calcula que le restaría 0,3 décimas al PIB chileno este año</strong></h2><p>El IPoM de diciembre calcula que El Niño descontará 0,3 puntos porcentuales al crecimiento chileno de 2026, con efectos concentrados en la fruticultura y la minería, y un aporte positivo en electricidad por la mayor generación hidroeléctrica. El episodio destaca por su intensidad, con una anomalía de temperatura del mar de 2,7°C en octubre, superior a las de 1997 y 2015. Las lluvias de septiembre y octubre alcanzaron entre 185% y 280% de lo habitual entre Valparaíso y Ñuble, lo que reduciría en torno a 25% las exportaciones de una canasta de cinco frutas entre noviembre y enero respecto de una temporada normal. El fenómeno se extendería hasta 2027, por lo que el banco no descarta nuevas disrupciones.</p><h2 id="4-banco-central-asume-un-2026-en-recesion-y-reduce-el-rango-de-crecimiento-del-pib-para-el-proximo-ano-a-175-275"><strong>4.  Banco Central asume un 2026 en recesión y reduce el rango de crecimiento del PIB para el próximo año a 1,75%-2,75%</strong></h2><p>El IPoM de diciembre proyecta una contracción de 0,5% del PIB en 2026, arrastrada por una caída cercana a 7,5% en la minería, mientras la actividad no minera avanzaría 0,5%. Para 2027 el rango de crecimiento baja a 1,75%-2,75%, desde 2%-3%, y para 2028 sube a 2,5%-3,5%. El consumo privado se expandiría 1,1% este año y 1,6% el próximo, en tanto la inversión retrocedería 3,2% en 2026 antes de repuntar en 2027 (el cuerpo de la nota indica 5,8% y la bajada, 8,1%). La inflación cerraría el año en 5%, sobre el 4,3% previsto en septiembre, por alimentos, combustibles y un dólar más alto, y la vuelta a la meta de 3% se aplaza hasta mediados de 2028.</p><h2 id="5-la-de-diciembre-no-seria-la-unica-el-mercado-se-abre-a-la-opcion-de-una-nueva-alza-en-la-tasa-de-politica-monetaria-en-enero"><strong>5.  La de diciembre no sería la única: el mercado se abre a la opción de una nueva alza en la Tasa de Política Monetaria en enero</strong></h2><p>Tras el alza de 25 puntos base que llevó la TPM a 4,75%, analistas anticipan nuevos incrementos, ante una inflación más persistente que volvería a la meta recién a mediados de 2028. Credicorp Capital y BTG Pactual esperan otros 25 pb en el primer trimestre de 2027, hasta 5%, considerando que el vicepresidente Naudon votó por subir 50 pb, mientras Fintual ve la tasa entre 5% y 5,25%. Scotiabank interpreta la decisión como un ajuste táctico y no como el comienzo de un ciclo contractivo, aunque no descarta otro movimiento en enero. El principal riesgo para este escenario es que la recuperación económica siga retrasándose y lleve al Banco Central a frenar antes, en un contexto de diferencial de tasas estrecho con Estados Unidos.</p><h2 id="6-mas-de-134-mil-adultos-mayores-han-solicitado-exencion-de-contribuciones-para-su-vivienda-principal"><strong>6.  Más de 134 mil adultos mayores han solicitado exención de contribuciones para su vivienda principal</strong></h2><p>Un total de 134.046 personas mayores de 65 años ha pedido la exención de 100% de las contribuciones de su vivienda principal, beneficio incluido en la Ley de Reconstrucción. La cifra equivale a cerca de 67% de los 200.803 potenciales beneficiarios, y se agregan 79.851 roles de bodegas y estacionamientos asociados. Para acceder hay que estar al día en los pagos, por lo que Tesorería ofrece un convenio especial que habilita el beneficio una vez pagada la primera cuota. Quienes postulen antes del 31 de diciembre quedarán exentos desde el 1 de enero de 2027; los trámites posteriores regirán desde 2028.</p><h2 id="7-licencias-medicas-y-salud-mental-que-se-puede-hacer-durante-el-reposo"><strong>7.  Licencias médicas y salud mental: ¿Qué se puede hacer durante el reposo?</strong></h2><p>La Suseso ratificó que los trabajadores con licencia por patologías de salud mental pueden realizar actividades recreativas y trasladarse dentro del país, incluso fuera de la ciudad fijada para el reposo, pues ello puede favorecer su recuperación. El dictamen, del 18 de noviembre, respondió a un hospital que instruía un procedimiento disciplinario contra una funcionaria, y sigue criterios de 1998 y 2005 precisados en septiembre de 2025. Los viajes al extranjero, en cambio, sí constituyen incumplimiento, salvo que sean necesarios para un procedimiento médico vinculado a la patología. El organismo aclaró que no calificó el caso particular, cuya eventual responsabilidad debe resolver el propio hospital, y que las entidades competentes mantienen sus facultades de fiscalización.</p><h1 id="internacional"><strong>INTERNACIONAL</strong></h1><h2 id="1-india-firma-historico-acuerdo-con-la-ue-y-corona-su-ascenso-como-nuevo-polo-comercial-mundial"><strong>1.  India firma histórico acuerdo con la UE y corona su ascenso como nuevo polo comercial mundial</strong></h2><p>India y la Unión Europea suscriben en Bruselas un tratado de libre comercio entre economías que representan cerca de 25% del PIB mundial e intercambian unos US$ 210.000 millones al año. El pacto rebajaría o eliminaría aranceles para 96,6% del valor de las exportaciones europeas, con un ahorro anual cercano a US$ 4.700 millones, y reduciría los gravámenes a los autos desde hasta 110% a 10%, dentro de una cuota de 250 mil unidades. En la misma semana, Nueva Delhi cerró sustancialmente un acuerdo preliminar con EEUU, que contempla la intención de comprar US$ 500.000 millones en cinco años, y concluyó negociaciones con Canadá. El giro aperturista, reforzado por la incertidumbre arancelaria, alcanza también a Chile, con el que India manifestó su intención de concluir un acuerdo antes de fin de año, además de Perú y Mercosur.</p><h2 id="2-trump-y-xi-se-abren-a-cooperar-en-chips-pero-no-confirman-la-extension-de-la-tregua-comercial"><strong>2.  Trump y Xi se abren a cooperar en chips, pero no confirman la extensión de la tregua comercial</strong></h2><p>Tras reunirse en Miami al cierre del G20, China aseguró que Donald Trump está dispuesto a venderle más semiconductores y que ambos países colaborarán en la materia, aunque la Casa Blanca aún no entrega su versión. El anuncio contrasta con los esfuerzos del Congreso estadounidense por endurecer las restricciones y con la suspensión, informada por Reuters, de los envíos de cuatro modelos de chips de inteligencia artificial de Nvidia al mercado chino. No hubo confirmación de una prórroga de la tregua arancelaria, que expira el 10 de enero, pese a que Trump y su representante comercial habían expresado confianza en lograrla. Tampoco se informaron avances sobre seguridad de la inteligencia artificial, mientras que, según Beijing, Washington mantiene sin cambios su política hacia Taiwán.</p><h2 id="3-jensen-huang-admite-haber-tenido-relaciones-sexuales-con-mas-mujeres-extranjeras-segun-el-nyt"><strong>3.  Jensen Huang admite haber tenido relaciones sexuales con más mujeres extranjeras, según el NYT</strong></h2><p>El CEO de Nvidia habría reconocido ante el Comité de Inteligencia de la Cámara de Representantes más relaciones extramaritales con ciudadanas extranjeras que las admitidas antes, según fuentes anónimas citadas por The New York Times; la empresa sostiene que sus declaraciones al Congreso no se contradicen. El caso se vincula con las pesquisas sobre Megaspeed, cuya exejecutiva Alice Huang mantuvo una relación con él y es investigada por la posible entrega de información a China. Nueva York indaga qué sabían el directorio y los ejecutivos, y California, si hubo ventas ilegales de chips avanzados y engaño a inversionistas. La acción acumula una caída de 50% desde su máximo de octubre, con una pérdida que llegó a rondar US$ 2,9 billones en valor de mercado, y la compañía promete un director de cumplimiento y mayores controles.</p><h2 id="4-el-vestido-de-la-venganza-de-diana-adquirido-por-el-museo-de-la-moda-de-jorge-yarur-pone-el-broche-de-oro-a-un-ano-record-para-las-subastas-de-lujo"><strong>4.  El "vestido de la venganza" de Diana adquirido por el Museo de la Moda de Jorge Yarur pone el broche de oro a un año récord para las subastas de lujo</strong></h2><p>El Museo de la Moda de Jorge Yarur adquirió el célebre vestido negro de la princesa Diana, vendido en US$ 7,2 millones a comienzos de diciembre. La operación corona un año histórico para las subastas de lujo, que suman US$ 2.130 millones en lo que va de 2026, 16% más que en 2025. La cifra récord abarca ropa, accesorios, joyas, vinos y licores.</p><h2 id="5-astrazeneca-se-une-al-boom-de-medicamentos-contra-la-obesidad-y-anuncia-compra-de-rhythm-por-us-11200-millones"><strong>5.  AstraZeneca se une al boom de medicamentos contra la obesidad y anuncia compra de Rhythm por US$ 11.200 millones</strong></h2><p>AstraZeneca acordó adquirir la biotecnológica estadounidense Rhythm Pharmaceuticals por hasta US$ 11.200 millones, con un pago inicial de US$ 10.100 millones y otros US$ 1.100 millones sujetos a hitos regulatorios. Rhythm tiene un solo fármaco en venta, Imcivree, contra una forma rara de obesidad, que facturó US$ 92,1 millones en el tercer trimestre y cuyo peak de ingresos William Blair estima en US$ 4.300 millones. La operación refuerza el negocio de enfermedades raras, que aportó 16% de los ingresos del grupo el año pasado, ante el vencimiento de patentes oncológicas en la próxima década. Se financiará con deuda, se cerraría en el primer semestre de 2027 y contribuiría a las ganancias ajustadas por acción desde 2030, en un mercado de la obesidad liderado por Eli Lilly y Novo Nordisk.</p><h1 id="innovacion"><strong>INNOVACIÓN</strong></h1><h2 id="1-startup-campus-vivo-pilotea-en-providencia-solucion-de-riego-automatizado-con-energia-solar"><strong>1.  Startup Campus Vivo pilotea en Providencia solución de riego automatizado con energía solar</strong></h2><p>Campus Vivo, spinoff de la Universidad de Santiago, prueba desde fines de noviembre en la plaza El Bosque un sistema de riego a distancia que funciona con paneles solares, baterías y sensores IoT, sin conexión a la red eléctrica. La solución apunta a un problema de costos: solo 31 de las 214 áreas verdes de Providencia pueden gestionarse en forma remota, y cada empalme eléctrico vale $ 4 millones, gasto que la tecnología reduciría hasta 70%. Un gemelo digital cruza las necesidades de la vegetación con datos meteorológicos para definir cuándo y cuánto regar. El piloto dura tres meses, requiere $ 5 millones y sus resultados, comparados con los de una plaza similar, determinarán si se extiende a otros puntos de la comuna.</p><h2 id="2-nueva-country-manager-de-zapping-esta-cambiando-la-forma-de-consumir-entretenimiento"><strong>2.  Nueva country manager de Zapping: “Está cambiando la forma de consumir entretenimiento”</strong></h2><p>Martina Jaramillo plantea que el consumo de televisión vive una transformación y que Zapping puede liderarla con la TV en vivo como eje, sumando funciones que enriquezcan la experiencia. La meta es duplicar el negocio en Chile en 2027, con una plataforma renovada, un programa de referidos, más alianzas y mayor inversión en publicidad digital. El modelo seguirá centrado en suscriptores recurrentes, por lo que el pago por evento no será una línea de negocio, y la empresa tampoco prevé disputar derechos del fútbol en el corto plazo ni insistir en grandes producciones propias. La ejecutiva identifica como competidores a DirecTV, VTR y los demás cableoperadores, y cree que el descontento con ellos abre espacio, ya que el precio pierde peso cuando el usuario percibe valor.</p><h1 id="opinion"><strong>OPINIÓN</strong></h1><h2 id="1-ife-la-tentacion-de-repetir-errores"><strong>1.  IFE: la tentación de repetir errores</strong></h2><p>El editorial reconoce la gravedad de un desempleo de 10% en agosto-octubre, pero advierte que la urgencia no justifica que el Congreso impulse gasto público pasando por sobre la iniciativa exclusiva del Presidente. La crítica apunta a dos indicaciones aprobadas en la Cámara que crean ingresos de emergencia para cesantes: tres aportes de medio ingreso mínimo y otro beneficio desde $ 200 mil mensuales por hasta seis meses. Como antecedente recuerda que los retiros previsionales y las transferencias de la pandemia movilizaron recursos equivalentes a 30% del PIB y contribuyeron a una inflación que llegó a 14,1% en agosto de 2022. Aunque los montos actuales son muy inferiores, considera riesgoso repetir esa práctica con presiones inflacionarias y estrechez fiscal, y propone dinamizar el empleo y evaluar si la protección a los cesantes es suficiente.</p><h2 id="2-la-paradoja-del-cable-humboldt"><strong>2.  La paradoja del cable Humboldt</strong></h2><p>Luciano Ahumada, de la UDP, advierte que el cable Humboldt, uno de los escasos proyectos tecnológicos de gran escala que ha sobrevivido a distintos gobiernos, podría atrasarse por una autorización administrativa pendiente. Sin restar importancia a la regulación ni a la seguridad nacional, sostiene que la oportunidad con que actúa el Estado también refleja la calidad de sus instituciones. La demora tiene costos reales en una industria con pocas embarcaciones especializadas e inversiones programadas con años de antelación. A su juicio, la aspiración de Chile de ser un polo de conectividad digital en el Pacífico exige una gestión pública acorde a los tiempos del sector.</p><h2 id="3-la-exencion-de-iva-no-resuelve-quienes-pueden-invertir-en-vivienda"><strong>3.  La exención de IVA no resuelve quiénes pueden invertir en vivienda</strong></h2><p>La columna sostiene que eximir de IVA a las viviendas nuevas por un año es un nuevo subsidio a la demanda que terminará elevando los precios y alejando aún más la posibilidad de ser propietario. Aunque considera que ese impuesto nunca debió aplicarse a la vivienda, critica que un beneficio transitorio favorezca a quienes ya cuentan con el pie y deje fuera a quienes todavía ahorran. También alerta que acostumbra al mercado a esperar el próximo incentivo, con compras apuradas antes del plazo y una pausa posterior. Como alternativa propone reglas estables y medidas por el lado de la oferta, con permisos más simples, procesos más rápidos y mejores condiciones para construir.</p>
+</div>
+<footer>
+  Análisis generado por Claude Cowork · Fuente: <a href="https://www.df.cl">df.cl</a>
+</footer>
+</div>
+
+<script>
+(function(){
+  var slugs = ['mercados','empresas','economia','internacional','innovacion','opinion'];
+  var enlaces = document.querySelectorAll('.sidebar a');
+  if(!enlaces.length) return;
+  var secciones = [];
+  slugs.forEach(function(s){
+    var el = document.getElementById(s);
+    if(el) secciones.push(el);
+  });
+  if(!secciones.length) return;
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var id = e.target.id;
+        enlaces.forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href').endsWith('#'+id));
+        });
+      }
+    });
+  }, {rootMargin:'-25% 0px -60% 0px'});
+  secciones.forEach(function(s){ obs.observe(s); });
+})();
+</script>
+
+</body>
+</html>

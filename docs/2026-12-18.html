@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>18 de diciembre de 2026 · Resumen DF</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --naranja:#E65000;--naranja-h:#ff6a1a;--naranja-soft:#fde6d6;
+  --crema:#fff8f3;
+  --bg:#fff;--card:#fff;--borde:#e5e7eb;
+  --texto:#1f2937;--texto-fuerte:#111827;--muted:#6b7280;--link:#0056b3;
+}
+body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+     background:var(--bg);color:var(--texto);line-height:1.7;margin:0;
+     -webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;background:rgba(255,255,255,.92);
+        backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+        border-bottom:1px solid var(--borde);padding:.75rem 1rem;z-index:10}
+.topbar-inner{max-width:720px;margin:0 auto;display:flex;
+              justify-content:space-between;align-items:center;gap:1rem}
+.topbar a{text-decoration:none;font-weight:600;font-size:.9rem}
+.topbar .volver{color:var(--naranja)}
+.topbar .volver:hover{color:var(--naranja-h)}
+.topbar .descargar{background:var(--naranja);color:#fff;padding:.45rem 1rem;
+                   border-radius:8px;font-size:.85rem;transition:background .15s}
+.topbar .descargar:hover{background:var(--naranja-h)}
+.container{max-width:720px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+header{margin-bottom:2.5rem}
+header .etiqueta{display:inline-block;color:var(--naranja);font-size:.78rem;
+                font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+                margin-bottom:.6rem}
+header h1{font-size:1.7rem;color:var(--texto-fuerte);margin-bottom:.4rem;
+          font-weight:800;letter-spacing:-.01em;line-height:1.25}
+header .fecha{color:var(--muted);font-size:1rem}
+.toc{background:var(--crema);border:1px solid var(--naranja-soft);
+     border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:2.5rem}
+.toc-titulo{font-size:.78rem;font-weight:700;color:var(--naranja);
+           text-transform:uppercase;letter-spacing:.1em;margin-bottom:.7rem}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin:.05rem 0;font-size:.93rem;line-height:1.45}
+.toc-l1>a{font-weight:600}
+.toc-l2{padding-left:.9rem}
+.toc-l3{padding-left:1.8rem;font-size:.86rem}
+.toc-l3>a{color:var(--muted)}
+.toc a{color:var(--texto);text-decoration:none;display:inline-block;
+      padding:.18rem 0;transition:color .12s,transform .12s}
+.toc a:hover{color:var(--naranja);transform:translateX(2px)}
+.contenido{font-size:1.02rem}
+.contenido h1,.contenido h2,.contenido h3{color:var(--naranja);
+                                          margin:2rem 0 .8rem;font-weight:700;
+                                          letter-spacing:-.005em;
+                                          scroll-margin-top:80px}
+.contenido h1{font-size:1.4rem}
+.contenido h2{font-size:1.2rem;border-bottom:2px solid var(--naranja-soft);
+              padding-bottom:.35rem}
+.contenido h3{font-size:1.05rem}
+.contenido p{margin-bottom:1rem}
+.contenido ul,.contenido ol{margin:.5rem 0 1.2rem 1.5rem}
+.contenido li{margin-bottom:.5rem}
+.contenido li::marker{color:var(--naranja)}
+.contenido strong{color:var(--texto-fuerte);font-weight:600}
+.contenido a{color:var(--link)}
+.contenido table{border-collapse:collapse;margin:1.2rem 0;width:100%;
+                font-size:.95rem}
+.contenido th,.contenido td{border:1px solid var(--borde);padding:.6rem .9rem;
+                            text-align:left}
+.contenido th{background:#fef3eb;color:var(--naranja);font-weight:600}
+.contenido blockquote{border-left:3px solid var(--naranja);padding-left:1rem;
+                     color:var(--muted);margin:1rem 0;font-style:italic}
+footer{text-align:center;color:#9ca3af;font-size:.85rem;
+       margin-top:4rem;padding-top:2rem;border-top:1px solid var(--borde)}
+footer a{color:var(--naranja);text-decoration:none}
+@media(max-width:640px){
+  .container{padding:2rem 1rem 3rem}
+  header h1{font-size:1.4rem}
+  .topbar .descargar{padding:.4rem .8rem;font-size:.8rem}
+}
+
+.sidebar{position:fixed;left:1.5rem;top:1.5rem;width:185px;
+        background:var(--card);border:1px solid var(--borde);
+        border-radius:12px;padding:1rem 1.1rem;z-index:5;
+        box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.sidebar-titulo{font-size:.72rem;font-weight:700;color:var(--naranja);
+                text-transform:uppercase;letter-spacing:.1em;
+                margin-bottom:.6rem;padding:0 .3rem}
+.sidebar ul{list-style:none;padding:0;margin:0}
+.sidebar li{margin:0}
+.sidebar a{color:var(--texto);text-decoration:none;display:block;
+          padding:.45rem .7rem;border-radius:7px;transition:all .15s;
+          font-size:.92rem}
+.sidebar a:hover{background:var(--naranja-soft);color:var(--naranja)}
+.sidebar a.active{background:var(--naranja);color:#fff;font-weight:600}
+@media(max-width:1140px){.sidebar{display:none}}
+
+.theme-toggle{position:fixed;top:1rem;right:1rem;z-index:100;
+              width:44px;height:44px;border-radius:50%;cursor:pointer;
+              background:rgba(255,255,255,.88);
+              backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+              border:1px solid rgba(0,0,0,.08);
+              box-shadow:0 2px 10px rgba(0,0,0,.12);
+              display:flex;align-items:center;justify-content:center;
+              transition:all .2s ease;padding:0;color:#1f2937}
+.theme-toggle svg{width:22px;height:22px;display:block}
+.theme-toggle:hover{transform:scale(1.1);
+                    box-shadow:0 4px 18px rgba(230,80,0,.3);
+                    color:var(--naranja)}
+.theme-toggle:active{transform:scale(.95)}
+[data-theme="dark"] .theme-toggle{background:rgba(26,29,39,.85);
+                                  border-color:rgba(255,255,255,.12);
+                                  box-shadow:0 2px 10px rgba(0,0,0,.5);
+                                  color:#ffd97a}
+[data-theme="dark"] .theme-toggle:hover{box-shadow:0 4px 18px rgba(255,217,122,.35);
+                                        color:#ffe69c}
+@media(max-width:840px){
+  .topbar-inner .descargar{margin-right:3.5rem}
+}
+
+[data-theme="dark"]{
+  --bg:#0f1117;
+  --card:#1a1d27;
+  --borde:#2e3248;
+  --texto:#e2e6f0;
+  --texto-fuerte:#f5f7fa;
+  --muted:#7a82a0;
+  --naranja-soft:#3a2010;
+  --crema:#1a1410;
+}
+[data-theme="dark"] body{background:var(--bg);color:var(--texto)}
+[data-theme="dark"] .topbar{background:rgba(15,17,23,.92);
+                            border-bottom-color:var(--borde)}
+[data-theme="dark"] header h1{color:var(--texto-fuerte)}
+[data-theme="dark"] .featured h2{color:var(--texto-fuerte)}
+[data-theme="dark"] .featured .snippet,
+[data-theme="dark"] .card .snippet{color:#a8b0c0}
+[data-theme="dark"] .featured{box-shadow:0 8px 30px rgba(0,0,0,.4)}
+[data-theme="dark"] .featured:hover{box-shadow:0 12px 40px rgba(255,122,42,.18)}
+[data-theme="dark"] .card:hover{box-shadow:0 6px 20px rgba(255,122,42,.15)}
+[data-theme="dark"] .toc{background:#22263a;border-color:var(--borde)}
+[data-theme="dark"] .toc a{color:var(--texto)}
+[data-theme="dark"] .sidebar{background:var(--card);border-color:var(--borde);
+                             box-shadow:0 4px 12px rgba(0,0,0,.4)}
+[data-theme="dark"] .contenido strong{color:var(--texto-fuerte)}
+[data-theme="dark"] .contenido h2{border-bottom-color:#3a2818}
+[data-theme="dark"] .contenido th{background:#2a1810;color:#ff9555}
+[data-theme="dark"] .contenido a{color:#79b8ff}
+[data-theme="dark"] footer{border-top-color:var(--borde);color:#6b7280}
+[data-theme="dark"] .historico-titulo{color:#9ca3af}
+[data-theme="dark"] .empty{background:var(--card);border-color:var(--borde)}
+[data-theme="dark"] .card .meta,
+[data-theme="dark"] .card{border-top-color:#2a2e44}
+</style>
+
+<script>
+(function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+function toggleTheme(){var h=document.documentElement;var n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}}
+</script>
+
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar modo" title="Cambiar a modo noche / día">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9 18h6"/>
+    <path d="M10 22h4"/>
+    <path d="M12 2a7 7 0 0 0-4 12.7c1 .8 1.5 1.7 1.5 2.7v.6h5v-.6c0-1 .5-1.9 1.5-2.7A7 7 0 0 0 12 2z"/>
+  </svg>
+</button>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="volver">← Todas las ediciones</a>
+    <a href="2026-12-18.docx" download class="descargar">⬇ Word</a>
+  </div>
+</nav>
+
+<aside class="sidebar">
+  <div class="sidebar-titulo">📚 Por sección</div>
+  <ul><li><a href="#mercados">Mercados</a></li><li><a href="#empresas">Empresas</a></li><li><a href="#economia">Economía</a></li><li><a href="#internacional">Internacional</a></li><li><a href="#innovacion">Innovación</a></li><li><a href="#opinion">Opinión</a></li></ul>
+</aside>
+<div class="container">
+<header>
+  <span class="etiqueta">Edición Viernes</span>
+  <h1>Resumen Diario Financiero</h1>
+  <div class="fecha">18 de diciembre de 2026</div>
+</header>
+<nav class="toc"><div class="toc-titulo">📍 En esta edición</div><ul><li class="toc-l1"><a href="#mercados">MERCADOS</a></li><li class="toc-l2"><a href="#1-futuros-del-nasdaq-bajan-mientras-se-calma-el-entusiasmo-por-las-acciones-de-ia-tras-los-resultados-de-micron">1.  Futuros del Nasdaq bajan mientras se calma el entusiasmo por las acciones de IA tras los resultados de Micron</a></li><li class="toc-l2"><a href="#2-dolar-abre-con-leve-alza-mientras-se-calma-el-entusiasmo-por-acciones-tecnologicas-y-su-efecto-en-el-precio-del-cobre">2.  Dólar abre con leve alza mientras se calma el entusiasmo por acciones tecnológicas y su efecto en el precio del cobre</a></li><li class="toc-l2"><a href="#3-cerca-de-us-11-mil-millones-y-referente-de-mk4-el-negocio-de-las-agf-chilenas-en-luxemburgo">3.  Cerca de US$ 11 mil millones y referente de MK4: el negocio de las AGF chilenas en Luxemburgo</a></li><li class="toc-l2"><a href="#4-kast-recibe-en-la-moneda-a-la-ceo-de-citigroup-jane-fraser-tras-visitas-de-botin-de-santander-y-dimon-de-jpmorgan">4.  Kast recibe en La Moneda a la CEO de Citigroup, Jane Fraser, tras visitas de Botin de Santander y Dimon de JPMorgan</a></li><li class="toc-l2"><a href="#5-aseguradora-avla-concreta-aumento-de-capital-por-us-47-millones">5.  Aseguradora Avla concreta aumento de capital por US$ 47 millones</a></li><li class="toc-l2"><a href="#6-cotizaciones-cubrieron-solo-el-55-de-los-beneficios-del-seguro-social-en-el-tercer-trimestre">6.  Cotizaciones cubrieron solo el 55% de los beneficios del seguro social en el tercer trimestre</a></li><li class="toc-l1"><a href="#empresas">EMPRESAS</a></li><li class="toc-l2"><a href="#1-guillermo-ramirez-tras-asumir-como-ministro-de-energia-el-pais-atraviesa-un-momento-dificil-no-vale-la-pena-ocultarlo-y-por-lo-tanto-este-es-un-desafio-enorme">1.  Guillermo Ramírez tras asumir como ministro de Energía: &quot;El país atraviesa un momento difícil, no vale la pena ocultarlo y, por lo tanto, este es un desafío enorme&quot;</a></li><li class="toc-l2"><a href="#2-kast-ratifica-ajustes-en-energia-y-mineria-y-asegura-el-mundo-minero-necesita-hoy-un-ministro-con-dedicacion-exclusiva">2.  Kast ratifica ajustes en Energía y Minería y asegura: &quot;El mundo minero necesita hoy un ministro con dedicación exclusiva&quot;</a></li><li class="toc-l2"><a href="#3-supermercados-de-descuento-duplicaran-su-peso-en-chile-a-2031-e-industria-anticipa-boom-de-aperturas-el-ano-proximo">3.  Supermercados de descuento duplicarán su peso en Chile a 2031 e industria anticipa boom de aperturas el año próximo</a></li><li class="toc-l2"><a href="#4-de-la-reflexion-filosofica-a-la-innovacion-legal-la-nueva-apuesta-de-aste-y-jaramillo">4.  De la reflexión filosófica a la innovación legal: la nueva apuesta de Aste y Jaramillo</a></li><li class="toc-l2"><a href="#5-fischer-y-cia-estrena-evaluador-de-donaciones-con-ia-y-anticipa-nuevos-proyectos-tecnologicos">5.  Fischer y Cía. estrena evaluador de donaciones con IA y anticipa nuevos proyectos tecnológicos</a></li><li class="toc-l1"><a href="#economia">ECONOMÍA</a></li><li class="toc-l2"><a href="#1-kast-reordena-equipo-economico-y-suma-a-schalper-y-ramirez-en-cuarto-ajuste-de-gabinete-no-hacemos-cambios-para-cambiar-el-rumbo-es-para-ir-mas-rapido">1.  Kast reordena equipo económico y suma a Schalper y Ramírez en cuarto ajuste de gabinete: &quot;No hacemos cambios para cambiar el rumbo, es para ir más rápido&quot;</a></li><li class="toc-l2"><a href="#2-mas-subsidios-inversion-publica-y-adaptabilidad-las-prioridades-que-esperan-a-schalper-en-trabajo">2.  Más subsidios, inversión pública y adaptabilidad: las prioridades que esperan a Schalper en Trabajo</a></li><li class="toc-l2"><a href="#3-impuesto-a-los-vapeadores-seria-parte-de-formula-del-gobierno-para-financiar-reforma-tributaria-pyme">3.  Impuesto a los vapeadores sería parte de fórmula del gobierno para financiar reforma tributaria PYME</a></li><li class="toc-l2"><a href="#4-kast-opta-por-politicos-para-el-gabinete-tras-jornada-marcada-por-el-polemico-adios-de-rau">4.  Kast opta por políticos para el gabinete tras jornada marcada por el polémico adiós de Rau</a></li><li class="toc-l1"><a href="#internacional">INTERNACIONAL</a></li><li class="toc-l2"><a href="#1-el-mundo-fragmentado-del-g2-de-china-y-estados-unidos">1.  El mundo fragmentado del G2 de China y Estados Unidos</a></li><li class="toc-l1"><a href="#innovacion">INNOVACIÓN</a></li><li class="toc-l2"><a href="#1-expertos-bajan-el-perfil-al-impacto-de-la-ia-en-la-crisis-laboral-pero-advierten-que-ya-afecta-al-primer-empleo">1.  Expertos bajan el perfil al impacto de la IA en la crisis laboral, pero advierten que ya afecta al primer empleo</a></li><li class="toc-l1"><a href="#opinion">OPINIÓN</a></li><li class="toc-l2"><a href="#1-persistencia-del-shock-inflacionario">1.  Persistencia del shock inflacionario</a></li><li class="toc-l2"><a href="#2-embargar-primero-juzgar-despues">2.  Embargar primero, juzgar después</a></li><li class="toc-l2"><a href="#3-el-dividendo-pendiente-de-la-ia-en-chile">3.  El dividendo pendiente de la IA en Chile</a></li><li class="toc-l2"><a href="#4-un-ife-para-cesantes-y-las-pyme">4.  Un IFE para cesantes ¿Y las PYME?</a></li></ul></nav>
+<div class="contenido">
+<p><strong>DIARIO FINANCIERO</strong></p><p>Resumen Ejecutivo del Día</p><p>18 De Diciembre De 2026</p><p>6 secciones  ·  21 artículos</p><p><strong>ÍNDICE</strong></p><h1 id="mercados"><strong>MERCADOS</strong></h1><h2 id="1-futuros-del-nasdaq-bajan-mientras-se-calma-el-entusiasmo-por-las-acciones-de-ia-tras-los-resultados-de-micron"><strong>1.  Futuros del Nasdaq bajan mientras se calma el entusiasmo por las acciones de IA tras los resultados de Micron</strong></h2><p>El optimismo en torno a la inteligencia artificial se moderaba el viernes, con los futuros del Nasdaq 100 cediendo 0,4% y los del S&amp;P 500 un 0,1%, mientras los del Dow Jones avanzaban 0,1%, tras una sesión previa en que el Nasdaq Composite ganó más de 4%. Micron caía 5,5% en la preapertura pese a haber subido 7,2% el jueves, ya que su trimestre récord evidenció, según Saxo Bank, que es cada vez más difícil superar las altas expectativas de los inversionistas en IA. El estratega Ruben Dalfovo advirtió además que la escasez de memoria redistribuye utilidades en la industria tecnológica, favoreciendo a los fabricantes de chips y encareciendo los costos de sus clientes. En Chile, el MSCI IPSA operaba plano en 10.640,81 puntos y se encaminaba a una semana levemente negativa, marcada por el alza de tasas del Banco Central y un IPoM poco alentador.</p><h2 id="2-dolar-abre-con-leve-alza-mientras-se-calma-el-entusiasmo-por-acciones-tecnologicas-y-su-efecto-en-el-precio-del-cobre"><strong>2.  Dólar abre con leve alza mientras se calma el entusiasmo por acciones tecnológicas y su efecto en el precio del cobre</strong></h2><p>El tipo de cambio en Chile subió $ 2,3 en la apertura hasta $ 1.015,9, interrumpiendo tres sesiones consecutivas de bajas, en paralelo a una caída de 0,5% del cobre en Londres hasta US$ 5,41 por libra. El retroceso del metal acompañó el descenso de los futuros del Nasdaq 100, luego de que los resultados de Micron no alcanzaran las estimaciones más exigentes del mercado y frenaran el rally tecnológico. A nivel global, el dólar se estabilizaba junto con los rendimientos del Tesoro estadounidense. Chris Turner, de ING, planteó que la divisa estadounidense se toma un respiro porque la zona euro y Japón igualaron el alza de tasas de la Fed, aunque no ve un cambio de tendencia mientras no ceda la inflación o la Reserva Federal descarte otra subida en su reunión del 27 de enero.</p><h2 id="3-cerca-de-us-11-mil-millones-y-referente-de-mk4-el-negocio-de-las-agf-chilenas-en-luxemburgo"><strong>3.  Cerca de US$ 11 mil millones y referente de MK4: el negocio de las AGF chilenas en Luxemburgo</strong></h2><p>Diversas administradoras de fondos con operaciones en Chile acumulan cerca de US$ 11 mil millones en vehículos domiciliados en Luxemburgo, plaza financiera que gestiona US$ 9,91 billones y que es modelo de la reforma de mercado de capitales MK4. Según Morningstar, LarrainVial lidera con unos US$ 3.500 millones, seguida por Credicorp Capital (US$ 1.200 millones), BICE Inversiones (US$ 950 millones), Bci AM (US$ 900 millones), Sura (US$ 670 millones), Moneda Patria (US$ 605 millones) y Zurich (US$ 120 millones), a lo que se suman BTG Pactual y Aviron Investment. El negocio central consiste en distribuir fondos de acciones y bonos latinoamericanos a inversionistas institucionales y patrimonios europeos y asiáticos, atraídos por valorizaciones bursátiles atractivas y altas tasas reales en la región. LarrainVial, pionera desde 2011, planea ampliar su base de clientes en Europa y Medio Oriente, mientras Bci AM avanza en una nueva etapa de internacionalización con mayor capacidad de distribución en Europa.</p><h2 id="4-kast-recibe-en-la-moneda-a-la-ceo-de-citigroup-jane-fraser-tras-visitas-de-botin-de-santander-y-dimon-de-jpmorgan"><strong>4.  Kast recibe en La Moneda a la CEO de Citigroup, Jane Fraser, tras visitas de Botin de Santander y Dimon de JPMorgan</strong></h2><p>El Presidente José Antonio Kast se reunió durante una hora en La Moneda con Jane Fraser, presidenta y CEO de Citigroup, quien llegó acompañada de dos ejecutivos del banco. El encuentro se suma a las visitas recientes de otros líderes de la banca global, como Ana Botín de Santander y Jamie Dimon de JPMorgan, lo que refleja el interés de grandes instituciones financieras en el país. Fraser, primera mujer en dirigir uno de los grandes bancos de Wall Street, conoce el mercado local porque Citibank comparte con Quiñenco, del grupo Luksic, el control de Banco de Chile desde hace más de 19 años.</p><h2 id="5-aseguradora-avla-concreta-aumento-de-capital-por-us-47-millones"><strong>5.  Aseguradora Avla concreta aumento de capital por US$ 47 millones</strong></h2><p>La compañía chilena de seguros y garantías Avla cerró un aumento de capital de US$ 47 millones destinado a financiar su expansión internacional. Los fondos apuntarán a crecer en seguros generales (property &amp; casualty) en México, Brasil, Perú y Chile, y a ampliar su operación en Estados Unidos desde Texas hacia 18 estados, con nuevos productos para emprendedores y pymes. Un tercer foco será la inversión tecnológica para agilizar la suscripción, emisión y gestión de pólizas para clientes y corredores.</p><h2 id="6-cotizaciones-cubrieron-solo-el-55-de-los-beneficios-del-seguro-social-en-el-tercer-trimestre"><strong>6.  Cotizaciones cubrieron solo el 55% de los beneficios del seguro social en el tercer trimestre</strong></h2><p>El nuevo Observatorio Previsional de la Universidad Santo Tomás, dirigido por Fernando Mejido, estimó que entre julio y septiembre el Fondo Autónomo de Protección Previsional (FAPP) recaudó $ 206.602 millones en cotizaciones y pagó $ 376.937 millones en beneficios, cubriendo solo 55% de los desembolsos frente a 60% acumulado en el año. El desfase se explica porque los beneficios se pagan íntegros desde enero mientras la cotización del empleador sube gradualmente, lo que ha obligado a usar US$ 200 millones de un préstamo autorizado de hasta US$ 900 millones del Fondo de Reserva de Pensiones, y llevó el patrimonio contable del fondo de unos $ 283 mil millones a un saldo negativo de $ 141.499 millones. Aunque el balance oficial proyecta que a 75 años los recursos superarían las obligaciones en 3,5%, Mejido considera ese margen frágil ante pequeños errores en supuestos de longevidad, empleo formal y tasa de descuento, por lo que propone adelantar el estudio actuarial previsto para 2028. El informe también advierte que solo algunos beneficios cuentan con garantía estatal y que la brecha de pensiones entre hombres y mujeres apenas baja de 41% a 40%.</p><h1 id="empresas"><strong>EMPRESAS</strong></h1><h2 id="1-guillermo-ramirez-tras-asumir-como-ministro-de-energia-el-pais-atraviesa-un-momento-dificil-no-vale-la-pena-ocultarlo-y-por-lo-tanto-este-es-un-desafio-enorme"><strong>1.  Guillermo Ramírez tras asumir como ministro de Energía: "El país atraviesa un momento difícil, no vale la pena ocultarlo y, por lo tanto, este es un desafío enorme"</strong></h2><p>El presidente de la UDI y diputado Guillermo Ramírez asumió como ministro de Energía en el cuarto ajuste de gabinete del Presidente Kast, en reemplazo de Ximena Rincón, quien pasó a Economía. Recién juramentado, reconoció que el país vive un momento complejo y que su nueva tarea representa un desafío mayor, aunque valoró que recibe una cartera ordenada y con proyectos relevantes en curso. Su llegada forma parte de una reorganización del equipo económico orientada a enfrentar la crisis del empleo y la desaceleración de la actividad.</p><h2 id="2-kast-ratifica-ajustes-en-energia-y-mineria-y-asegura-el-mundo-minero-necesita-hoy-un-ministro-con-dedicacion-exclusiva"><strong>2.  Kast ratifica ajustes en Energía y Minería y asegura: "El mundo minero necesita hoy un ministro con dedicación exclusiva"</strong></h2><p>El Presidente Kast confirmó que Daniel Mas dejará el biministerio de Economía y Minería para concentrarse solo en esta última cartera, mientras Ximena Rincón se traslada desde Energía a Economía y Guillermo Ramírez asume en Energía. El mandatario justificó el cambio en la necesidad de un ministro minero dedicado por completo al sector, en un contexto en que Chile podría registrar su menor producción de cobre en dos décadas, con efectos directos sobre el empleo y la inversión. El reordenamiento busca dar mayor foco a cada cartera productiva en medio de la debilidad económica.</p><h2 id="3-supermercados-de-descuento-duplicaran-su-peso-en-chile-a-2031-e-industria-anticipa-boom-de-aperturas-el-ano-proximo"><strong>3.  Supermercados de descuento duplicarán su peso en Chile a 2031 e industria anticipa boom de aperturas el año próximo</strong></h2><p>Boston Consulting Group proyecta que los supermercados de descuento pasarán de 4% a 8% del mercado chileno de retail alimentario, valorado en unos US$ 26 mil millones, entre 2025 y 2031, lo que implica un crecimiento anual cercano a 11% frente al 0%-1% de la industria total. Tras la llegada en 2026 de cadenas como Mass, Don Salva y Ahorra Food Depot, los supermercados tradicionales ya bajaron su participación de 53,6% a 52,5%, y se espera que el soft discount capture más volumen en el corto plazo mientras el hard discount crezca más rápido en términos porcentuales, aunque limitado por la necesidad de construir redes de marcas propias. La expansión implicará más una redistribución del gasto de los hogares que un mercado nuevo, y exigirá densidad de locales para lograr economías de escala. En el plano inmobiliario, GPS Inmobiliario anticipa que el grueso de las aperturas ocurrirá en 2027, con demanda por locales de unos 200 m2 y arriendos en torno a UF 0,5 por m2, que suben a 0,65-0,80 UF en Providencia y Las Condes, un factor que condicionará la expansión dados los estrechos márgenes del formato.</p><h2 id="4-de-la-reflexion-filosofica-a-la-innovacion-legal-la-nueva-apuesta-de-aste-y-jaramillo"><strong>4.  De la reflexión filosófica a la innovación legal: la nueva apuesta de Aste y Jaramillo</strong></h2><p>Juan Cristóbal Jaramillo, socio de Aste y Jaramillo Abogados, sostiene que Chile está rezagado en la discusión ética, regulatoria y de responsabilidad que plantea la inteligencia artificial, y advierte que llegar tarde podría tener consecuencias muy costosas para el país. El estudio, fundado este año junto a Christian Aste con 24 profesionales provenientes de VLA y foco tributario, busca crecer mediante alianzas con bancos de inversión y empresas tecnológicas. Como parte de su apuesta, capacitó en IA a todo su personal al considerarla una herramienta que diferencia y a la vez nivela capacidades. Jaramillo plantea que el valor futuro de los abogados estará en las habilidades blandas y en disciplinas como la psicología y la filosofía, que los sistemas computacionales no poseen.</p><h2 id="5-fischer-y-cia-estrena-evaluador-de-donaciones-con-ia-y-anticipa-nuevos-proyectos-tecnologicos"><strong>5.  Fischer y Cía. estrena evaluador de donaciones con IA y anticipa nuevos proyectos tecnológicos</strong></h2><p>El estudio tributario Fischer y Cía. lanzó una plataforma con inteligencia artificial que evalúa si conviene realizar donaciones tras la rebaja del impuesto respectivo incluida en la Ley de Reconstrucción Nacional, considerando variables como régimen matrimonial, descendientes, patrimonio y rentabilidad de inversiones. La herramienta, que ya suma más de 1.000 visitas en dos semanas, acompaña el proceso hasta la redacción de la escritura y permite reducir los honorarios hasta en 70%, de unas UF 500 a UF 150. Su socio Alex Fischer señaló que la monetización no es prioritaria frente al objetivo de posicionar a la firma en innovación legal, y adelantó una nueva herramienta para la declaración de bienes en el extranjero para marzo. Además, la firma está cambiando sus criterios de contratación para privilegiar habilidades tecnológicas y exige a sus socios aprender IA.</p><h1 id="economia"><strong>ECONOMÍA</strong></h1><h2 id="1-kast-reordena-equipo-economico-y-suma-a-schalper-y-ramirez-en-cuarto-ajuste-de-gabinete-no-hacemos-cambios-para-cambiar-el-rumbo-es-para-ir-mas-rapido"><strong>1.  Kast reordena equipo económico y suma a Schalper y Ramírez en cuarto ajuste de gabinete: "No hacemos cambios para cambiar el rumbo, es para ir más rápido"</strong></h2><p>El Presidente Kast realizó su cuarto cambio de gabinete, nombrando al diputado RN Diego Schalper en Trabajo en reemplazo de Tomás Rau, trasladando a Ximena Rincón de Energía a Economía, dejando a Daniel Mas solo en Minería e incorporando al presidente de la UDI, Guillermo Ramírez, en Energía. El ajuste ocurre con un desempleo de 10% y tras diferencias internas en el equipo económico sobre los recursos para enfrentar la crisis laboral, por lo que el mandatario anunció US$ 550 millones adicionales para generación de empleo, enfocados en jóvenes, que se suman a los US$ 1.300 millones del Plan Chile Despega. También comprometió un bono extraordinario de $ 50 mil por niño, que subirá a $ 100 mil si uno de los padres lleva más de seis meses cesante, junto con más inversión en obras públicas y vivienda, aunque sin precisar las fuentes de financiamiento. Kast defendió la llegada de parlamentarios de Chile Vamos por su capacidad de construir acuerdos y advirtió que Chile podría registrar su menor producción de cobre en dos décadas.</p><h2 id="2-mas-subsidios-inversion-publica-y-adaptabilidad-las-prioridades-que-esperan-a-schalper-en-trabajo"><strong>2.  Más subsidios, inversión pública y adaptabilidad: las prioridades que esperan a Schalper en Trabajo</strong></h2><p>Con más de un millón de desempleados, economistas laborales plantean que el nuevo ministro del Trabajo debe acelerar la agenda pro empleo combinando medidas de corto plazo con reformas estructurales. Proponen ampliar y rediseñar el subsidio a la contratación, que hoy tiene 100 mil cupos de los cuales solo se ha entregado cerca de la mitad pese a más de 200 mil postulaciones: triplicar cupos, extender su duración de cuatro a entre seis y 12 meses y premiar solo aumentos netos de dotación, además de crear un contrato de emergencia con cotizaciones subsidiadas mientras el desempleo supere cierto umbral. También piden acelerar la inversión pública priorizando obras menores, de mantención y vivienda que generen empleo rápido. En lo legislativo, recomiendan continuar con la adaptabilidad laboral (jornadas flexibles, polifuncionalidad, contrato por horas y de aprendizaje), avanzar hacia una indemnización a todo evento y modernizar la capacitación frente al cambio tecnológico.</p><h2 id="3-impuesto-a-los-vapeadores-seria-parte-de-formula-del-gobierno-para-financiar-reforma-tributaria-pyme"><strong>3.  Impuesto a los vapeadores sería parte de fórmula del gobierno para financiar reforma tributaria PYME</strong></h2><p>El gobierno afina una reforma tributaria para pymes que mantendría su tasa corporativa en 12,5% en lugar de subir a 23% en 2029, con un costo fiscal estimado entre US$ 650 y US$ 700 millones, y que crearía cinco tramos: micro exento hasta UF 2.400 de ventas, entrada hasta UF 5.000, PYME hasta UF 100.000, convergencia gradual hasta UF 200.000 y régimen general sobre ese monto. Para compensar la menor recaudación, Hacienda y Economía evalúan eliminar la renta presunta, que cuesta US$ 110 millones anuales y abarca a unos 100 mil contribuyentes, y aplicar un impuesto específico a los vapeadores, que hoy solo pagan IVA, con tasas algo menores a las del tabaco y cigarros. Se descartó en cambio extender el IVA a servicios profesionales prestados en sociedad, por la oposición de gremios. El Ejecutivo sostiene que su marco fiscal ya asumía la tasa de 12,5%, y prevé ingresar el proyecto a la Cámara en enero.</p><h2 id="4-kast-opta-por-politicos-para-el-gabinete-tras-jornada-marcada-por-el-polemico-adios-de-rau"><strong>4.  Kast opta por políticos para el gabinete tras jornada marcada por el polémico adiós de Rau</strong></h2><p>Tomás Rau dejó el Ministerio del Trabajo transparentando diferencias de criterio sobre prioridades de política económica y presupuestaria, en alusión implícita al ministro de Hacienda, Jorge Quiroz, con quien chocó en temas como la sala cuna universal, cuyo costo y financiamiento Hacienda cuestionaba, y la ampliación de los subsidios a la contratación de 25 mil a 100 mil cupos, que solo logró con apoyo directo del Presidente. En su salida, Rau reivindicó los estímulos fiscales y las políticas activas de empleo en períodos recesivos, mientras Kast optó por perfiles políticos como Diego Schalper en Trabajo y Guillermo Ramírez en Energía. Economistas como María José Abud advierten que un cambio de ministro no bastará si Hacienda mantiene su enfoque de esperar que el crecimiento resuelva el desempleo, y Juan Bravo plantea que postergar recursos podría dañar incluso las cuentas fiscales. Los expertos coinciden en que Trabajo necesita más peso político y recursos acordes con la crisis, y que el liderazgo presidencial es clave para alinear al equipo económico.</p><h1 id="internacional"><strong>INTERNACIONAL</strong></h1><h2 id="1-el-mundo-fragmentado-del-g2-de-china-y-estados-unidos"><strong>1.  El mundo fragmentado del G2 de China y Estados Unidos</strong></h2><p>El análisis del Financial Times sostiene que las instituciones multilaterales de la posguerra fría se están desmoronando en un mundo dominado por la rivalidad entre Washington y Beijing, como evidenció un G20 dividido sobre Ucrania y la regulación de la IA, una ONU paralizada en la sucesión de Guterres y una COP31 que terminó sin acuerdo sobre combustibles fósiles. La OMC no logró consensos en Yaundé y su Órgano de Apelación no funciona desde 2019, aunque 72% del comercio mundial aún se rige por sus normas; la OMS perdió el aporte estadounidense, recortó un quinto de su personal y hoy depende en gran medida de la Fundación Gates. En IA, el mundo se divide entre la Pax Silica impulsada por EEUU y la organización alternativa promovida por China, con solo Kazajistán en ambas, y el Reino Unido buscará un pacto sobre seguridad de la IA desde la presidencia del G20. Pese a todo, el FMI, el Consejo de Estabilidad Financiera y el Comité de Basilea muestran resiliencia técnica, aunque la disrupción de la IA supera con creces sus mandatos.</p><h1 id="innovacion"><strong>INNOVACIÓN</strong></h1><h2 id="1-expertos-bajan-el-perfil-al-impacto-de-la-ia-en-la-crisis-laboral-pero-advierten-que-ya-afecta-al-primer-empleo"><strong>1.  Expertos bajan el perfil al impacto de la IA en la crisis laboral, pero advierten que ya afecta al primer empleo</strong></h2><p>Con un desempleo de 10% en agosto-octubre, el primero de dos dígitos desde 2021 y más de 1,03 millones de desocupados, y con el Banco Central incluyendo los avances tecnológicos entre sus causas, economistas descartan que la IA sea el factor principal de la crisis laboral, atribuida sobre todo a la caída de la actividad y al desalineamiento entre costos salariales y productividad. Juan Bravo identificó ocho ocupaciones expuestas a la tecnología que perdieron empleo entre 2020 y 2024, como cajeros, vendedores, secretarios y técnicos contables, y advirtió que la IA generativa ya absorbe tareas típicas de recién egresados, afectando más a personas con educación superior. María José Abud observa que la demanda total de vacantes se mantuvo, pero cambió su composición en desmedro de ocupaciones estandarizadas, y propone mayor adaptabilidad laboral y formación en habilidades blandas. Según BCG, los perfiles junior concentran el 61% de los roles más expuestos y en EEUU entre 50% y 55% de los empleos se transformarían en dos a tres años, aunque solo entre 10% y 15% desaparecerían.</p><h1 id="opinion"><strong>OPINIÓN</strong></h1><h2 id="1-persistencia-del-shock-inflacionario"><strong>1.  Persistencia del shock inflacionario</strong></h2><p>La columna analiza el fuerte deterioro de las perspectivas de inflación del IPoM de diciembre, en que el Banco Central elevó su proyección para 2027 de 3,1% a 4,3%, postergó la convergencia a la meta de 3% hasta mediados de 2028 y subió la tasa de política monetaria en 25 puntos base a 4,75%. El autor atribuye el alza de la inflación, desde menos de 3% a 4,8% en noviembre, a tres shocks de oferta (combustibles, clima sobre alimentos y depreciación del peso), y argumenta que estos podrían disiparse sin necesidad de una apreciación cambiaria. También cuestiona la magnitud de los efectos de segunda vuelta que proyecta el instituto emisor para la inflación subyacente, dada la debilidad de la demanda interna y las expectativas a dos años ancladas cerca de la meta. Concluye que, si se sobreestima la persistencia de los shocks, el ciclo de alzas podría agravar innecesariamente la caída de la actividad y el empleo.</p><h2 id="2-embargar-primero-juzgar-despues"><strong>2.  Embargar primero, juzgar después</strong></h2><p>La carta, escrita por una litigante tributaria, critica que la Tesorería pueda embargar o exigir la entrega de fondos mientras un impuesto aún se discute en tribunales, incluso obligando a empresas a entregar en diez días hábiles dineros adeudados a sus socios bajo riesgo de responder con su propio patrimonio. Advierte que esto genera incertidumbre financiera a terceros que ni siquiera son deudores. Propone como solución intermedia que Tesorería pueda retener fondos como garantía, pero sin exigir su entrega ni imputarlos a la deuda hasta que la Corte resuelva, junto con un plazo legal breve para el fallo, compatibilizando recaudación y tutela judicial.</p><h2 id="3-el-dividendo-pendiente-de-la-ia-en-chile"><strong>3.  El dividendo pendiente de la IA en Chile</strong></h2><p>La columna, firmada por el CEO de Accenture Sudamérica Hispana y presidente de AmCham, advierte que aunque cerca de 60% de los adultos chilenos usa IA, solo 25% la aplica en su trabajo, lo que deja al país en el lugar 29 de 36 economías según la encuesta de la OCDE. Destaca que una mayor adopción podría aportar entre 0,2 y 0,6 puntos porcentuales de crecimiento anual de la productividad multifactorial. Para capturar ese potencial propone ampliar incentivos a empresas de servicios de conocimiento para clientes locales, rediseñar la capacitación y reconversión de talento, y agilizar la tramitación de proyectos de infraestructura tecnológica, en una estrategia coordinada público-privada.</p><h2 id="4-un-ife-para-cesantes-y-las-pyme"><strong>4.  Un IFE para cesantes ¿Y las PYME?</strong></h2><p>La carta plantea que, además de apoyar a los cesantes mediante un eventual IFE, es necesario evitar que se sigan destruyendo empleos apoyando a las pymes. Sostiene que las medidas actuales tienen alcance limitado: mantener la tasa de 12,5% solo favorece a empresas con utilidades, los créditos Fogape requieren capacidad de endeudamiento y el subsidio a la contratación beneficia a quien suma trabajadores, no a quien intenta conservarlos. Propone un apoyo directo, transitorio y focalizado que entregue liquidez para sostener planillas, citando como precedente el Bono de Alivio a las Mypes de 2021.</p>
+</div>
+<footer>
+  Análisis generado por Claude Cowork · Fuente: <a href="https://www.df.cl">df.cl</a>
+</footer>
+</div>
+
+<script>
+(function(){
+  var slugs = ['mercados','empresas','economia','internacional','innovacion','opinion'];
+  var enlaces = document.querySelectorAll('.sidebar a');
+  if(!enlaces.length) return;
+  var secciones = [];
+  slugs.forEach(function(s){
+    var el = document.getElementById(s);
+    if(el) secciones.push(el);
+  });
+  if(!secciones.length) return;
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var id = e.target.id;
+        enlaces.forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href').endsWith('#'+id));
+        });
+      }
+    });
+  }, {rootMargin:'-25% 0px -60% 0px'});
+  secciones.forEach(function(s){ obs.observe(s); });
+})();
+</script>
+
+</body>
+</html>

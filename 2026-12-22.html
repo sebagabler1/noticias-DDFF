@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>22 de diciembre de 2026 · Resumen DF</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --naranja:#E65000;--naranja-h:#ff6a1a;--naranja-soft:#fde6d6;
+  --crema:#fff8f3;
+  --bg:#fff;--card:#fff;--borde:#e5e7eb;
+  --texto:#1f2937;--texto-fuerte:#111827;--muted:#6b7280;--link:#0056b3;
+}
+body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+     background:var(--bg);color:var(--texto);line-height:1.7;margin:0;
+     -webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;background:rgba(255,255,255,.92);
+        backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+        border-bottom:1px solid var(--borde);padding:.75rem 1rem;z-index:10}
+.topbar-inner{max-width:720px;margin:0 auto;display:flex;
+              justify-content:space-between;align-items:center;gap:1rem}
+.topbar a{text-decoration:none;font-weight:600;font-size:.9rem}
+.topbar .volver{color:var(--naranja)}
+.topbar .volver:hover{color:var(--naranja-h)}
+.topbar .descargar{background:var(--naranja);color:#fff;padding:.45rem 1rem;
+                   border-radius:8px;font-size:.85rem;transition:background .15s}
+.topbar .descargar:hover{background:var(--naranja-h)}
+.container{max-width:720px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+header{margin-bottom:2.5rem}
+header .etiqueta{display:inline-block;color:var(--naranja);font-size:.78rem;
+                font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+                margin-bottom:.6rem}
+header h1{font-size:1.7rem;color:var(--texto-fuerte);margin-bottom:.4rem;
+          font-weight:800;letter-spacing:-.01em;line-height:1.25}
+header .fecha{color:var(--muted);font-size:1rem}
+.toc{background:var(--crema);border:1px solid var(--naranja-soft);
+     border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:2.5rem}
+.toc-titulo{font-size:.78rem;font-weight:700;color:var(--naranja);
+           text-transform:uppercase;letter-spacing:.1em;margin-bottom:.7rem}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin:.05rem 0;font-size:.93rem;line-height:1.45}
+.toc-l1>a{font-weight:600}
+.toc-l2{padding-left:.9rem}
+.toc-l3{padding-left:1.8rem;font-size:.86rem}
+.toc-l3>a{color:var(--muted)}
+.toc a{color:var(--texto);text-decoration:none;display:inline-block;
+      padding:.18rem 0;transition:color .12s,transform .12s}
+.toc a:hover{color:var(--naranja);transform:translateX(2px)}
+.contenido{font-size:1.02rem}
+.contenido h1,.contenido h2,.contenido h3{color:var(--naranja);
+                                          margin:2rem 0 .8rem;font-weight:700;
+                                          letter-spacing:-.005em;
+                                          scroll-margin-top:80px}
+.contenido h1{font-size:1.4rem}
+.contenido h2{font-size:1.2rem;border-bottom:2px solid var(--naranja-soft);
+              padding-bottom:.35rem}
+.contenido h3{font-size:1.05rem}
+.contenido p{margin-bottom:1rem}
+.contenido ul,.contenido ol{margin:.5rem 0 1.2rem 1.5rem}
+.contenido li{margin-bottom:.5rem}
+.contenido li::marker{color:var(--naranja)}
+.contenido strong{color:var(--texto-fuerte);font-weight:600}
+.contenido a{color:var(--link)}
+.contenido table{border-collapse:collapse;margin:1.2rem 0;width:100%;
+                font-size:.95rem}
+.contenido th,.contenido td{border:1px solid var(--borde);padding:.6rem .9rem;
+                            text-align:left}
+.contenido th{background:#fef3eb;color:var(--naranja);font-weight:600}
+.contenido blockquote{border-left:3px solid var(--naranja);padding-left:1rem;
+                     color:var(--muted);margin:1rem 0;font-style:italic}
+footer{text-align:center;color:#9ca3af;font-size:.85rem;
+       margin-top:4rem;padding-top:2rem;border-top:1px solid var(--borde)}
+footer a{color:var(--naranja);text-decoration:none}
+@media(max-width:640px){
+  .container{padding:2rem 1rem 3rem}
+  header h1{font-size:1.4rem}
+  .topbar .descargar{padding:.4rem .8rem;font-size:.8rem}
+}
+
+.sidebar{position:fixed;left:1.5rem;top:1.5rem;width:185px;
+        background:var(--card);border:1px solid var(--borde);
+        border-radius:12px;padding:1rem 1.1rem;z-index:5;
+        box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.sidebar-titulo{font-size:.72rem;font-weight:700;color:var(--naranja);
+                text-transform:uppercase;letter-spacing:.1em;
+                margin-bottom:.6rem;padding:0 .3rem}
+.sidebar ul{list-style:none;padding:0;margin:0}
+.sidebar li{margin:0}
+.sidebar a{color:var(--texto);text-decoration:none;display:block;
+          padding:.45rem .7rem;border-radius:7px;transition:all .15s;
+          font-size:.92rem}
+.sidebar a:hover{background:var(--naranja-soft);color:var(--naranja)}
+.sidebar a.active{background:var(--naranja);color:#fff;font-weight:600}
+@media(max-width:1140px){.sidebar{display:none}}
+
+.theme-toggle{position:fixed;top:1rem;right:1rem;z-index:100;
+              width:44px;height:44px;border-radius:50%;cursor:pointer;
+              background:rgba(255,255,255,.88);
+              backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+              border:1px solid rgba(0,0,0,.08);
+              box-shadow:0 2px 10px rgba(0,0,0,.12);
+              display:flex;align-items:center;justify-content:center;
+              transition:all .2s ease;padding:0;color:#1f2937}
+.theme-toggle svg{width:22px;height:22px;display:block}
+.theme-toggle:hover{transform:scale(1.1);
+                    box-shadow:0 4px 18px rgba(230,80,0,.3);
+                    color:var(--naranja)}
+.theme-toggle:active{transform:scale(.95)}
+[data-theme="dark"] .theme-toggle{background:rgba(26,29,39,.85);
+                                  border-color:rgba(255,255,255,.12);
+                                  box-shadow:0 2px 10px rgba(0,0,0,.5);
+                                  color:#ffd97a}
+[data-theme="dark"] .theme-toggle:hover{box-shadow:0 4px 18px rgba(255,217,122,.35);
+                                        color:#ffe69c}
+@media(max-width:840px){
+  .topbar-inner .descargar{margin-right:3.5rem}
+}
+
+[data-theme="dark"]{
+  --bg:#0f1117;
+  --card:#1a1d27;
+  --borde:#2e3248;
+  --texto:#e2e6f0;
+  --texto-fuerte:#f5f7fa;
+  --muted:#7a82a0;
+  --naranja-soft:#3a2010;
+  --crema:#1a1410;
+}
+[data-theme="dark"] body{background:var(--bg);color:var(--texto)}
+[data-theme="dark"] .topbar{background:rgba(15,17,23,.92);
+                            border-bottom-color:var(--borde)}
+[data-theme="dark"] header h1{color:var(--texto-fuerte)}
+[data-theme="dark"] .featured h2{color:var(--texto-fuerte)}
+[data-theme="dark"] .featured .snippet,
+[data-theme="dark"] .card .snippet{color:#a8b0c0}
+[data-theme="dark"] .featured{box-shadow:0 8px 30px rgba(0,0,0,.4)}
+[data-theme="dark"] .featured:hover{box-shadow:0 12px 40px rgba(255,122,42,.18)}
+[data-theme="dark"] .card:hover{box-shadow:0 6px 20px rgba(255,122,42,.15)}
+[data-theme="dark"] .toc{background:#22263a;border-color:var(--borde)}
+[data-theme="dark"] .toc a{color:var(--texto)}
+[data-theme="dark"] .sidebar{background:var(--card);border-color:var(--borde);
+                             box-shadow:0 4px 12px rgba(0,0,0,.4)}
+[data-theme="dark"] .contenido strong{color:var(--texto-fuerte)}
+[data-theme="dark"] .contenido h2{border-bottom-color:#3a2818}
+[data-theme="dark"] .contenido th{background:#2a1810;color:#ff9555}
+[data-theme="dark"] .contenido a{color:#79b8ff}
+[data-theme="dark"] footer{border-top-color:var(--borde);color:#6b7280}
+[data-theme="dark"] .historico-titulo{color:#9ca3af}
+[data-theme="dark"] .empty{background:var(--card);border-color:var(--borde)}
+[data-theme="dark"] .card .meta,
+[data-theme="dark"] .card{border-top-color:#2a2e44}
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+function toggleTheme(){var h=document.documentElement;var n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}}
+</script>
+<style>
+.escuchar{display:inline-flex;align-items:center;justify-content:center;
+          width:34px;height:34px;margin-left:.5rem;vertical-align:middle;
+          border-radius:50%;border:1px solid var(--naranja);cursor:pointer;
+          background:transparent;color:var(--naranja);padding:0}
+.escuchar:hover{background:var(--naranja-soft)}
+.escuchar.sonando{background:var(--naranja);color:#fff}
+</style></head>
+<body>
+<button aria-label="Cambiar modo" class="theme-toggle" onclick="toggleTheme()" title="Cambiar a modo noche / día">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22">
+<path d="M9 18h6"></path>
+<path d="M10 22h4"></path>
+<path d="M12 2a7 7 0 0 0-4 12.7c1 .8 1.5 1.7 1.5 2.7v.6h5v-.6c0-1 .5-1.9 1.5-2.7A7 7 0 0 0 12 2z"></path>
+</svg>
+</button>
+<nav class="topbar">
+<div class="topbar-inner">
+<a class="volver" href="index.html">← Todas las ediciones</a>
+<a class="descargar" download="" href="2026-12-22.docx">⬇ Word</a>
+</div>
+</nav>
+<aside class="sidebar">
+<div class="sidebar-titulo">📚 Por sección</div>
+<ul><li><a href="#mercados">Mercados</a></li><li><a href="#empresas">Empresas</a></li><li><a href="#economia">Economía</a></li><li><a href="#internacional">Internacional</a></li><li><a href="#innovacion">Innovación</a></li><li><a href="#opinion">Opinión</a></li></ul>
+</aside>
+<div class="container">
+<header>
+<span class="etiqueta">Edición Martes</span>
+<h1>Resumen Diario Financiero</h1>
+<div class="fecha">22 de diciembre de 2026</div>
+</header>
+<nav class="toc"><div class="toc-titulo">📍 En esta edición</div><ul><li class="toc-l1"><a href="#mercados">MERCADOS</a></li><li class="toc-l2"><a href="#1-bolsa-chilena-cae-golpeada-por-la-nueva-tension-comercial-y-el-recrudecimiento-del-conflicto-en-medio-oriente">1.  Bolsa chilena cae golpeada por la nueva tensión comercial y el recrudecimiento del conflicto en Medio Oriente</a></li><li class="toc-l2"><a href="#2-dolar-abre-al-alza-mientras-el-cobre-retrocede-en-medio-del-conflicto-comercial-entre-eeuu-y-china">2.  Dólar abre al alza mientras el cobre retrocede en medio del conflicto comercial entre EEUU y China</a></li><li class="toc-l2"><a href="#3-las-empresas-chilenas-emiten-deuda-al-ritmo-mas-rapido-desde-antes-de-la-pandemia">3.  Las empresas chilenas emiten deuda al ritmo más rápido desde antes de la pandemia</a></li><li class="toc-l2"><a href="#4-mercado-castiga-cierre-de-los-bronces-y-accion-de-anglo-american-cae-34-en-la-bolsa-de-londres">4.  Mercado castiga cierre de Los Bronces y acción de Anglo American cae 3,4% en la Bolsa de Londres</a></li><li class="toc-l1"><a href="#empresas">EMPRESAS</a></li><li class="toc-l2"><a href="#1-kast-nombra-a-cesar-rodriguez-como-nuevo-subsecretario-de-vivienda-y-urbanismo">1.  Kast nombra a César Rodríguez como nuevo subsecretario de Vivienda y Urbanismo</a></li><li class="toc-l2"><a href="#2-arriesgan-10-anos-de-carcel-cde-se-querella-contra-ceo-de-los-bronces-y-gerenta-de-medio-ambiente-de-anglo-american">2.  Arriesgan 10 años de cárcel: CDE se querella contra CEO de Los Bronces y gerenta de Medio Ambiente de Anglo American</a></li><li class="toc-l2"><a href="#3-aceros-aza-embarca-mas-de-31-mil-toneladas-de-acero-verde-a-peru-desde-puerto-ventanas">3.  Aceros AZA embarca más de 31 mil toneladas de acero verde a Perú desde Puerto Ventanas</a></li><li class="toc-l2"><a href="#4-perdidas-agricolas-por-emergencia-ambiental-en-el-mapocho-podrian-llegar-hasta-los-us-350-millones-segun-analisis-de-colliers">4.  Pérdidas agrícolas por emergencia ambiental en el Mapocho podrían llegar hasta los US$ 350 millones, según análisis de Colliers</a></li><li class="toc-l1"><a href="#economia">ECONOMÍA</a></li><li class="toc-l2"><a href="#1-marco-moreno-que-esten-presentes-ministros-con-perfil-politico-no-asegura-que-cambie-la-manera-en-que-se-toman-las-decisiones-en-el-gobierno-de-kast">1.  Marco Moreno: “Que estén presentes ministros con perfil político no asegura que cambie la manera en que se toman las decisiones en el gobierno de Kast"</a></li><li class="toc-l2"><a href="#2-expertos-apuntan-a-que-la-crisis-impactara-en-la-recuperacion-de-la-produccion-de-cobre-en-2027">2.  Expertos apuntan a que la crisis impactará en la recuperación de la producción de cobre en 2027</a></li><li class="toc-l2"><a href="#3-el-mercado-revisa-escenarios-paralizacion-de-los-bronces-podria-implicar-una-caida-de-la-actividad-economica-durante-enero">3.  El mercado revisa escenarios: paralización de Los Bronces podría implicar una caída de la actividad económica durante enero</a></li><li class="toc-l2"><a href="#4-reajuste-comision-mixta-resolvera-futuro-del-ife-laboral-tras-diferencias-entre-la-camara-y-el-senado">4.  Reajuste: comisión mixta resolverá futuro del IFE laboral tras diferencias entre la Cámara y el Senado</a></li><li class="toc-l2"><a href="#5-schalper-posterga-anuncio-de-medidas-laborales-y-sale-a-ratificar-cronograma-de-las-40-horas">5.  Schalper posterga anuncio de medidas laborales y sale a ratificar cronograma de las 40 horas</a></li><li class="toc-l2"><a href="#6-senadores-ingresan-mocion-para-transparentar-comisiones-de-app-y-proteger-ingresos-de-trabajadores">6.  Senadores ingresan moción para transparentar comisiones de app y proteger ingresos de trabajadores</a></li><li class="toc-l1"><a href="#internacional">INTERNACIONAL</a></li><li class="toc-l2"><a href="#1-cuba-encara-el-reto-de-transformar-su-economia-en-2027-en-plena-crisis-humanitaria-y-bajo-la-presion-de-eeuu">1.  Cuba encara el reto de transformar su economía en 2027 en plena crisis humanitaria y bajo la presión de EEUU</a></li><li class="toc-l1"><a href="#innovacion">INNOVACIÓN</a></li><li class="toc-l2"><a href="#1-china-denuncia-un-frenesi-de-restricciones-a-chips-de-eeuu-y-amenaza-con-represalias">1.  China denuncia un “frenesí” de restricciones a chips de EEUU y amenaza con represalias</a></li><li class="toc-l1"><a href="#opinion">OPINIÓN</a></li><li class="toc-l2"><a href="#1-pragmatismo-en-la-conduccion-economica">1.  Pragmatismo en la conducción económica</a></li><li class="toc-l2"><a href="#2-ds-68-y-la-paradoja-del-gremio">2.  DS 68 y la paradoja del gremio</a></li><li class="toc-l2"><a href="#3-para-quien-es-el-regimen-pro-pyme">3.  ¿Para quién es el régimen Pro PYME?</a></li></ul></nav>
+<div class="contenido">
+<p><strong>DIARIO FINANCIERO</strong></p><p>Resumen Ejecutivo del Día</p><p>22 De Diciembre De 2026</p><p>6 secciones  ·  19 artículos</p><p><strong>ÍNDICE</strong></p><h1 id="mercados"><strong>MERCADOS</strong></h1><h2 id="1-bolsa-chilena-cae-golpeada-por-la-nueva-tension-comercial-y-el-recrudecimiento-del-conflicto-en-medio-oriente"><strong>1.  Bolsa chilena cae golpeada por la nueva tensión comercial y el recrudecimiento del conflicto en Medio Oriente</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/9950630facd8.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>El MSCI IPSA retrocedía 0,4% a 10.467,57 puntos a media mañana, con bajos montos transados y presionado sobre todo por Latam (-2,4%), afectada por el encarecimiento del petróleo, además de Enel Américas (-1%), Cencosud (-0,9%) y CMPC (-0,8%). El ánimo global se deterioró luego de que la Cámara de Representantes de EEUU aprobara una ley que veta la venta de los chips de IA más avanzados a países adversarios, ante lo cual China prometió represalias. Los futuros del Nasdaq bajaban 1,5% y los del S&amp;P 500 un 0,6%, mientras Taiwán y Corea lideraban las pérdidas en Asia. El Brent subía 3,4% a US$ 93,7 por barril, después de que Irán acusara a EEUU de un ataque en el sur de Irak y anunciara represalias, con la vía diplomática estancada.</p><h2 id="2-dolar-abre-al-alza-mientras-el-cobre-retrocede-en-medio-del-conflicto-comercial-entre-eeuu-y-china"><strong>2.  Dólar abre al alza mientras el cobre retrocede en medio del conflicto comercial entre EEUU y China</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/a3f5bd2e38e0.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>El tipo de cambio subía $ 3,3 en la apertura, hasta $ 1.007, revirtiendo parte de la fuerte baja del lunes ante la mayor cautela por el choque entre Washington y Beijing en torno a las exportaciones de chips. El cobre en Londres cedía 0,8% a US$ 5,4 por libra, en línea con las pérdidas de las tecnológicas, mientras el Brent avanzaba 1,4% a US$ 91,9 y sumaba cinco jornadas de alzas por la tensión con Irán. Sucden Financial prevé un dólar global firme hasta fin de año, pero con espacio limitado para apreciarse en 2027, dado que la desaceleración estadounidense dificulta justificar más de un alza adicional de tasas. Para el cobre, la firma espera un ascenso gradual y volátil, contenido por la falta de nuevas compras antes de Navidad.</p><h2 id="3-las-empresas-chilenas-emiten-deuda-al-ritmo-mas-rapido-desde-antes-de-la-pandemia"><strong>3.  Las empresas chilenas emiten deuda al ritmo más rápido desde antes de la pandemia</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/7e7aa1fcd8ba.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>Las compañías no bancarias colocaron $ 1,2 billones (unos US$ 1.200 millones) en bonos locales en noviembre y acumulan $ 6,5 billones en el año, 7,6% más que en todo 2025 y el mayor nivel desde al menos 2019, según RiskAmerica. El impulso proviene de spreads históricamente bajos, la liquidez generada por vencimientos de deuda y la demanda de las AFP, que buscan alargar la duración de sus carteras antes de la entrada en vigor de los fondos generacionales en abril de 2027. Destacan Arauco, con el equivalente a US$ 410 millones para su planta Sucuriú en Brasil y el menor spread de su historia, y Transelec, con US$ 246 millones. Los créditos comerciales bancarios también crecieron casi 9% interanual, lo que para BTG Pactual podría anticipar un nuevo ciclo de inversión, pese a que el Banco Central proyecta una contracción del PIB de 0,5% este año y una expansión de entre 1,75% y 2,75% en 2027.</p><h2 id="4-mercado-castiga-cierre-de-los-bronces-y-accion-de-anglo-american-cae-34-en-la-bolsa-de-londres"><strong>4.  Mercado castiga cierre de Los Bronces y acción de Anglo American cae 3,4% en la Bolsa de Londres</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/65b6d9e050e6.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>La acción de Anglo American bajó 3,4% en Londres, de US$ 43,32 a US$ 41,85, en la primera rueda tras la paralización por 10 días de Los Bronces ordenada por la emergencia ambiental. El académico de la UC Augusto Orellana calcula una pérdida bursátil cercana a US$ 1.500 millones, más de 100 veces la multa máxima de US$ 13,8 millones y muy por encima de los US$ 55 millones en ventas asociados a las 4.500 toneladas de cobre que se dejarían de producir. A su juicio, los inversionistas ponderan otros riesgos; entre las dudas del mercado figura el plazo de la integración con Andina, de Codelco, que aportaría 120 mil toneladas anuales desde 2030 y requiere permisos ambientales. El temor a una menor oferta llevó al cobre a subir hasta 0,8%, a US$ 5,43 la libra, y el dólar cayó $ 9,5 para cerrar en $ 1.003.</p><h1 id="empresas"><strong>EMPRESAS</strong></h1><h2 id="1-kast-nombra-a-cesar-rodriguez-como-nuevo-subsecretario-de-vivienda-y-urbanismo"><strong>1.  Kast nombra a César Rodríguez como nuevo subsecretario de Vivienda y Urbanismo</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/fbe9b0ac91ae.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>El Presidente José Antonio Kast designó a César Rodríguez Rojas como subsecretario de Vivienda y Urbanismo, cargo que estaba vacante tras la salida de Natalia Aguilar y el rechazo de Juana Nazal a asumirlo. Rodríguez es ingeniero comercial y MBA de la Universidad Alberto Hurtado, con experiencia en la Subdere, Senda, la Superintendencia de Seguridad Social y la Secretaría Comunal de Planificación de Santiago. En el ámbito privado fue gerente corporativo de Clientes y Canales de Caja Los Andes, y comenzó su carrera en 1998 en Un Techo para Chile, trabajando con familias de campamentos.</p><h2 id="2-arriesgan-10-anos-de-carcel-cde-se-querella-contra-ceo-de-los-bronces-y-gerenta-de-medio-ambiente-de-anglo-american"><strong>2.  Arriesgan 10 años de cárcel: CDE se querella contra CEO de Los Bronces y gerenta de Medio Ambiente de Anglo American</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/1a200fcbe8e0.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>El Consejo de Defensa del Estado interpuso una querella criminal contra el gerente general de Los Bronces, Felipe Rau, y la gerenta de Medio Ambiente, Kattherin Ferrada, por afectación grave del medio ambiente y entrega maliciosa de información incompleta a la SMA, delitos por los que arriesgarían hasta 10 años de cárcel. La acción se basa en las descargas ocurridas entre el 25 de noviembre y el 19 de diciembre, que según el organismo dañaron seriamente la calidad de los ríos San Francisco y Mapocho y forzaron a suspender la captación de agua potable para el sector oriente de Santiago. El CDE sostiene que no se informó a la autoridad la rotura del clarificador de la planta de neutralización, causa del vertimiento del 27 de noviembre. La querella deja abierta la opción de perseguir penalmente a otros ejecutivos y a Anglo American Sur como persona jurídica.</p><h2 id="3-aceros-aza-embarca-mas-de-31-mil-toneladas-de-acero-verde-a-peru-desde-puerto-ventanas"><strong>3.  Aceros AZA embarca más de 31 mil toneladas de acero verde a Perú desde Puerto Ventanas</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/156573d6eb47.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>Aceros AZA comenzó a embarcar 31.105 toneladas de acero hacia Perú desde Puchuncaví, en conjunto con Puerto Ventanas, filial de Sigdo Koppers, y la naviera logística Seacape. La carga se compone de 18.105 toneladas de barras de refuerzo para hormigón y 13.000 toneladas de palanquillas, elaboradas con chatarra reciclada en Chile y electricidad 100% renovable, y cumple las normas sísmicas de ambos países. La siderúrgica lo presenta como prueba de la competitividad de la industria local en mercados exigentes. Para el puerto, la operación respalda su estrategia de diversificar cargas y crear empleo, ya que demanda el triple de personal en muelle que los graneles.</p><h2 id="4-perdidas-agricolas-por-emergencia-ambiental-en-el-mapocho-podrian-llegar-hasta-los-us-350-millones-segun-analisis-de-colliers"><strong>4.  Pérdidas agrícolas por emergencia ambiental en el Mapocho podrían llegar hasta los US$ 350 millones, según análisis de Colliers</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/ac2709bc105a.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>Colliers estima que los agricultores pequeños y medianos de la Región Metropolitana perderían entre US$ 80 millones, si la contingencia de Los Bronces se controla en una o dos semanas, y US$ 350 millones, si se malogra toda la temporada. El cierre de bocatomas de 19 canales compromete unas 12 mil hectáreas, aunque la SNA eleva la superficie expuesta a 35 mil hectáreas y cerca de 5 mil productores, con el 53% de ella en El Monte, Talagante y Peñaflor. La región aporta entre 25% y 30% de las hortalizas del país, por lo que el gremio prevé menor oferta y alzas de precios si no se restituye el riego, y advierte que los suelos quedarán contaminados. La SNA plantea que Anglo American pague la remediación y Chilealimentos le exige asumir los daños, mientras Colliers alerta sobre una posible pérdida estructural de valor de los terrenos agrícolas.</p><h1 id="economia"><strong>ECONOMÍA</strong></h1><h2 id="1-marco-moreno-que-esten-presentes-ministros-con-perfil-politico-no-asegura-que-cambie-la-manera-en-que-se-toman-las-decisiones-en-el-gobierno-de-kast"><strong>1.  Marco Moreno: “Que estén presentes ministros con perfil político no asegura que cambie la manera en que se toman las decisiones en el gobierno de Kast"</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/3b72614cc201.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>El cientista político Marco Moreno sostiene que el cuarto cambio de gabinete, realizado el viernes 18, no amplió la toma de decisiones hacia los partidos, aun cuando sumó ministros de perfil político. A su juicio, el poder continúa concentrado en los ministros Quiroz y Alvarado y en un par de asesores del segundo piso de La Moneda. El archivo del día solo incluye el titular y la bajada de esta entrevista, por lo que el resumen se limita a esas ideas.</p><h2 id="2-expertos-apuntan-a-que-la-crisis-impactara-en-la-recuperacion-de-la-produccion-de-cobre-en-2027"><strong>2.  Expertos apuntan a que la crisis impactará en la recuperación de la producción de cobre en 2027</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/281efdd233d7.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>La paralización de Los Bronces, fijada en 10 días pero que fuentes de la industria creen que se prolongará, amenaza el repunte previsto para la producción chilena de cobre en 2027, luego de un 2026 que sería el más bajo en 23 años. Álvaro Merino, de Núcleo Minero, espera una recuperación más lenta, con una producción en torno a 5,2 millones de toneladas. Plusmining proyectaba 5,05 millones antes del incidente y advierte que, si la mina permaneciera cerrada todo 2027, el país caería bajo los 5 millones y el PIB perdería cerca de 0,4 punto porcentual, sin contar efectos indirectos. La faena representa entre 3% y 4% de la producción nacional, y Anglo American aún no ha cuantificado el impacto en su producción y costos.</p><h2 id="3-el-mercado-revisa-escenarios-paralizacion-de-los-bronces-podria-implicar-una-caida-de-la-actividad-economica-durante-enero"><strong>3.  El mercado revisa escenarios: paralización de Los Bronces podría implicar una caída de la actividad económica durante enero</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/7ec559c95a85.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>El ministro de Hacienda, Jorge Quiroz, anticipó que la detención de Los Bronces afectará la actividad de diciembre y enero, con un impacto de entre 0,2 y 0,3 punto del PIB, aunque mantuvo su proyección de crecimiento de 3,3% para 2027. OCEC UDP prevé un efecto acotado en diciembre y calcula que 30 días más de paralización restarían hasta 0,3 punto porcentual al Imacec de enero, incluidos los efectos indirectos. BICE Inversiones estima una merma de 0,1 punto por cada 10 días de cierre, mientras Fynsa es más pesimista y baja su estimación para diciembre de -0,9% a -2,2%, y la de enero podría pasar de 0,4% a -0,7%. XTB agrega el riesgo de un golpe al Imacec no minero por las restricciones que enfrenta el agro.</p><h2 id="4-reajuste-comision-mixta-resolvera-futuro-del-ife-laboral-tras-diferencias-entre-la-camara-y-el-senado"><strong>4.  Reajuste: comisión mixta resolverá futuro del IFE laboral tras diferencias entre la Cámara y el Senado</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/02f2c9ae8949.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>Por un voto, la Cámara rechazó eliminar el IFE Laboral del proyecto de reajuste del sector público, como había resuelto el Senado, de modo que una comisión mixta definirá la suerte de este aporte de $ 250 mil para desempleados, impulsado por el FA y el PC y cuestionado en su constitucionalidad por el Ejecutivo. La instancia también verá el aporte extraordinario a TVN, que Hacienda elevó de US$ 3 millones a US$ 15 millones en el Senado y que los diputados volvieron a rechazar. Se sumará la extensión hasta el 31 de diciembre de 2027 del plazo para que las ferias libres migren a su nuevo régimen, con un tributo sustitutivo del IVA de 1,5% sobre ventas electrónicas. Sí quedaron respaldados los reajustes salariales de 2,3% desde el 1 de diciembre de 2026 y de igual magnitud desde el 1 de septiembre de 2027, junto con las normas tributarias.</p><h2 id="5-schalper-posterga-anuncio-de-medidas-laborales-y-sale-a-ratificar-cronograma-de-las-40-horas"><strong>5.  Schalper posterga anuncio de medidas laborales y sale a ratificar cronograma de las 40 horas</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/33f493225bac.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>El nuevo ministro del Trabajo, Diego Schalper, aplazó el paquete laboral que el Presidente Kast había anunciado para el lunes, con el fin de escuchar antes a gremios, sindicatos, académicos y bancadas. Sobre los $ 550 mil millones destinados a la emergencia laboral, adelantó un subsidio a la contratación de jóvenes, otro en estudio para cesantes de larga duración y eventualmente uno enfocado en mujeres, además de inversión pública de emergencia. También aclaró que no se modificará el calendario de la ley de 40 horas, que contempla 42 horas este año y 40 en abril de 2028, y que lo que busca discutir es su implementación, con mecanismos de adaptabilidad. La CUT cuestiona que la flexibilidad genere empleo y pide mayor inversión estatal, mientras la CPC defiende la adaptabilidad y propondrá a la multisindical una agenda conjunta.</p><h2 id="6-senadores-ingresan-mocion-para-transparentar-comisiones-de-app-y-proteger-ingresos-de-trabajadores"><strong>6.  Senadores ingresan moción para transparentar comisiones de app y proteger ingresos de trabajadores</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/9ec000303da8.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>El Senado dio cuenta de una moción encabezada por su presidenta, Paulina Núñez, y suscrita por Andrea Balladares (RN), Gastón Saavedra (PS) y Luciano Cruz-Coke (Evópoli), que modifica el Código del Trabajo para transparentar cobros, comisiones y pagos de las plataformas digitales. La propuesta obligaría a las empresas a informar en pesos chilenos, antes de que el trabajador acepte cada servicio, el precio total que paga el usuario, la comisión, los demás descuentos y el ingreso estimado que recibirá. El objetivo es reforzar la información y la protección de los ingresos de quienes trabajan mediante aplicaciones.</p><h1 id="internacional"><strong>INTERNACIONAL</strong></h1><h2 id="1-cuba-encara-el-reto-de-transformar-su-economia-en-2027-en-plena-crisis-humanitaria-y-bajo-la-presion-de-eeuu"><strong>1.  Cuba encara el reto de transformar su economía en 2027 en plena crisis humanitaria y bajo la presión de EEUU</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/1c49a706769d.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>El Parlamento cubano aprobó un plan que proyecta un crecimiento de 2% en 2027 y una inflación de 18%, desde el 38,1% de noviembre, tras una contracción que el propio gobierno calcula en cerca de 12% este año. La apuesta descansa en 176 reformas que permiten bancos privados, eliminan el tope de 100 trabajadores por empresa, abren la inversión a cubanos en el exterior y sustituyen subsidios universales por ayudas focalizadas. Los pronósticos externos son adversos: la Cepal prevé caídas de 11,5% en 2026 y 5,2% en 2027, y Oxford Economics un retroceso de 2,5% el próximo año, con inflación promedio de 30%. El país enfrenta además nuevas sanciones de EEUU, un bloqueo petrolero de facto y una emergencia alimentaria que afecta a unas 900 mil personas, con solo US$ 140 millones para importar alimentos frente a necesidades superiores a US$ 1.500 millones.</p><h1 id="innovacion"><strong>INNOVACIÓN</strong></h1><h2 id="1-china-denuncia-un-frenesi-de-restricciones-a-chips-de-eeuu-y-amenaza-con-represalias"><strong>1.  China denuncia un “frenesí” de restricciones a chips de EEUU y amenaza con represalias</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/1b787ef56aa7.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>El Ministerio de Comercio chino advirtió que adoptará contramedidas si EEUU persiste con las nuevas restricciones a los semiconductores, a las que acusa de aplicar jurisdicción extraterritorial y presionar a terceros países. El paquete incluye la Match Act, que limita la venta a China de equipos para fabricar chips, incluidos los de proveedores neerlandeses y japoneses, y la AI Overwatch Act, que busca impedir que Nvidia y otras firmas le vendan sus semiconductores de IA más avanzados. La Cámara de Representantes lo aprobó por 331 votos a cero, tras el respaldo unánime del Senado, y resta la firma de Donald Trump. La Unión Europea, Países Bajos y Japón también criticaron las medidas, que podrían afectar las ventas de ASML a China.</p><h1 id="opinion"><strong>OPINIÓN</strong></h1><h2 id="1-pragmatismo-en-la-conduccion-economica"><strong>1.  Pragmatismo en la conducción económica</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/5da8d65ac179.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>El editorial considera necesario el ajuste del equipo económico, tanto por la débil respuesta oficial a la crisis del empleo como por las discrepancias públicas entre ministros que dañaban la credibilidad de la conducción. La llegada de Diego Schalper a Trabajo y Guillermo Ramírez a Energía, junto con el traslado de Ximena Rincón a Economía, equilibra el predominio de Hacienda. Con un desempleo de 10%, una caída del PIB proyectada en 0,5% y una inflación que se acerca a 5%, plantea que no basta con esperar los efectos de las reformas proinversión. Valora los hasta $ 550 mil millones adicionales para subsidios al empleo, pero pide que sean focalizados, transitorios y compatibles con la consolidación fiscal, y llama al Presidente a alinear a las carteras tras objetivos comunes.</p><h2 id="2-ds-68-y-la-paradoja-del-gremio"><strong>2.  DS 68 y la paradoja del gremio</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/1290aa9df321.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>La carta responde a Sergio Correa, de Colliers Chile, quien pidió un fallo rápido del Tribunal Constitucional sobre el DS 68 para dar certeza al sector inmobiliario. El autor comparte la preocupación por el costo de la parálisis, pero atribuye la incertidumbre a una modificación con fallas técnicas que la exponían a ser impugnada, y no al tribunal. Con una audiencia el 23 de diciembre y una definición hacia enero, sostiene que ni validar ni anular la norma zanjará el problema: lo primero trasladaría el conflicto a los permisos y lo segundo dejaría pendiente la modificación. Propone que el gobierno corrija la forma conservando el fondo del decreto y que el gremio aporte sustento técnico e institucional.</p><h2 id="3-para-quien-es-el-regimen-pro-pyme"><strong>3.  ¿Para quién es el régimen Pro PYME?</strong><button aria-label="Escuchar noticia" class="escuchar" data-audio="audio/a94226b4163e.mp3" title="Escuchar noticia" type="button"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="17"><rect height="12" rx="3" width="6" x="9" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg></button></h2><p>La columna advierte que la tasa de 12,5% de primera categoría del régimen Pro PYME General rige solo para las utilidades de 2025 a 2027, y que subirá a 15% en 2028 y a 23% permanente en 2029, en lugar del 25% previsto antes de la Ley 21.850. Aunque el gobierno anunció un estatuto para mantener el 12,5%, recomienda planificar con la norma vigente y usar 2027 para proyectar el efecto en caja. También aconseja aprovechar la condonación de hasta 100% de los intereses y 80% de las multas por deudas tributarias vencidas al 31 de diciembre de 2025. El régimen Pro PYME Transparente puede convenir a dueños de bajos ingresos que retiran casi todas las utilidades, pero normalmente no a quienes ganan mucho o reinvierten.</p>
+</div>
+<footer>
+  Análisis generado por Claude Cowork · Fuente: <a href="https://www.df.cl">df.cl</a>
+</footer>
+</div>
+<script>
+(function(){
+  var slugs = ['mercados','empresas','economia','internacional','innovacion','opinion'];
+  var enlaces = document.querySelectorAll('.sidebar a');
+  if(!enlaces.length) return;
+  var secciones = [];
+  slugs.forEach(function(s){
+    var el = document.getElementById(s);
+    if(el) secciones.push(el);
+  });
+  if(!secciones.length) return;
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var id = e.target.id;
+        enlaces.forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href').endsWith('#'+id));
+        });
+      }
+    });
+  }, {rootMargin:'-25% 0px -60% 0px'});
+  secciones.forEach(function(s){ obs.observe(s); });
+})();
+</script>
+<script>
+(function(){
+  var audio = new Audio(), actual = null;
+  function apagar(){ if(actual) actual.classList.remove('sonando'); }
+  document.querySelectorAll('.escuchar').forEach(function(b){
+    b.addEventListener('click', function(){
+      if(actual === b && !audio.paused){ audio.pause(); return; }
+      apagar();
+      if(actual !== b){ actual = b; audio.src = b.dataset.audio; }
+      audio.play();
+    });
+  });
+  audio.addEventListener('play', function(){ if(actual) actual.classList.add('sonando'); });
+  audio.addEventListener('pause', apagar);
+})();
+</script></body>
+</html>

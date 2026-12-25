@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumen Diario Financiero · Análisis del mercado chileno</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --naranja:#E65000;--naranja-h:#ff6a1a;--naranja-soft:#fde6d6;
+  --crema:#fff5ee;--bg:#fafafa;--card:#fff;--borde:#e5e7eb;
+  --texto:#1f2937;--texto-fuerte:#111827;--muted:#6b7280;
+}
+body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+     background:var(--bg);color:var(--texto);line-height:1.6;margin:0;
+     min-height:100vh;-webkit-font-smoothing:antialiased}
+.hero{background-image:
+        linear-gradient(180deg,rgba(15,17,23,.55) 0%,rgba(15,17,23,.88) 100%),
+        url('hero.jpg');
+      background-size:cover;background-position:center 30%;
+      color:#fff;text-align:center;padding:6rem 1.5rem 6.5rem;
+      position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;
+              background:radial-gradient(ellipse at 65% 25%,rgba(230,80,0,.22),transparent 55%);
+              pointer-events:none}
+.hero-content{position:relative;max-width:680px;margin:0 auto}
+.hero h1{font-size:2.6rem;font-weight:800;letter-spacing:-.02em;
+         margin-bottom:.7rem;line-height:1.15;
+         text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.hero .tagline{font-size:1.1rem;opacity:.95;max-width:520px;margin:0 auto;
+              line-height:1.5;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.18);
+            backdrop-filter:blur(8px);padding:.35rem 1rem;border-radius:30px;
+            font-size:.78rem;font-weight:600;letter-spacing:.08em;
+            text-transform:uppercase;margin-bottom:1.2rem}
+.container{max-width:760px;margin:-2.5rem auto 0;padding:0 1.5rem 4rem;
+           position:relative}
+.featured{background:var(--card);border:1px solid var(--borde);
+          border-radius:16px;padding:2rem 2.2rem;margin-bottom:2.5rem;
+          text-decoration:none;color:inherit;display:block;
+          transition:all .25s ease;box-shadow:0 8px 30px rgba(230,80,0,.1)}
+.featured:hover{transform:translateY(-4px);
+                box-shadow:0 12px 40px rgba(230,80,0,.18)}
+.featured .label{display:inline-flex;align-items:center;gap:.4rem;
+                background:var(--naranja);color:#fff;padding:.3rem .85rem;
+                border-radius:30px;font-size:.72rem;font-weight:700;
+                letter-spacing:.08em;text-transform:uppercase;
+                margin-bottom:1.1rem}
+.featured .label::before{content:"●";font-size:.6rem;
+                        animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.featured h2{font-size:1.55rem;color:var(--texto-fuerte);margin-bottom:.35rem;
+            font-weight:700;letter-spacing:-.01em}
+.featured .fecha{color:var(--muted);font-size:.95rem;margin-bottom:1rem}
+.featured .snippet{color:#4b5563;line-height:1.65;margin-bottom:1.2rem;
+                  font-size:1rem}
+.featured .cta{color:var(--naranja);font-weight:700;font-size:.95rem;
+              display:inline-flex;align-items:center;gap:.3rem}
+.featured:hover .cta{gap:.5rem}
+.historico-titulo{font-size:.78rem;color:var(--muted);
+                 text-transform:uppercase;letter-spacing:.12em;
+                 font-weight:700;margin:2rem 0 1.2rem;padding-left:.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+      gap:1rem}
+.card{background:var(--card);border:1px solid var(--borde);
+      border-radius:12px;padding:1.3rem 1.5rem;text-decoration:none;
+      color:inherit;transition:all .2s ease;display:flex;
+      flex-direction:column;gap:.6rem;position:relative}
+.card:hover{border-color:var(--naranja);transform:translateY(-2px);
+            box-shadow:0 6px 20px rgba(230,80,0,.1)}
+.card .dia-semana{font-weight:700;color:var(--naranja);font-size:1rem;
+                 letter-spacing:-.01em}
+.card .fecha{color:var(--muted);font-size:.83rem;margin-top:-.3rem}
+.card .snippet{color:#4b5563;font-size:.88rem;line-height:1.5;
+              display:-webkit-box;-webkit-line-clamp:3;
+              -webkit-box-orient:vertical;overflow:hidden;flex:1;min-height:3.9em}
+.empty{text-align:center;color:var(--muted);padding:4rem 1.5rem;
+       background:var(--card);border:1px dashed var(--borde);
+       border-radius:12px}
+footer{text-align:center;color:#9ca3af;font-size:.85rem;
+       margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--borde)}
+footer a{color:var(--naranja);text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
+@media(max-width:600px){
+  .hero{padding:3.5rem 1.2rem 4.5rem}
+  .hero h1{font-size:2rem}
+  .hero .tagline{font-size:1rem}
+  .container{padding:0 1rem 3rem}
+  .featured{padding:1.5rem 1.6rem}
+  .featured h2{font-size:1.3rem}
+  .grid{grid-template-columns:1fr}
+}
+
+.sidebar{position:fixed;left:1.5rem;top:1.5rem;width:185px;
+        background:var(--card);border:1px solid var(--borde);
+        border-radius:12px;padding:1rem 1.1rem;z-index:5;
+        box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.sidebar-titulo{font-size:.72rem;font-weight:700;color:var(--naranja);
+                text-transform:uppercase;letter-spacing:.1em;
+                margin-bottom:.6rem;padding:0 .3rem}
+.sidebar ul{list-style:none;padding:0;margin:0}
+.sidebar li{margin:0}
+.sidebar a{color:var(--texto);text-decoration:none;display:block;
+          padding:.45rem .7rem;border-radius:7px;transition:all .15s;
+          font-size:.92rem}
+.sidebar a:hover{background:var(--naranja-soft);color:var(--naranja)}
+.sidebar a.active{background:var(--naranja);color:#fff;font-weight:600}
+@media(max-width:1140px){.sidebar{display:none}}
+
+.theme-toggle{position:fixed;top:1rem;right:1rem;z-index:100;
+              width:44px;height:44px;border-radius:50%;cursor:pointer;
+              background:rgba(255,255,255,.88);
+              backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+              border:1px solid rgba(0,0,0,.08);
+              box-shadow:0 2px 10px rgba(0,0,0,.12);
+              display:flex;align-items:center;justify-content:center;
+              transition:all .2s ease;padding:0;color:#1f2937}
+.theme-toggle svg{width:22px;height:22px;display:block}
+.theme-toggle:hover{transform:scale(1.1);
+                    box-shadow:0 4px 18px rgba(230,80,0,.3);
+                    color:var(--naranja)}
+.theme-toggle:active{transform:scale(.95)}
+[data-theme="dark"] .theme-toggle{background:rgba(26,29,39,.85);
+                                  border-color:rgba(255,255,255,.12);
+                                  box-shadow:0 2px 10px rgba(0,0,0,.5);
+                                  color:#ffd97a}
+[data-theme="dark"] .theme-toggle:hover{box-shadow:0 4px 18px rgba(255,217,122,.35);
+                                        color:#ffe69c}
+@media(max-width:840px){
+  .topbar-inner .descargar{margin-right:3.5rem}
+}
+
+[data-theme="dark"]{
+  --bg:#0f1117;
+  --card:#1a1d27;
+  --borde:#2e3248;
+  --texto:#e2e6f0;
+  --texto-fuerte:#f5f7fa;
+  --muted:#7a82a0;
+  --naranja-soft:#3a2010;
+  --crema:#1a1410;
+}
+[data-theme="dark"] body{background:var(--bg);color:var(--texto)}
+[data-theme="dark"] .topbar{background:rgba(15,17,23,.92);
+                            border-bottom-color:var(--borde)}
+[data-theme="dark"] header h1{color:var(--texto-fuerte)}
+[data-theme="dark"] .featured h2{color:var(--texto-fuerte)}
+[data-theme="dark"] .featured .snippet,
+[data-theme="dark"] .card .snippet{color:#a8b0c0}
+[data-theme="dark"] .featured{box-shadow:0 8px 30px rgba(0,0,0,.4)}
+[data-theme="dark"] .featured:hover{box-shadow:0 12px 40px rgba(255,122,42,.18)}
+[data-theme="dark"] .card:hover{box-shadow:0 6px 20px rgba(255,122,42,.15)}
+[data-theme="dark"] .toc{background:#22263a;border-color:var(--borde)}
+[data-theme="dark"] .toc a{color:var(--texto)}
+[data-theme="dark"] .sidebar{background:var(--card);border-color:var(--borde);
+                             box-shadow:0 4px 12px rgba(0,0,0,.4)}
+[data-theme="dark"] .contenido strong{color:var(--texto-fuerte)}
+[data-theme="dark"] .contenido h2{border-bottom-color:#3a2818}
+[data-theme="dark"] .contenido th{background:#2a1810;color:#ff9555}
+[data-theme="dark"] .contenido a{color:#79b8ff}
+[data-theme="dark"] footer{border-top-color:var(--borde);color:#6b7280}
+[data-theme="dark"] .historico-titulo{color:#9ca3af}
+[data-theme="dark"] .empty{background:var(--card);border-color:var(--borde)}
+[data-theme="dark"] .card .meta,
+[data-theme="dark"] .card{border-top-color:#2a2e44}
+</style>
+
+<script>
+(function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+function toggleTheme(){var h=document.documentElement;var n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}}
+</script>
+
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar modo" title="Cambiar a modo noche / día">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9 18h6"/>
+    <path d="M10 22h4"/>
+    <path d="M12 2a7 7 0 0 0-4 12.7c1 .8 1.5 1.7 1.5 2.7v.6h5v-.6c0-1 .5-1.9 1.5-2.7A7 7 0 0 0 12 2z"/>
+  </svg>
+</button>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="badge">📰 Análisis diario</span>
+    <h1>Resumen Diario Financiero</h1>
+    <p class="tagline">Noticias en minutos</p>
+  </div>
+</section>
+
+<aside class="sidebar">
+  <div class="sidebar-titulo">📚 Por sección</div>
+  <ul><li><a href="2026-12-24.html#mercados">Mercados</a></li><li><a href="2026-12-24.html#empresas">Empresas</a></li><li><a href="2026-12-24.html#economia">Economía</a></li><li><a href="2026-12-24.html#internacional">Internacional</a></li><li><a href="2026-12-24.html#innovacion">Innovación</a></li><li><a href="2026-12-24.html#opinion">Opinión</a></li></ul>
+</aside>
+<main class="container">
+  
+    <a class="featured" href="2026-12-24.html">
+      <span class="label">Última edición</span>
+      <h2>Jueves, 24 de diciembre de 2026</h2>
+      <p class="snippet">El tipo de cambio partió la jornada sin variaciones, en torno a $ 1.014,5, en una sesión que se anticipa de bajo volumen por el cierre anticipado de varias bolsas antes del…</p>
+      <span class="cta">Leer resumen completo →</span>
+    </a>
+    <div class="historico-titulo">Ediciones anteriores</div>
+    <div class="grid">
+      <a class="card" href="2026-12-23.html">
+        <div class="dia-semana">Miércoles</div>
+        <div class="fecha">23 de diciembre de 2026</div>
+        <div class="snippet">El dólar partió la jornada con un avance de $ 1,2, hasta $ 1.018,2, luego del fuerte salto del martes ligado a la crisis ambiental de Los Bronces. El dollar index ganaba 0,2% y el…</div>
+      </a>
+      <a class="card" href="2026-12-22.html">
+        <div class="dia-semana">Martes</div>
+        <div class="fecha">22 de diciembre de 2026</div>
+        <div class="snippet">El MSCI IPSA retrocedía 0,4% a 10.467,57 puntos a media mañana, con bajos montos transados y presionado sobre todo por Latam (-2,4%), afectada por el encarecimiento del petróleo,…</div>
+      </a>
+      <a class="card" href="2026-12-21.html">
+        <div class="dia-semana">Lunes</div>
+        <div class="fecha">21 de diciembre de 2026</div>
+        <div class="snippet">El MSCI IPSA abrió el lunes con un alza de 0,9% hasta 10.565 puntos, recuperándose de la fuerte caída del viernes, que fue amplificada por rebalanceos de índices en un mercado de…</div>
+      </a>
+      <a class="card" href="2026-12-18.html">
+        <div class="dia-semana">Viernes</div>
+        <div class="fecha">18 de diciembre de 2026</div>
+        <div class="snippet">El optimismo en torno a la inteligencia artificial se moderaba el viernes, con los futuros del Nasdaq 100 cediendo 0,4% y los del S&amp;P 500 un 0,1%, mientras los del Dow Jones…</div>
+      </a>
+      <a class="card" href="2026-12-17.html">
+        <div class="dia-semana">Jueves</div>
+        <div class="fecha">17 de diciembre de 2026</div>
+        <div class="snippet">Tenpo, filial del grupo peruano Credicorp, inició este jueves sus operaciones bancarias con un modelo totalmente digital y sin sucursales, ofreciendo cuenta corriente, tarjeta de…</div>
+      </a>
+      <a class="card" href="2026-12-16.html">
+        <div class="dia-semana">Miércoles</div>
+        <div class="fecha">16 de diciembre de 2026</div>
+        <div class="snippet">El tipo de cambio partió la jornada con un descenso de $ 13,2, hasta $ 1.006,3, luego de que el Banco Central subiera la TPM en 25 puntos base, con un voto disidente que pedía 50…</div>
+      </a></div>
+
+  <footer>
+    Última actualización: 25 de diciembre de 2026<br>
+    Fuente: <a href="https://www.df.cl">df.cl</a> · Análisis por Claude Cowork
+  </footer>
+</main>
+</body>
+</html>
